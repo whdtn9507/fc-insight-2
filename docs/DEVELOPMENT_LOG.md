@@ -1,0 +1,76 @@
+# Phase 0 · 2026-12-20
+새 형제 프로젝트에 FILE_MAP의 파일을 생성했다. 첨부 시안의 CSS·스크립트·미디어를 분리하고 인라인 동작을 이벤트 리스너로 이동했다. 기존 프로젝트와 원본 첨부 파일의 수정·삭제·이동은 없다.
+
+- Node 24.14.0에서 node --check web/js/demo.js 및 node tests/check.mjs 실행. 정적 파일 4건, 경로 차단 3건, POST 차단, 영상 부분 응답과 범위 오류 총 10건 통과.
+- 임시 Chrome 프로필, 모션 감소 설정, 390×900과 1440×900에서 문서 폭 초과 없음. 미리보기 대화창, 10초 → 7초 영상 메타데이터 전환, 집중훈련 안내 확인. 390에서 저장하고 1440에서 재접속해 같은 과제를 확인한 뒤 삭제 및 새로고침으로 빈 상태 확인.
+- Windows 배치 파일 더블클릭, 개인 파일 선택, 실제 모바일 기기, 영상 전체 재생, 게임 규칙 및 공개 이용 권한은 미검증이다. 원격 연결과 개인 기록 CRUD는 수행하지 않았다.
+
+
+## Phase 1 · 한 경기 복기
+FILE_MAP의 Phase 1 경로 중 review.html, review.css, review.js, media.js, browser.mjs를 생성했다. server.mjs, index.html, storage.js에 개인 화면과 저장을 연결하고 README와 파일 지도·흐름·이 기록을 갱신했다. 파일 삭제 및 이동은 없다.
+
+node tests/check.mjs 10건 통과. node tests/browser.mjs 통과. 임시 Chrome 390·1440에서 v1 예시 보존, 실제 시안 MP4 파일 선택과 7초 영상 범위 초과 차단, 1~2초 재생 종료, 재접속 후 다른 영상 거부 및 원본 재연결, 두 경기 저장, 무영상 0:0, 제목 마크업 문자 표시, 과제 수정, 오래된 revision 거부, 경기별 삭제와 나머지 기록 유지, 예시 저장 확인. 실제 개인 영상·장시간 영상·모바일 기기·저장 용량 소진·동시 탭 실조작·배치 파일 더블클릭은 미검증이다. 다음 단계는 전술 검수와 버전 연결이다.
+
+
+## Phase 2 · 전술 편집
+FILE_MAP Phase 2의 tactics.html, tactics.css, tactics.js를 생성했다. 홈·서버·저장·경기 복기·테스트와 README, FILE_MAP, DATA_FLOW 및 이 기록을 수정했다. 삭제·이동 없음. 전술 ID 링크의 404를 발견해 지정된 UUID 쿼리만 허용했다.
+
+node tests/check.mjs 12건 통과. node tests/browser.mjs 및 node tests/browser.mjs --v2 통과. 각각 임시 프로필에 v1·v2 데이터를 생성해 이전 검증. Chrome 390·1440에서 선발 누락·GK 누락 차단, 배치 교환, 11개 위치, 지시 해제, 전술 v1·v2 저장과 과거 경기 연결 고정, 재연결 거부, 복기·예시 회귀를 확인했다. 실제 사용자 DB는 열지 않았다. 실기기·캡처 선택·전술 코드의 공식 호환성·동시 탭 쓰기는 미검증이다. 다음은 Phase 3 규칙 검수다.
+
+
+## Phase 3
+FILE_MAP Phase 3의 rules.js, training.js, tests/rules.mjs, docs/GAME_RULES.md 신규. 나머지 표기 경로와 README, 파일 지도, 데이터 흐름, 본 기록을 갱신했다. 삭제·이동 없음. 공식 코드표가 없어 실제 코드 자동 승인과 추천은 보류했다.
+
+node tests/rules.mjs 및 node tests/check.mjs(12개) 통과. node tests/browser.mjs와 --v2 모두 통과. Chrome 390·1440에서 9강 5종 입력 및 추가 차단, 11강 6종 입력, 10강 하향과 개편 직전 기준 전환 후 초과 차단, 저장한 6종 재조회, 과거 경기 연결, 복기·미디어 회귀 검사. 실제 게임 클라이언트 코드 및 훈련 가능 속성 목록, 실제 모바일 기기는 미검증이다.
+
+
+## Phase 4
+web/js/backup.js, tests/final.mjs, docs/QA_REPORT.md를 생성했다. FILE_MAP Phase 4의 화면·서버·저장·검사 및 README, 파일 지도, 데이터 흐름과 본 문서를 수정했다. 기존 파일 삭제·이동 없음. 키보드 초기 검사에서 Enter에 필요한 문자 이벤트가 누락되어 테스트를 수정하고 재실행했다. 전체 명령과 한계는 QA_REPORT.md 참고.
+
+
+## Phase 5
+FILE_MAP Phase 5의 분석 HTML·CSS·JS, stats.js, trial.js, tests/stats.mjs와 tests/analysis.mjs를 생성했다. 나머지 표기 경로와 README, FILE_MAP, DATA_FLOW, QA_REPORT, 이 기록을 수정했다. 삭제·이동 없음. 기존 판정이 없는 기록과 구형 백업은 보존한다. 실제 개인 DB 조회·수정이나 외부 전송 없이 격리 검증을 진행했다.
+
+
+## Phase 6 · OCR 우선 구현
+FILE_MAP의 ocr.mjs(서버·테스트), recognize.ps1, ocr.css, ocr.js, candidates.js를 추가했다. 서버·폼·전술 캡처·브라우저 검사 및 README, FILE_MAP, DATA_FLOW, QA_REPORT, 본 기록을 갱신했다. 삭제·이동 없음. 12:34 시계 오인 후보를 제외하고 빈 결과에 배율 재시도를 적용했다. 외부 서비스·기존 프로젝트 변경 없음.
+
+
+## Phase 6-2 · 영역 판독
+FILE_MAP Phase 6-2 기재 경로와 README, FILE_MAP, DATA_FLOW, QA_REPORT, 본 기록을 갱신했다. 삭제·이동 없음. 실제 경기 화면에서 점수판이 없는 사례만 확인 가능했다. 실제 스쿼드·전술·결과와 대조한 정확도는 검증 대기다.
+
+
+## Phase 6-3
+파일 지도 Phase 6-3의 모듈·단위 검사 추가 및 화면, 서버 허용 목록, OCR 통합 검사 수정. README 사용법과 FILE_MAP, DATA_FLOW, QA_REPORT, 본 기록 갱신. 삭제·이동 없음. node tests/lineup.mjs, stats.mjs 및 rules.mjs(각각 tests 폴더), node tests/check.mjs 12건, node tests/browser.mjs --v2 --final --analysis --region --ocr 통과. 다음 검증은 실제 캡처의 줄 분리와 이름 오인식이다.
+
+
+## Phase 6-4
+파일 지도 6-4 항목의 좌표 처리·비교 화면과 검사 추가, README·FILE_MAP·DATA_FLOW·QA_REPORT 갱신. 삭제·이동 없음. node tests/sections.mjs, node tests/lineup.mjs, node tests/check.mjs(12건), node tests/rules.mjs, node tests/stats.mjs 및 node tests/browser.mjs --v2 --final --analysis --region --ocr 통과. 다음 검사는 게임 원본 3종과 수기 정답 대조.
+
+
+## Phase 6-4 · 실제 캡처 검증
+파일 지도에 기록한 판독기·검수 UI와 실캡처 검사 추가. README, FILE_MAP, DATA_FLOW, QA_REPORT 갱신. 삭제·이동 없음. FC_TEST_IMAGES를 배치도·선발·팀·개인·결과 순서의 로컬 절대 경로 JSON 배열로 지정한 node tests/browser.mjs --captures 통과. node tests/browser.mjs --v2 --final --analysis --region --ocr 및 tests의 check, sections, lineup, stats, rules 모듈 통과. 다음은 다른 배치와 한글 오인식 확인.
+
+
+## Phase 6-5 · 선발 통합 등록
+파일 지도 Phase 6-5의 패널·검수·판독·서버 허용 목록과 실캡처 검사 추가. README 및 FILE_MAP·DATA_FLOW·QA_REPORT·본 기록 갱신. 삭제·이동 없음. node tests/browser.mjs --combined, --captures 각각 통과. node tests/browser.mjs --v2 --final --analysis --region --ocr와 tests/check.mjs, sections.mjs, lineup.mjs, stats.mjs, rules.mjs 통과. 이후 다른 포메이션의 독립 캡처에서 배지와 이름표 분리 확인 필요.
+
+
+## Phase 6-6 · 자동 판독 안정화
+Phase 6-6 파일 지도에 기록한 판독·배치·필터·로컬 교정 모듈 및 검사 추가와 기존 화면·서버 연결 수정. README, FILE_MAP, DATA_FLOW, QA_REPORT 및 본 기록을 갱신했다. 삭제·이동 없음. 이전과 같은 FC_TEST_IMAGES 순서로 node tests/browser.mjs --combined 및 --captures 개별 통과. node tests/browser.mjs --v2 --final --analysis --region --ocr와 tests의 check, sections, lineup, stats, rules 통과. 첫 Chrome 시작 시 임시 디버그 포트 오류가 있었으며 재실행으로 정상화됐다. 다른 포메이션 실제 캡처에서 코드별 후보 정확도를 추가 검증해야 한다.
+
+
+## Phase 6-7 · 경기 목록과 개인 통계
+파일 지도 Phase 6-7 항목의 경기 판독·저장·검수·집계와 테스트 추가 및 수정. README와 FILE_MAP, DATA_FLOW, QA_REPORT, 본 기록 갱신. 삭제·이동 없음. 실제 캡처는 앞 단계 FC_TEST_IMAGES 순서로 사용했다. node tests/browser.mjs --matches, --captures, --combined 개별 실행 및 node tests/browser.mjs --v2 --final --analysis --region --ocr 통과. tests의 check(12개), stats, rules, lineup, sections, stability 모듈 통과. 첫 합본 판독에서 1-4가 누락돼 점수와 결과를 분리한 뒤 재검증했다. 다음 검증에는 실제 경기 상세 통계 캡처가 필요하다.
+
+
+## Phase 6-8 · 상세 통계 및 비교
+신규 web/js/detail-table.js, detail-ocr.js(표 판독과 충돌 처리), comparison.js(경기 및 전술 비교), tests/details.mjs(원본 대조). 수정 web/js/match-data.js, match-import.js(12지표 검수), web/js/analysis.js, web/analysis.html, web/css/analysis.css(분석 화면), server.mjs(모듈 허용), tests/browser.mjs, tests/matches.mjs(검사 연결), README.md 및 docs/{FILE_MAP,DATA_FLOW,QA_REPORT,DEVELOPMENT_LOG}.md(사용법·검증 기록). 삭제·이동 없음. node tests/check.mjs 및 stats, rules, lineup, sections, stability 검사 통과. node tests/browser.mjs의 --captures, --combined, --matches, --details 및 --v2 --final --analysis --region --ocr 회귀 검사 통과. 다음 검증은 다른 배율의 독립 원본 확보 후 진행한다.
+
+
+## Phase 6-9 · 경기 상세 일괄 등록
+신규 web/js/detail-batch.js 및 tests/batch.mjs. 수정 web/review.html, web/css/ocr.css, web/js/match-import.js, server.mjs(입력·목록 연결), web/js/match-data.js, review.js, storage.js, backup.js(상세 출처 보존 및 중복 차단), tests/browser.mjs(검사 연결), README.md 및 docs/FILE_MAP.md, DATA_FLOW.md, QA_REPORT.md, DEVELOPMENT_LOG.md(사용법·검증). 삭제·이동 없음. node tests/check.mjs 12건, stats·rules·lineup·sections·stability, 브라우저 --captures, --combined, --matches, --v2 --final --analysis --region --ocr, --details 통과. 마지막 검수 상태 보호 변경 후 check 및 --batch 재통과. 별도 해상도·압축본은 추후 확인한다.
+
+
+## GitHub Pages 미리보기
+신규 pages.mjs와 수정 tests/browser.mjs로 독립 정적 빌드·Chrome 8개 화면 검사 통과. .gitignore에 개인 미디어·로컬 설정 제외 추가. README.md와 FILE_MAP, DATA_FLOW, QA_REPORT, DEVELOPMENT_LOG 갱신. 기존 프로젝트 변경이나 원본 이동·삭제 없음.

@@ -1,0 +1,35 @@
+/* analysis.css | analysis.html의 비교표와 과제 목록. 작은 화면에서도 지표와 표본을 함께 유지한다. */
+main section{width:100%;padding:8px 0 30px}
+#status{margin:0}
+#reload{flex:none}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:22px 0}
+.metrics strong{display:block;font-size:clamp(26px,3vw,44px);letter-spacing:-.04em;line-height:1.3}
+.metrics,table,#outcomes{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:right}
+caption{text-align:left;font-weight:600;padding:12px 0;overflow-wrap:anywhere}
+th,td{border-bottom:1px solid #d5dae0;padding:13px 8px;overflow-wrap:anywhere}
+th:first-child{text-align:left;width:32%}
+thead{background:#e6eeff}
+td:last-child{color:#174fd1;font-weight:600}
+#outcomes{background:#e6eeff;padding:18px;border-radius:14px}
+#trials article{padding:18px 0;border-bottom:1px solid #ddd;overflow-wrap:anywhere}
+#trials p{margin:4px 0;white-space:pre-wrap}
+#trials small{display:block}
+main select{max-width:100%}
+@media(max-width:720px){
+.metrics{grid-template-columns:1fr 1fr}
+#compareControls{grid-template-columns:minmax(0,1fr);gap:0}
+th,td{padding:11px 2px;font-size:14px}
+th:first-child{width:28%}
+}
+
+#matchSelectors{grid-template-columns:repeat(2,minmax(0,1fr))}
+#matchSelectors label,.metrics>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:720px){
+  #matchSelectors{grid-template-columns:minmax(0,1fr)}
+  #versionTotals thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #versionTotals :is(table,caption,tbody,tr,th,td){display:block;width:100%}
+  #versionTotals tbody th{background:#e6eeff;padding:10px}
+  #versionTotals td{display:flex;justify-content:space-between;gap:8px}
+  #versionTotals td:before{content:attr(data-title);color:#37465b}
+}

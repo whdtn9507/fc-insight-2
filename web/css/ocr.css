@@ -1,0 +1,60 @@
+/* ocr.css | 검수 패널. 작은 화면에서 기존 입력과 겹치지 않도록 세로로 배치한다. */
+#ocr{margin:18px 0;padding:16px;border-radius:16px;background:#e6eeff;overflow-wrap:anywhere}
+#ocr summary{cursor:pointer;font-weight:700;min-height:44px;padding:9px 0}
+#ocr img{display:block;width:100%;max-height:460px;object-fit:contain}
+#ocr textarea{min-height:120px}
+#ocr input,#ocr select{max-width:100%}
+#ocr .row{flex-wrap:wrap;gap:8px}
+#ocr .consent{display:flex;align-items:center;gap:9px}
+#ocr .consent input{width:21px;min-height:21px;margin:0;flex:none}
+#ocrMessage{font-weight:600;color:#173a78}
+#ocr [hidden]{display:none}
+#ocr button.pill{color:white}
+.viewer:has(#ocr[open]){position:static!important}
+
+#regionPreview{display:block;max-height:300px;object-fit:contain;background:#e6eeff}
+#region input[type=range]{padding:0;min-height:32px;accent-color:#174fd1}
+
+#ocr #lineup{margin:12px 0;padding:8px;background:#f6f9ff;color:#173a78}
+#lineupRows fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(105px,100%),1fr));gap:8px;border:0;border-top:1px solid #93a8c9;padding:12px 0;margin:8px 0;min-width:0}
+#lineupRows :is(.consent,small,select,label:last-child){grid-column:1/-1}
+#lineupRows :is(label,input,select){min-width:0}
+#lineupRows .consent{min-height:44px;cursor:pointer}
+#lineupRows fieldset:has(:checked[type=checkbox]){border-top:3px solid #174cab}
+
+#ocr .originalRow{display:block;max-width:100%;height:auto;grid-column:1/-1;margin:6px 0}
+#comparison details{background:#fff;padding:0 10px;margin:4px 0;color:#183960}
+#comparison p{padding-bottom:8px}
+
+#panelReview .panelCells{display:flex;align-items:end;flex-wrap:wrap;gap:8px;padding:10px 0;border-bottom:1px solid #aabbd4}
+#panelReview label{min-width:0;flex:1 1 90px}
+#panelReview label:nth-child(2){flex-grow:2}
+#panelReview button{margin:10px 0}
+
+#merge{padding:16px;background:#e6eeff;border-radius:16px;margin:16px 0;overflow-wrap:anywhere}
+#merge summary{cursor:pointer;font-weight:700;padding:12px 0}
+#merge canvas{max-width:100%;height:auto;display:block;margin:6px 0}
+#merge fieldset{min-width:0;background:#f6f9ff;margin:12px 0;border:1px solid #93a8c9;padding:12px}
+#merge legend,#mergeStatus{font-weight:700;color:#173a78}
+#merge .panelCells{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:10px}
+#merge :is(label,input,select){min-width:0;max-width:100%}
+#merge button{margin:6px 0}
+
+#merge input[type=checkbox]{width:20px;min-height:20px;vertical-align:middle}
+#merge button[aria-pressed=true]{background:#173a78;color:white}
+#merge .priority{font-weight:700;color:#244a78}
+#merge .priority[data-level="1"]{color:#8b350e}
+#merge fieldset[hidden]{display:none}
+#merge button{white-space:normal;overflow-wrap:anywhere}
+
+#detailBatch,#detailRows fieldset{min-width:0;overflow-wrap:anywhere}
+#detailRows canvas{max-width:100%;height:auto}
+#detailRows :is(input,select){min-width:0;max-width:100%}
+#detailRows input[type=checkbox]{width:22px;height:22px}
+#detailRows .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(115px,100%),1fr));gap:8px}
+#detailRows fieldset,#batchArea fieldset,#performance details{min-width:0;margin:12px 0;padding:12px;border:1px solid #93a8c9;border-radius:12px;overflow-wrap:anywhere}
+#batchArea canvas,#performance canvas{display:block;max-width:100%;height:auto;margin:8px 0}
+#batchArea canvas[hidden],#performance canvas[hidden]{display:none}
+#batchArea .pair,#performance .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(115px,100%),1fr));gap:8px}
+#batchArea :is(label,select,input),#performance :is(label,select,input){min-width:0;max-width:100%}
+#performance summary{cursor:pointer;padding:10px 0;font-weight:700}
