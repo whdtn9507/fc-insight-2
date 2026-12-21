@@ -33,3 +33,24 @@ th:first-child{width:28%}
   #versionTotals td{display:flex;justify-content:space-between;gap:8px}
   #versionTotals td:before{content:attr(data-title);color:#37465b}
 }
+
+/* insights.js · 숫자를 항상 병기하고 결측값에 길이를 부여하지 않는다. */
+.resultStrip,.track{display:flex;overflow:hidden;background:#e3e8ed;border-radius:8px;height:12px}
+.resultStrip{margin:18px 0 8px}
+.chartLegend{display:flex;flex-wrap:wrap;gap:6px 24px;font-variant-numeric:tabular-nums}
+.chartLegend span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%}
+.resultStrip .wins,.chartLegend .wins:before,.track span{background:#215bc3}
+.resultStrip .draws,.chartLegend .draws:before,.track .beforeBar{background:#64748b}
+.resultStrip .losses,.chartLegend .losses:before{background:#ad4550}
+.track .afterBar{background:#087566}
+.plotRow{display:grid;grid-template-columns:minmax(0,30%) 1fr 5em;gap:12px;align-items:center;padding:9px 0;font-variant-numeric:tabular-nums}
+.plotRow small{display:block;color:#485665}
+.plotRow strong{text-align:right}
+#effects,#matchPlot{overflow-wrap:anywhere}
+#matchPlot{max-height:26rem;overflow:auto}
+#effects details{margin:14px 0;padding:14px;background:#e6eeff;border-radius:10px}
+#effects summary{cursor:pointer;font-weight:600}
+.delta{display:block;font-size:clamp(21px,3vw,32px);margin:16px 0}
+@media(max-width:540px){.plotRow{grid-template-columns:1fr 5em;gap:4px 10px}.plotRow div{grid-column:1/-1}.plotRow small{display:inline-block;margin-left:8px}}
+
+#matchPlot:focus-visible{outline:3px solid #174fd1;outline-offset:3px}

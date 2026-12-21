@@ -1,4 +1,5 @@
 // analysis.js | backup.js의 일관된 읽기와 stats.js 집계를 연결한다. 결과를 DB에 쓰지 않는다.
+import {overview,effects} from './insights.js';
 import {matchComparison,versionSummary} from './comparison.js';
 import {metrics as titles,percent} from './match-data.js';
 import {transfer} from './backup.js';
@@ -13,6 +14,7 @@ let rows=[],versions=[],groups=new Map();
 function renderSummary(){
   const selected=scope.value==='all'?rows:groups.get(scope.value)??[];
   const s=summarize(selected);
+  overview(selected,s);
   matchComparison(selected,versions);
   const metrics=node('div','');
   metrics.className='metrics';
@@ -45,10 +47,12 @@ function renderComparison(){
   const area=$('comparison');
   area.replaceChildren();
   if(!a||!b){
+    effects(null,null);
     area.append(node('p','같은 스쿼드에 전술 버전을 두 개 이상 저장하면 비교할 수 있습니다.'));
     return;
   }
   const left=summarize(groups.get(a.id)??[]),right=summarize(groups.get(b.id)??[]);
+  effects(a,b,left,right);
   const table=node('table','');
   table.createCaption().textContent=a.squad+' · '+a.label+' → '+b.label+(b.parentId===a.id?'':' (직접 수정 관계 아님)');
   const head=table.createTHead().insertRow();
