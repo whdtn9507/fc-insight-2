@@ -79,7 +79,7 @@ v.playsInline=true;v.muted=true;v.preload='auto';v.src=u;transport(v,bar)
 go(1,false,false);switchTab(1)
 
 const actions={
-  open:()=>{setMenu(false);toggle.focus();upload.showModal()}, close:()=>upload.close(),
+  open:()=>{setMenu(false);(toggle.offsetWidth?toggle:document.getElementById('hamburger')).focus();upload.showModal()}, close:()=>upload.close(),
   goal:()=>go(0,true),goalAgainst:()=>go(1,true),
   team:()=>switchTab(0),player:()=>switchTab(1),training:()=>switchTab(2),
   example:()=>{upload.close();go(1,false)}

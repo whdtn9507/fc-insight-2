@@ -2,7 +2,7 @@
 <!-- tactics.html | 개인 스쿼드와 버전 편집. tactics.js와 ocr.js 사용. 검수 전 후보와 원본을 저장하지 않는다. -->
 <html lang="ko"><head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>내 전술 — FC Insight</title><link rel="stylesheet" href="css/demo.css"><link rel="stylesheet" href="css/review.css"><link rel="stylesheet" href="css/tactics.css"><link rel="stylesheet" href="css/ocr.css"><link rel="stylesheet" href="css/studio.css"></head>
-<body><div class="sky"><header><a class="brand" href="index.html"><i></i>FC INSIGHT</a><nav><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 10L12 3 21 10V21H14V14H10V21H3Z"/></svg>홈</a><a href="review.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM10 9L15 12 10 15Z"/></svg>경기 복기</a><a aria-current="page" href="tactics.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM12 5V19M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>내 전술</a><a href="analysis.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 3V21H22M8 16V10M13 16V5M18 16V8"/></svg>경기 분석</a><a href="review.html#history"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 3H20V21H4ZM8 8H16M8 12H16M8 16H12"/></svg>내 기록</a></nav><a class="pill" href="review.html">내 경기 복기 ↗</a></header><p style="padding:6px 5%;font-size:13px;line-height:1.6;margin:0;color:var(--dim)">웹 미리보기 · 기록은 이 브라우저에 저장됩니다. 영상 예시와 Windows OCR은 로컬 전용입니다.</p>
+<body><div class="sky"><header><a class="brand" href="index.html"><i></i>FC INSIGHT</a><nav><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 10L12 3 21 10V21H14V14H10V21H3Z"/></svg>홈</a><a href="review.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM10 9L15 12 10 15Z"/></svg>경기 복기</a><a aria-current="page" href="tactics.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM12 5V19M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>내 전술</a><a href="analysis.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 3V21H22M8 16V10M13 16V5M18 16V8"/></svg>경기 분석</a><a href="review.html#history"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 3H20V21H4ZM8 8H16M8 12H16M8 16H12"/></svg>내 기록</a></nav><a class="pill" href="review.html">경기 복기 시작 →</a></header><p style="padding:6px 5%;font-size:13px;line-height:1.6;margin:0;color:var(--dim)">웹 미리보기 · 기록은 이 브라우저에 저장됩니다. 영상 예시와 Windows OCR은 로컬 전용입니다.</p>
 <div class="intro"><strong>개인 기록　 /　 전술 편집</strong><h1>내 전술 만들기</h1><p>선발과 지시를 한 버전으로 남겨 두세요. 이전 경기는 당시 설정을 유지합니다.</p></div></div>
 <main>
 <div class="versions"><label>저장한 전술<select id="versions"><option value="">새 스쿼드</option></select></label><button id="fresh" type="button">＋ 새 스쿼드</button></div>
@@ -20,8 +20,12 @@
 <div class="workspace">
 <div class="viewer">
 <div class="row"><h2>선발 배치</h2><strong id="count"></strong></div>
+<div class="formationTools">
+<label>포메이션<select id="formationSelect"><option value="" disabled>직접 배치</option></select></label>
+<button type="button" id="applyFormation" disabled>배치 적용</button></div>
+<p id="formationInfo" class="hint" role="status"></p>
 <div id="pitch" role="group" aria-label="선발 선수 선택"></div>
-<p class="hint">공격 방향 ↑　선수를 선택한 뒤 배치 칸을 바꾸세요. 다른 선수가 있으면 두 위치가 교환됩니다. 포지션은 따로 지정합니다.</p>
+<p class="hint" id="moveHelp">공격 방향 ↑　선수를 끌거나 방향키로 옮기세요. 빈칸에는 표시된 포지션이 적용되고, 다른 선수 위에 놓으면 두 선수의 위치와 포지션이 함께 바뀝니다.</p>
 <details id="ocr" hidden inert style="display:none"><summary>스쿼드·전술 캡처 판독</summary>
 <p class="hint">PNG·JPG·WebP 한 장을 선택하세요. 판독을 누르면 이 PC의 Windows OCR에서만 처리합니다. 이미지는 저장하지 않습니다.</p>
 <label>캡처 이미지<input id="capture" type="file" accept="image/png,image/jpeg,image/webp"></label>
@@ -70,8 +74,8 @@
 <label>버전 이름<input id="label" required maxlength="60" placeholder="예: 측면 전개"></label>
 <h2 id="playerHeading">개인전술</h2>
 <p id="playerError" role="alert"></p><label>선수 이름<input id="name" maxlength="48" placeholder="필수"></label>
-<div class="pair"><label>배치 칸<select id="slot"></select></label><label>포지션<select id="position"></select></label></div>
-<div class="pair"><label>시즌<input id="season" maxlength="32"></label><label>강화 단계<input id="level" type="number" min="1" max="99"></label></div>
+<input type="hidden" id="season" maxlength="32">
+<div class="pair"><label>포지션<select id="position"></select></label><label>강화 단계<input id="level" type="number" min="1" max="99"></label></div>
 <div class="pair"><label>공격 참여도<select id="attack"></select></label><label>수비 참여도<select id="defense"></select></label></div>
 <label>공식 개인전술 코드<select id="code" disabled></select></label>
 <p class="hint" id="codeState"></p>
@@ -95,4 +99,4 @@
 <button class="pill" id="save">새 버전 저장</button>
 <p id="feedback" role="status"></p>
 </div></div></form></main>
-<script type="module" src="js/tactics.js"></script><script type="module" src="js/ocr.js"></script></body></html>
+<script type="module" src="js/tactics.js"></script><script type="module" src="js/ocr.js"></script><script type="module" src="js/navigation.js"></script></body></html>
