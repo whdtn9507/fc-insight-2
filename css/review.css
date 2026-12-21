@@ -1,4 +1,4 @@
-/* review.css | review.html 작업 화면. demo.css의 공용 헤더와 하늘 배경을 유지한다. */
+/* review.css | review.html 작업 화면. demo.css의 공용 헤더와 studio.css 테마을 유지한다. */
 .intro,main{width:min(90%,1320px);margin:auto}
 .intro{padding:48px 0}
 .intro h1{position:static;pointer-events:auto;font-size:clamp(36px,6vw,84px);line-height:1.16;margin:12px 0;letter-spacing:-.07em}
