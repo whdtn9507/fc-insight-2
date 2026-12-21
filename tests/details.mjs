@@ -50,13 +50,17 @@ export async function details({visit,ev,call,check,pause}){
     }
     console.log('PASS original',i+1,'HOME and AWAY, 24 values');
   }
+  await storedCharts({visit,ev,check});
+}
+// 별도 Chrome의 IndexedDB에만 검증용 버전을 만든다.
+export async function storedCharts({visit,ev,check}){
   const prepared=await ev(`(async()=>{
     const {versions,reviews}=await import('./js/storage.js');
     const {order}=await import('./js/detail-table.js');
     const {transfer,validateBackup}=await import('./js/backup.js');
     const players='LS RS LAM RAM LDM RDM LB LCB RCB RB GK'.split(' ').map((position,slot)=>({name:'QA'+slot,position,slot,level:'',attack:'',defense:'',season:'',orders:''}));
     const base={players,squadId:crypto.randomUUID(),parentId:null,squad:'QA',label:'test',back:'',front:'',set:''};
-    const a=await versions(base),b=await versions({...base,parentId:a.id});
+    const a=await versions(base),b=await versions({...base,parentId:a.id,front:'짧은 패스'});
     const samples=${JSON.stringify(expected)};
     const scores=[[2,4],[6,2],[3,4],[2,2],[2,3]];
     for(const [i,[goals,against]] of scores.entries()){
@@ -68,6 +72,10 @@ export async function details({visit,ev,call,check,pause}){
   assert.equal(prepared,5);
   for(const width of [320,390,768,1440]){
     await visit('analysis.html',width);
+    await check("document.querySelector('#effects').textContent.includes('짧은 패스')");
+    await ev("for(const id of ['chartMetric','effectMetric']){const m=document.getElementById(id);m.value='conversion';m.dispatchEvent(new Event('change'))}");
+    await check("document.querySelectorAll('#matchPlot .plotRow').length===5&&document.querySelector('#effects').textContent.includes('37.5%')");
+    await check("document.documentElement.scrollWidth<=innerWidth");
     await check("document.querySelectorAll('#versionTotals tbody tr').length===2");
     assert.equal(await ev('document.documentElement.scrollWidth<=innerWidth'),true);
     await ev(`const el=id=>document.getElementById(id);

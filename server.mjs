@@ -16,7 +16,7 @@ export const server=createServer((req,res)=>{
   if(!['GET','HEAD'].includes(req.method)) return res.writeHead(405).end();
   const versionLink=/^\/tactics\.html\?id=[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(req.url);
   const url=versionLink?'/tactics.html':req.url==='/'?'/index.html':req.url;
-  if(!/^\/((index|review|tactics|analysis)\.html|css\/(ocr|demo|review|tactics|analysis)\.css|js\/(detail-batch|comparison|detail-table|detail-ocr|match-data|match-import|badge-ocr|review-tools|badges|combined|capture-view|capture|sections|lineup|lineup-view|ocr|region|candidates|analysis|stats|trial|backup|storage|demo|review|media|tactics|rules|training)\.js|media\/sample-\d+\.(jpg|mp4))$/.test(url))return res.writeHead(404).end();
+  if(!/^\/((index|review|tactics|analysis)\.html|css\/(ocr|demo|review|tactics|analysis)\.css|js\/(insights|detail-batch|comparison|detail-table|detail-ocr|match-data|match-import|badge-ocr|review-tools|badges|combined|capture-view|capture|sections|lineup|lineup-view|ocr|region|candidates|analysis|stats|trial|backup|storage|demo|review|media|tactics|rules|training)\.js|media\/sample-\d+\.(jpg|mp4))$/.test(url))return res.writeHead(404).end();
   try {
     const file=realpathSync(join(root,url));
     if(!file.startsWith(root+sep))return res.writeHead(403).end();

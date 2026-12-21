@@ -63,6 +63,7 @@ try{
      if(name==='index'){await ev("document.querySelector('[data-action=goal]').click()");await check("document.querySelector('#analysis').textContent.includes('크로스')")}
      console.log('PASS Pages',name,width);
    }
+   await (await import('./details.mjs')).storedCharts({visit,ev,check});
    assert.deepEqual(errors,[]);
  }
  else if(process.argv.includes('--batch'))await (await import('./batch.mjs')).batch({visit,ev,call,check,pause});

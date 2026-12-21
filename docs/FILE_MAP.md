@@ -105,3 +105,7 @@ recognize.ps1이 줄별 단어 경계를 합산하고 ocr.mjs가 응답을 검�
 
 ## GitHub Pages 미리보기
 pages.mjs는 web의 미디어를 제외하고 정적 HTML·CSS·JS, pitch.svg 및 .nojekyll을 만든다. tests/browser.mjs --pages는 FC_PAGES_DIR 산출물을 하위 경로로 검사한다.
+
+
+## Phase 6-10 · 경기 시각화 및 전술 비교
+신규 web/js/insights.js의 overview는 결과 분포와 경기별 막대, effects·changes는 지표별 버전 비교와 설정 차이를 표시한다. web/js/analysis.js가 범위와 전술을 전달하고 web/analysis.html 및 web/css/analysis.css에서 레이아웃과 포커스를 관리한다. server.mjs에서 모듈 경로를 허용한다. tests/analysis.mjs는 무표본·과제 판정, tests/details.mjs의 storedCharts는 두 버전과 화면 크기, tests/browser.mjs는 Pages 환경까지 검사한다.

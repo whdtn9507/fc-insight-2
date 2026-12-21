@@ -74,3 +74,7 @@ Phase 6-6 파일 지도에 기록한 판독·배치·필터·로컬 교정 모�
 
 ## GitHub Pages 미리보기
 신규 pages.mjs와 수정 tests/browser.mjs로 독립 정적 빌드·Chrome 8개 화면 검사 통과. .gitignore에 개인 미디어·로컬 설정 제외 추가. README.md와 FILE_MAP, DATA_FLOW, QA_REPORT, DEVELOPMENT_LOG 갱신. 기존 프로젝트 변경이나 원본 이동·삭제 없음.
+
+
+## Phase 6-10 · 경기 시각화 및 전술 비교
+신규 web/js/insights.js. web/analysis.html·web/css/analysis.css·web/js/analysis.js·server.mjs는 차트 표시와 로컬 서빙, tests/analysis.mjs·details.mjs·browser.mjs는 전술 비교와 Pages 회귀, README.md 및 docs/{FILE_MAP,DATA_FLOW,QA_REPORT,DEVELOPMENT_LOG}.md는 절차와 검증 기록. 삭제·이동 없음. 기존 5210 서버를 잠시 종료하고 node tests/check.mjs 12건, stats/rules/lineup/sections/stability와 Chrome --captures, --combined, --matches, --details, --batch, --v2 --final --analysis --region --ocr 및 --pages 통과. 실제 경기 일시와 인과 효과는 추정하지 않는다.

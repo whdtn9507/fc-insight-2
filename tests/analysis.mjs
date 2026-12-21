@@ -4,6 +4,7 @@ export async function analysisQA({visit,check,ev}){
   await visit('analysis.html',390);
   await check('document.querySelector("#comparison table")!==null');
   await check('document.querySelector("#comparison tbody tr:nth-child(4) td:last-child").textContent==="—"');
+  await check("document.querySelector('#effects').textContent.includes('비교 보류')");
   await visit('review.html',390);
   await check('document.querySelector("#prior").options.length===2&&document.querySelector("#tactic").options.length===3');
   await ev(`const f=id=>document.getElementById(id);
@@ -16,6 +17,11 @@ export async function analysisQA({visit,check,ev}){
   await check('document.querySelector("#summary").textContent.includes("50%")');
   await check('document.querySelector("#comparison tbody tr:nth-child(4) td:last-child").textContent==="+100%p"');
   await check('document.querySelector("#outcomes").textContent.includes("달성률 0%")&&!document.querySelector("#trials b")');
+  await check("document.querySelector('#effects .delta').textContent.includes('+100%p')");
+  await check("document.querySelectorAll('#matchPlot .plotRow').length===2");
+  await check("document.querySelector('#distribution').textContent.includes('승 1')");
+  await ev("const metric=document.getElementById('effectMetric');metric.value='rate';metric.dispatchEvent(new Event('change'))");
+  await check("document.querySelector('#effects').textContent.includes('비교 보류')");
   assert.equal(await ev(`(async()=>{
     const {transfer,validateBackup}=await import('./js/backup.js');
     const copy=validateBackup(JSON.parse(JSON.stringify(await transfer())));
