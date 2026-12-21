@@ -88,3 +88,6 @@ main → node pages.mjs → 별도 검증 폴더 → gh-pages 루트. 공개본�
 
 ## Phase 6-10 · 경기 시각화 및 전술 비교
 IndexedDB의 reviews·versions → transfer → scope 및 버전별 분류 → stats.js summarize → insights.js. 분포는 선택 범위의 전체 유효 점수, 경기별 그래프는 수정시각 내림차순 20건, 전술 비교는 두 버전 각각의 전체 연결 기록 기준이다. 몰수는 승무패에만 포함하고 과제 달성률은 직접 판정한 표본을 사용한다. 이름·시즌 조합이 양쪽에서 유일한 선수만 설정을 비교한다. 별도 저장이나 전송은 없다.
+
+## Phase 7-2 · 전술 분석실
+홈은 transfer()로 기존 IndexedDB를 읽고 created가 가장 큰 전술과 updated 기준 과제 세 건을 표시한다. 유효 점수 전부로 승무패를 집계하고 몰수를 제외한 최근 수정 5경기를 왼쪽부터 오래된 수정 순으로 표시한다. 실제 경기 시각은 추정하지 않는다. 예시 클립·선발은 집계하지 않는다. review.html#report-경기UUID는 해당 보고서를 읽기 전용으로 연다. 저장 형식은 그대로다.

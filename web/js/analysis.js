@@ -1,3 +1,4 @@
+import {performanceChart} from './performance.js';
 // analysis.js | backup.js의 일관된 읽기와 stats.js 집계를 연결한다. 결과를 DB에 쓰지 않는다.
 import {overview,effects} from './insights.js';
 import {matchComparison,versionSummary} from './comparison.js';
@@ -14,7 +15,8 @@ let rows=[],versions=[],groups=new Map();
 function renderSummary(){
   const selected=scope.value==='all'?rows:groups.get(scope.value)??[];
   const s=summarize(selected);
-  overview(selected,s);
+  performanceChart($('distribution'),selected);
+  overview(selected);
   matchComparison(selected,versions);
   const metrics=node('div','');
   metrics.className='metrics';

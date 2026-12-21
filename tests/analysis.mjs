@@ -19,7 +19,7 @@ export async function analysisQA({visit,check,ev}){
   await check('document.querySelector("#outcomes").textContent.includes("달성률 0%")&&!document.querySelector("#trials b")');
   await check("document.querySelector('#effects .delta').textContent.includes('+100%p')");
   await check("document.querySelectorAll('#matchPlot .plotRow').length===2");
-  await check("document.querySelector('#distribution').textContent.includes('승 1')");
+  await check("document.querySelector('#distribution').textContent.includes('1승')");
   await ev("const metric=document.getElementById('effectMetric');metric.value='rate';metric.dispatchEvent(new Event('change'))");
   await check("document.querySelector('#effects').textContent.includes('비교 보류')");
   assert.equal(await ev(`(async()=>{

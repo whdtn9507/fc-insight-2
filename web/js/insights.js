@@ -27,19 +27,8 @@ function bar(host,width,cls=''){
   track.setAttribute('aria-hidden','true');
   if(width!==null)add(track,'span','',cls).style.width=width+'%';
 }
-export function overview(rows,s){
-  const area=byId('distribution'),select=byId('chartMetric');
-  area.replaceChildren();
-  if(s.n){
-    const strip=add(area,'div','','resultStrip');
-    strip.setAttribute('aria-hidden','true');
-    const legend=add(area,'div','','chartLegend');
-    for(const [key,label] of [['wins','승'],['draws','무'],['losses','패']]){
-      const share=100*s[key]/s.n;
-      add(strip,'span','',key).style.width=share+'%';
-      add(legend,'span',label+' '+s[key]+' · '+fmt(share,'%'),key);
-    }
-  }else add(area,'p','점수 두 개가 모두 입력된 경기가 없습니다.');
+export function overview(rows){
+  const select=byId('chartMetric');
   options(select,choices);
   const sample=rows.slice(0,20).map(r=>[r,summarize([r])]);
   function draw(){

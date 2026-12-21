@@ -78,3 +78,6 @@ Phase 6-6 파일 지도에 기록한 판독·배치·필터·로컬 교정 모�
 
 ## Phase 6-10 · 경기 시각화 및 전술 비교
 신규 web/js/insights.js. web/analysis.html·web/css/analysis.css·web/js/analysis.js·server.mjs는 차트 표시와 로컬 서빙, tests/analysis.mjs·details.mjs·browser.mjs는 전술 비교와 Pages 회귀, README.md 및 docs/{FILE_MAP,DATA_FLOW,QA_REPORT,DEVELOPMENT_LOG}.md는 절차와 검증 기록. 삭제·이동 없음. 기존 5210 서버를 잠시 종료하고 node tests/check.mjs 12건, stats/rules/lineup/sections/stability와 Chrome --captures, --combined, --matches, --details, --batch, --v2 --final --analysis --region --ocr 및 --pages 통과. 실제 경기 일시와 인과 효과는 추정하지 않는다.
+
+## Phase 7-2 · 전술 분석실
+web의 HTML 4개, css/review.css와 신규 css/studio.css, fonts의 Pretendard·라이선스로 화면 통합. js/studio.js·performance.js·report.js 추가, demo.js·analysis.js·insights.js·review.js에 예시와 실기록 분리, 차트와 리포트 연결. server.mjs와 pages.mjs 경로 갱신. tests/analysis.mjs·browser.mjs·final.mjs 및 README, FILE_MAP, DATA_FLOW, QA_REPORT, DEVELOPMENT_LOG 갱신. 파일 삭제·이동 없음. node tests/check.mjs 12건, stats/rules/lineup/sections/stability 및 Chrome --captures, --combined, --matches, --v2 --final --analysis --region --ocr, --batch, --details, --pages 통과. Pretendard 라이선스 22행 공백은 원문과 해시 일치 확인 후 유지.

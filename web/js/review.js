@@ -1,3 +1,4 @@
+import {report as matchReport} from './report.js';
 // review.js | review.html의 경기별 입력·장면·목록 제어. media.js와 storage.js 사용, 사용자 입력은 텍스트로만 표시한다.
 import {setupBatch,performanceEditor} from './match-import.js';
 import {validDetail,outcome} from './match-data.js';
@@ -262,12 +263,22 @@ async function refresh(){
         }catch{await refresh();status.textContent='삭제 실패 · 새로고침 후 다시 확인하세요.'}
         finally{lock(false);status.focus()}
       };
-      entry.append(info,open,del);
+      const detail=matchReport(row);
+      detail.id='report-'+row.id;
+      entry.append(info,open,del,detail);
       el('matches').append(entry);
     }
   }catch{status.textContent='기록을 불러오지 못했습니다. 저장 권한을 확인하고 새로고침하세요.'}
 }
 mediaUI();
-refresh();
+refresh().then(()=>{
+  if(!location.hash.startsWith('#report-'))return;
+  const detail=document.getElementById(location.hash.slice(1));
+  if(detail?.classList.contains('matchReport')){
+    detail.open=true;
+    detail.querySelector('summary').focus({preventScroll:true});
+    detail.scrollIntoView();
+  }
+});
 
 setupBackup(async()=>{await reloadVersions();await refresh()});

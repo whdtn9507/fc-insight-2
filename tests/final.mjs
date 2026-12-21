@@ -50,6 +50,11 @@ export async function finalQA({visit,check,call,ev,pause}){
     for(const type of ['keyDown','keyUp'])await call('Input.dispatchKeyEvent',{type,key,code:key,windowsVirtualKeyCode:code,text:key==='Enter'&&type==='keyDown'?'\r':''});
   };
   await key('Tab',9);
+  await check('document.activeElement.matches("header .brand")');
+  for(let i=0;i<5;i++){
+    await key('Tab',9);
+    await check('document.activeElement===document.querySelectorAll("header nav a")['+i+']');
+  }
   await key('Tab',9);
   await check('document.activeElement.id==="toggle"');
   await key('Enter',13);

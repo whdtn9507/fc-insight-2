@@ -6,17 +6,17 @@ import {fileURLToPath} from 'node:url';
 import {join,sep} from 'node:path';
 import {execFile} from 'node:child_process';
 const root=fileURLToPath(new URL('./web',import.meta.url));
-const types={html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',mp4:'video/mp4',jpg:'image/jpeg'};
+const types={woff2:'font/woff2',html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',mp4:'video/mp4',jpg:'image/jpeg'};
 export const server=createServer((req,res)=>{
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
-  res.setHeader('Content-Security-Policy',"default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:; img-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+  res.setHeader('Content-Security-Policy',"default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; media-src 'self' blob:; img-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
   if(req.headers.host!=='127.0.0.1:5210'||req.headers['sec-fetch-site']==='cross-site') return res.writeHead(403).end();
   if(req.method==='POST'&&req.url==='/ocr')return recognize(req,res);
   if(!['GET','HEAD'].includes(req.method)) return res.writeHead(405).end();
   const versionLink=/^\/tactics\.html\?id=[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(req.url);
   const url=versionLink?'/tactics.html':req.url==='/'?'/index.html':req.url;
-  if(!/^\/((index|review|tactics|analysis)\.html|css\/(ocr|demo|review|tactics|analysis)\.css|js\/(insights|detail-batch|comparison|detail-table|detail-ocr|match-data|match-import|badge-ocr|review-tools|badges|combined|capture-view|capture|sections|lineup|lineup-view|ocr|region|candidates|analysis|stats|trial|backup|storage|demo|review|media|tactics|rules|training)\.js|media\/sample-\d+\.(jpg|mp4))$/.test(url))return res.writeHead(404).end();
+  if(!/^\/((index|review|tactics|analysis)\.html|css\/(studio|ocr|demo|review|tactics|analysis)\.css|js\/(performance|studio|report|insights|detail-batch|comparison|detail-table|detail-ocr|match-data|match-import|badge-ocr|review-tools|badges|combined|capture-view|capture|sections|lineup|lineup-view|ocr|region|candidates|analysis|stats|trial|backup|storage|demo|review|media|tactics|rules|training)\.js|fonts\/PretendardVariable\.woff2|media\/sample-\d+\.(jpg|mp4))$/.test(url))return res.writeHead(404).end();
   try {
     const file=realpathSync(join(root,url));
     if(!file.startsWith(root+sep))return res.writeHead(403).end();

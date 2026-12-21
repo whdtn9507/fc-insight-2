@@ -4,6 +4,8 @@ const dest=process.argv[2]||'pages-dist';
 mkdirSync(dest);
 const write=(path,s)=>writeFileSync(dest+'/'+path,s,{flag:'wx'});
 write('.nojekyll','');
+mkdirSync(dest+'/fonts');
+for(const file of ['PretendardVariable.woff2','Pretendard-LICENSE.txt'])write('fonts/'+file,readFileSync('web/fonts/'+file));
 write('pitch.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405">
 <rect width="720" height="405" fill="#17483d"/>
 <g fill="none" stroke="#86ac94" stroke-width="2"><rect x="25" y="22" width="670" height="361"/><path d="M360 22V383M25 105H130V300H25M695 105H590V300H695"/><circle cx="360" cy="202" r="58"/></g>
@@ -18,7 +20,7 @@ for(const dir of ['js','css']){
     if(name==='js/demo.js')s=s.replace(/const clips=.*?,cases=/,'const cases=')
       .replace('film.src=clips[i];','').replace(/if\(play\)film\.play.*\}\)/, '')
       .replace("transport(film,document.getElementById('bar'))","film.poster='pitch.svg'")
-      .replace("clock.textContent='원본 영상 '","clock.textContent='예시 분석 · 장식용 전술판 '");
+      .replace("clock.textContent='원본 영상 '","clock.textContent='예시 분석 · 전술판 '");
     if(name==='js/detail-batch.js')s=s.replace(/async function header[\s\S]*?(?=async function inspect)/,"async function header(){return ''}\n");
     if(name==='js/detail-ocr.js')s=s.replace(/async function scan\(c\)[\s\S]*$/, 'return {values:{},notes:{},evidence:{}};\n}\n');
     if(name==='js/match-import.js')s=s.replace('내 경기 통계 · 직접 입력 또는 캡처','내 경기 통계 · 직접 입력 또는 12행 표');
@@ -32,7 +34,7 @@ for(const page of ['index','tactics','review','analysis']){
     .replace('공개 배포 금지','미디어 제외 웹 미리보기').replace('<head>',`<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">`)
     .replace(/<details id="(merge|ocr)">/g,'<details id="$1" hidden inert style="display:none">')
     .replace(/목록과 연결하려면[^<]+/,'공개 미리보기에서는 12행 통계표를 기기에서 판독합니다. 점수와 결과는 직접 입력하세요.')
-    .replace('</header>','</header><p style="padding:8px 5%;font-size:14px;line-height:1.6">웹 미리보기 · 기록은 이 브라우저에 저장됩니다. 영상 예시와 Windows OCR은 로컬 전용입니다.</p>');
+    .replace('</header>','</header><p style="padding:6px 5%;font-size:13px;line-height:1.6;margin:0;color:var(--dim)">웹 미리보기 · 기록은 이 브라우저에 저장됩니다. 영상 예시와 Windows OCR은 로컬 전용입니다.</p>');
   if(/fetch\(|media\/sample|src="\//.test(html))throw Error(page);
   write(page+'.html',html);
 }

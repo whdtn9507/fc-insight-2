@@ -109,3 +109,6 @@ pages.mjs는 web의 미디어를 제외하고 정적 HTML·CSS·JS, pitch.svg �
 
 ## Phase 6-10 · 경기 시각화 및 전술 비교
 신규 web/js/insights.js의 overview는 결과 분포와 경기별 막대, effects·changes는 지표별 버전 비교와 설정 차이를 표시한다. web/js/analysis.js가 범위와 전술을 전달하고 web/analysis.html 및 web/css/analysis.css에서 레이아웃과 포커스를 관리한다. server.mjs에서 모듈 경로를 허용한다. tests/analysis.mjs는 무표본·과제 판정, tests/details.mjs의 storedCharts는 두 버전과 화면 크기, tests/browser.mjs는 Pages 환경까지 검사한다.
+
+## Phase 7-2 · 전술 분석실
+신규 web/css/studio.css는 공통 테마와 모션을, web/js/studio.js는 최신 전술·과제와 최근 리포트 연결을, web/js/performance.js는 performanceChart로 득실·승무패 차트를, web/js/report.js는 report로 경기별 읽기 전용 리포트를 만든다. web/fonts/PretendardVariable.woff2 및 Pretendard-LICENSE.txt는 로컬 폰트와 원문이다. pages.mjs와 server.mjs는 폰트와 모듈을 제공한다. tests/browser.mjs는 배포용 정적 경로와 모션도 검증한다.

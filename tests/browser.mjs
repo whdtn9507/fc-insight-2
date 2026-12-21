@@ -11,10 +11,10 @@ import {once} from 'node:events';
 const pages=process.argv.includes('--pages');
 const server=pages?createServer(async(req,res)=>{
   const path=req.url.split('?')[0].replace('/fc-insight-2/','');
-  if(!/^(?:(?:css|js)\/)?[a-z0-9-]+\.(html|js|css|svg)$/.test(path))return res.writeHead(404).end();
+  if(!/^(?:(?:css|js|fonts)\/)?[A-Za-z0-9-]+\.(html|js|css|svg|woff2)$/.test(path))return res.writeHead(404).end();
   try{
     const bytes=await readFile((process.env.FC_PAGES_DIR||'pages-dist')+'/'+path);
-    res.setHeader('Content-Type',({js:'text/javascript',css:'text/css',html:'text/html; charset=utf-8',svg:'image/svg+xml'})[path.split('.').pop()]);
+    res.setHeader('Content-Type',({woff2:'font/woff2',js:'text/javascript',css:'text/css',html:'text/html; charset=utf-8',svg:'image/svg+xml'})[path.split('.').pop()]);
     res.end(bytes);
   }catch{res.writeHead(404).end()}
 }):local;
@@ -53,17 +53,43 @@ try{
    const errors=[];
    ws.addEventListener('message',e=>{
      const m=JSON.parse(e.data);
-     if(m.method==='Runtime.exceptionThrown'||m.method==='Network.responseReceived'&&m.params.response.status>=400&&!m.params.response.url.endsWith('favicon.ico'))errors.push(m.method);
+     if(m.method==='Runtime.exceptionThrown'||m.method==='Network.responseReceived'&&m.params.response.status>=400&&!m.params.response.url.endsWith('favicon.ico'))errors.push(m.method+' '+(m.params.exceptionDetails?.exception?.description||m.params.response?.url));
    });
    await call('Runtime.enable');await call('Network.enable');
    for(const width of [390,1440])for(const [name,selector] of Object.entries({index:'#analysis h3',review:'#performance details',tactics:'#versions',analysis:'#versionTotals'})){
      await visit(name+'.html',width);
+     if(errors.length)throw Error(errors.join(' / '));
      await check("!!document.querySelector('"+selector+"')");
      await check("!document.querySelector('#ocr:not([hidden]),#merge:not([hidden])')");
      if(name==='index'){await ev("document.querySelector('[data-action=goal]').click()");await check("document.querySelector('#analysis').textContent.includes('크로스')")}
      console.log('PASS Pages',name,width);
    }
    await (await import('./details.mjs')).storedCharts({visit,ev,check});
+   await visit('index.html',390);
+   await check("document.querySelectorAll('#formation>span').length===11&&document.querySelector('#myForm .donut')");
+   await check("document.querySelector('#myForm').textContent.includes('1승 1무 3패')");
+   await check("getComputedStyle(document.querySelector('.desk section')).animationName==='none'");
+   await ev("document.getElementById('latestReport').click()");
+   await check("!!document.querySelector('.matchReport[open]')");
+   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+   for(const width of [320,390,768,1024,1440,1920]){
+     for(const page of ['index','review','tactics','analysis']){
+       await visit(page+'.html',width);
+       if(page==='review'){
+         await check("!!document.querySelector('.matchReport')");
+         await ev("document.querySelector('.matchReport').open=true;document.querySelector('.matchReport').scrollIntoView()");
+       }
+       if(page==='index')await check("getComputedStyle(document.querySelector('.desk section')).animationName==='enter'");
+       await check("document.documentElement.scrollWidth<=innerWidth");
+       if([390,1440].includes(width)&&process.env.FC_SHOTS){
+         await pause(650);
+         const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:88,clip:{x:0,y:await ev('scrollY'),width,height:900,scale:width===1440?.5:.76}});
+         const {writeFile}=await import('node:fs/promises');
+         await writeFile(join(process.env.FC_SHOTS,page+width+'.jpg'),Buffer.from(shot.data,'base64'));
+       }
+     }
+     console.log('PASS saved records, report and motion',width);
+   }
    assert.deepEqual(errors,[]);
  }
  else if(process.argv.includes('--batch'))await (await import('./batch.mjs')).batch({visit,ev,call,check,pause});
