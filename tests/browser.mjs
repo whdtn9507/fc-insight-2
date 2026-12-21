@@ -75,6 +75,20 @@ try{
    for(const width of [320,390,768,1024,1440,1920]){
      for(const page of ['index','review','tactics','analysis']){
        await visit(page+'.html',width);
+       if(width<=800){
+         await check("document.querySelector('header nav').offsetWidth===0&&document.getElementById('hamburger').offsetWidth>=44");
+         await ev("document.getElementById('hamburger').click()");
+         await check("document.querySelector('#mobileMenu').open&&document.querySelectorAll('#mobileMenu nav a').length===5&&document.querySelector('#mobileMenu').scrollWidth<=innerWidth");
+         await ev("document.querySelector('#mobileMenu>button').click()");
+       }
+       if(page==='tactics'){
+         await check("document.getElementById('formationSelect').value==='4-2-2-2'");
+         await ev("const preset=document.getElementById('formationSelect');preset.value='4-3-3';preset.dispatchEvent(new Event('change'))");
+         await check("document.querySelector('#pitch button').textContent.startsWith('LS')");
+         await ev("document.getElementById('applyFormation').click()");
+         await check("preset.value==='4-3-3'&&document.querySelectorAll('#pitch button').length===11&&document.getElementById('applyFormation').disabled");
+         await ev("window.onbeforeunload=null");
+       }
        if(page==='review'){
          await check("!!document.querySelector('.matchReport')");
          await ev("document.querySelector('.matchReport').open=true;document.querySelector('.matchReport').scrollIntoView()");
@@ -169,8 +183,24 @@ try{
  setField('position','CB');document.querySelector('#save').click()`);
  await check('document.querySelector("#feedback").textContent.includes("GK")');
  await ev(`setField('position','GK');document.querySelectorAll('#pitch button')[3].click();
- setField('slot','5');setField('attack','3');setField('level','9');setField('orders','SC2');`);
- await check('document.querySelector("#code").disabled&&document.querySelector("#codeState").textContent.includes("RAM")');
+ document.getElementById('pitch').scrollIntoView({block:'center'});`);
+ const points=await ev(`[...document.querySelectorAll('#pitch button')].map(b=>{const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})`);
+ async function dragTo(target){
+   await call('Input.dispatchMouseEvent',{type:'mousePressed',...points[3],button:'left',buttons:1,clickCount:1});
+   await call('Input.dispatchMouseEvent',{type:'mouseMoved',...target,button:'left',buttons:1});
+   await call('Input.dispatchMouseEvent',{type:'mouseReleased',...target,button:'left',buttons:0,clickCount:1});
+ }
+ await check("!document.querySelector('#slot')&&document.querySelector('#season').type==='hidden'");
+ await dragTo({x:points[3].x,y:2});
+ await check("document.querySelectorAll('#pitch button')[3].dataset.slot==='9'");
+ await dragTo({x:(points[2].x+points[3].x)/2,y:points[3].y});
+ await check("document.querySelectorAll('#pitch button')[3].dataset.slot==='7'&&document.getElementById('position').value==='CAM'&&document.getElementById('formationSelect').value===''");
+ for(let i=0;i<2;i++)await call('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',windowsVirtualKeyCode:39});
+ await check("document.querySelectorAll('#pitch button')[3].dataset.slot==='9'");
+ await dragTo(points[2]);
+ await check("document.querySelectorAll('#pitch button')[3].dataset.slot==='5'&&document.getElementById('position').value==='LAM'&&document.querySelectorAll('#pitch button')[2].textContent.startsWith('RAM')");
+ await ev(`setField('attack','3');setField('level','9');setField('orders','SC2');`);
+ await check('document.querySelector("#code").disabled&&document.querySelector("#codeState").textContent.includes("LAM")');
  await ev(`setField('rule','2025-08-28.1');
  window.addRow=i=>{
    document.querySelector('#addTraining').click();
@@ -195,7 +225,7 @@ try{
  await visit('tactics.html?id='+first,1440);
  await check('document.querySelector("#squad").value==="스페인"');
  await ev('document.querySelectorAll("#pitch button")[3].click()');
- await check('document.querySelector("#slot").value==="5"&&document.querySelector("#orders").value==="SC2"');
+ await check('document.querySelectorAll("#pitch button")[3].dataset.slot==="5"&&document.querySelector("#orders").value==="SC2"');
  await ev('setTimeout(()=>{const p=document.querySelector("#position");p.value="RW";p.dispatchEvent(new Event("change"))},10)');
  await check('document.querySelector("#orders").value===""&&document.querySelector("#position").value==="RW"');
  await ev('document.querySelector("#front").value="중앙";document.querySelector("#save").click()');
@@ -208,7 +238,7 @@ try{
  const [record]=await reviews('list');
  let blocked=false;
  try{await reviews('save',{...record,revision:record.revision+1,versionId:b.id})}catch{blocked=true}
- return a.ruleId==='2025-08-28.1'&&a.players[3].training.length===6&&blocked&&record.versionId===a.id&&a.front==='측면'&&b.front==='중앙'&&a.players[3].position==='RAM'&&a.players[3].orders==='SC2'&&b.players[3].position==='RW'&&b.parentId===a.id&&a.players[2].slot===9})()`,true),true);
+ return a.ruleId==='2025-08-28.1'&&a.players[3].training.length===6&&blocked&&record.versionId===a.id&&a.front==='측면'&&b.front==='중앙'&&a.players[3].position==='LAM'&&a.players[2].position==='RAM'&&a.players[3].orders==='SC2'&&b.players[3].position==='RW'&&b.parentId===a.id&&a.players[2].slot===9})()`,true),true);
  if(process.argv.includes('--final'))await (await import('./final.mjs')).finalQA({visit,check,call,ev,pause});
  if(process.argv.includes('--analysis'))await (await import('./analysis.mjs')).analysisQA({visit,check,ev});
  if(process.argv.includes('--region'))await (await import('./region.mjs')).regionQA({visit,check,call,ev,pause});

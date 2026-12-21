@@ -81,3 +81,12 @@ Phase 6-6 파일 지도에 기록한 판독·배치·필터·로컬 교정 모�
 
 ## Phase 7-2 · 전술 분석실
 web의 HTML 4개, css/review.css와 신규 css/studio.css, fonts의 Pretendard·라이선스로 화면 통합. js/studio.js·performance.js·report.js 추가, demo.js·analysis.js·insights.js·review.js에 예시와 실기록 분리, 차트와 리포트 연결. server.mjs와 pages.mjs 경로 갱신. tests/analysis.mjs·browser.mjs·final.mjs 및 README, FILE_MAP, DATA_FLOW, QA_REPORT, DEVELOPMENT_LOG 갱신. 파일 삭제·이동 없음. node tests/check.mjs 12건, stats/rules/lineup/sections/stability 및 Chrome --captures, --combined, --matches, --v2 --final --analysis --region --ocr, --batch, --details, --pages 통과. Pretendard 라이선스 22행 공백은 원문과 해시 일치 확인 후 유지.
+
+## 모바일 메뉴와 포메이션
+신규 web/js/navigation.js, formation.js 및 tests/formations.mjs. web의 HTML 4개와 css/studio.css·tactics.css에서 헤더·선택 상자 정리, js/demo.js·tactics.js에서 포커스와 배치 연결. server.mjs 허용 경로 및 tests/browser.mjs·final.mjs 회귀 검사 갱신. README, FILE_MAP, DATA_FLOW, QA_REPORT와 이 기록 갱신. node tests/check.mjs 12건, tests/formations.mjs 49건 및 Chrome --v2 --final --analysis --region --ocr, --pages 통과. 삭제·이동 없음.
+
+## 전술판 직접 이동
+web/tactics.html, web/js/tactics.js, web/css/tactics.css 직접 배치와 입력 정리. tests/browser.mjs 및 tests/final.mjs를 갱신해 숨김 필드를 제외한 레이블, 빈칸 이동·밖에서 취소·방향키·교환·버전 복원을 검사했다. README, FILE_MAP, DATA_FLOW 및 검증 문서 갱신. 신규·이동·삭제 파일 없음. node tests/check.mjs 12건, tests/formations.mjs 49건, Chrome --v2 --final --analysis --region --ocr 통과. 실기기 터치는 미검증.
+
+## 직접 배치 자동 포지션
+web/js/formation.js, web/js/tactics.js에서 이동과 역할 변경을 통합하고 web/tactics.html, web/css/tactics.css에 안내와 드래그 표시를 반영했다. tests/formations.mjs, tests/browser.mjs와 README.md, docs/{FILE_MAP,DATA_FLOW,QA_REPORT}.md를 갱신했다. 삭제·이동 없음. 로컬 검증 통과, 원격 미배포.

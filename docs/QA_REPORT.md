@@ -82,3 +82,13 @@ node tests/browser.mjs --pages로 /fc-insight-2/ 아래 네 화면을 390·1440p
 
 ## Phase 7-2 · 전술 분석실
 임시 Chrome에서 공개 빌드 네 페이지 320·390·768·1024·1440·1920px 가로 넘침, 빈 홈 및 저장 홈, 11명, 승무패, 리포트 링크, 모션 감소와 일반 진입 애니메이션 검사 통과. 초기 리포트 이름 충돌을 수정하고 키보드 테스트를 실제 메뉴 순서로 갱신했다. 실제 모바일 기기와 체감 피로도는 미검증.
+
+
+## 모바일 메뉴와 포메이션
+Chrome 로컬 키보드 메뉴 열기·Escape·포커스 복귀, 백업·복원 및 기존 전술 연결, 7×7 배치 전환 통과. Pages용 로컬 빌드에서 320·390·768·1024·1440·1920px 화면 검사. 실제 스마트폰은 미검증.
+
+## 전술판 직접 이동
+web/tactics.html, web/js/tactics.js, web/css/tactics.css 직접 배치와 입력 정리. tests/browser.mjs 및 tests/final.mjs를 갱신해 숨김 필드를 제외한 레이블, 빈칸 이동·밖에서 취소·방향키·교환·버전 복원을 검사했다. README, FILE_MAP, DATA_FLOW 및 검증 문서 갱신. 신규·이동·삭제 파일 없음. node tests/check.mjs 12건, tests/formations.mjs 49건, Chrome --v2 --final --analysis --region --ocr 통과. 실기기 터치는 미검증.
+
+## 직접 배치
+node tests/check.mjs 12건, node tests/formations.mjs 프리셋 전환 49건·이동 대상 2695건 통과. node tests/browser.mjs --v2 --final --analysis --region --ocr 통과. Chrome에서 RAM→CAM, LAM과 RAM 교환, 버전 저장과 과거 연결 확인. 실기기 터치 미검증.

@@ -116,3 +116,22 @@ summary{font-weight:650;min-height:44px;padding:10px 0}
  a,button,summary{transition:background-color .16s,color .16s,transform .16s}
  .pill:hover{transform:translateY(-2px)}
 }
+
+/* 모바일 전체 메뉴 · 내장 dialog의 포커스 제한 및 Escape 동작 유지 */
+#hamburger{display:none}
+#mobileMenu{margin:0 0 0 auto;width:min(100%,440px);height:100dvh;max-height:100dvh;max-width:100%;padding:16px 24px 40px;background:var(--bg);border-radius:0;overflow:auto}
+body:has(#mobileMenu[open]){overflow:hidden}
+#mobileMenu button,#mobileMenu a{display:flex;align-items:center;min-height:48px;padding:0;color:var(--fg);text-align:left}
+#mobileMenu>button{margin-left:auto;color:var(--mint);font-weight:650}
+#mobileMenu nav{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:16px 0 24px}
+#mobileMenu nav a{font-size:22px;min-height:62px;gap:16px;border-bottom:1px solid var(--line);box-shadow:none}
+#mobileMenu nav a[aria-current],#mobileMenu :is(a,button):hover{color:var(--mint)}
+#mobileMenu .icon{display:block;width:23px;height:23px}
+#mobileMenu div :is(button,a){color:var(--dim)}
+@media(max-width:800px){
+ header{padding:0;height:64px;flex-wrap:nowrap}
+ header>:not(.brand):not(#hamburger){display:none!important}
+ #hamburger{display:grid;place-items:center;width:48px;height:48px;color:var(--fg)}
+ #hamburger span{width:24px;height:2px;background:currentColor;box-shadow:0 -7px currentColor,0 7px currentColor}
+}
+@media(prefers-reduced-motion:no-preference){#mobileMenu[open]{animation:enter .18s ease-out}}

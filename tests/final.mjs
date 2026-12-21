@@ -37,7 +37,7 @@ export async function finalQA({visit,check,call,ev,pause}){
   for(const width of [320,390,720,768,1024,1440,1920]){
     for(const page of ['','review.html','tactics.html']){
       await visit(page,width);
-      assert.equal(await ev(`[...document.querySelectorAll('input,textarea,select')].every(n=>n.labels.length||n.getAttribute('aria-label'))`),true,page+' labels');
+      assert.equal(await ev(`[...document.querySelectorAll('input:not([type=hidden]),textarea,select')].every(n=>n.labels.length||n.getAttribute('aria-label'))`),true,page+' labels');
       assert.equal(await ev('matchMedia("(prefers-reduced-motion: reduce)").matches'),true);
       if(page==='review.html')await ev('document.querySelector("#backup").open=true');
       if(!page)await ev('document.querySelector("#toggle").click()');
@@ -51,6 +51,14 @@ export async function finalQA({visit,check,call,ev,pause}){
   };
   await key('Tab',9);
   await check('document.activeElement.matches("header .brand")');
+  await key('Tab',9);
+  await check('document.activeElement.id==="hamburger"');
+  await key('Enter',13);
+  await check('document.querySelector("#mobileMenu").open&&document.querySelectorAll("#mobileMenu nav a").length===5');
+  await key('Escape',27);
+  await check('document.activeElement.id==="hamburger"&&!document.querySelector("#mobileMenu").open');
+  await visit('',1440);
+  await key('Tab',9);
   for(let i=0;i<5;i++){
     await key('Tab',9);
     await check('document.activeElement===document.querySelectorAll("header nav a")['+i+']');

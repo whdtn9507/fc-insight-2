@@ -112,3 +112,12 @@ pages.mjs는 web의 미디어를 제외하고 정적 HTML·CSS·JS, pitch.svg �
 
 ## Phase 7-2 · 전술 분석실
 신규 web/css/studio.css는 공통 테마와 모션을, web/js/studio.js는 최신 전술·과제와 최근 리포트 연결을, web/js/performance.js는 performanceChart로 득실·승무패 차트를, web/js/report.js는 report로 경기별 읽기 전용 리포트를 만든다. web/fonts/PretendardVariable.woff2 및 Pretendard-LICENSE.txt는 로컬 폰트와 원문이다. pages.mjs와 server.mjs는 폰트와 모듈을 제공한다. tests/browser.mjs는 배포용 정적 경로와 모션도 검증한다.
+
+## 모바일 메뉴와 포메이션
+web/js/navigation.js는 네 화면 헤더의 모바일 dialog, web/js/formation.js는 identify·arrange와 7종 배치를 제공한다. web/js/tactics.js가 선택과 적용을 분리한다. tests/formations.mjs는 49개 배치 전환을 확인한다.
+
+
+## 전술판 직접 이동
+web/js/tactics.js의 targetSlot은 포인터 좌표를 5열·7행 칸으로 바꾸고 movePlayer가 선수 이동과 교환을 처리한다. web/tactics.html과 web/css/tactics.css에서 수동 배치·시즌 입력을 없애고 드래그 위치를 안내한다. tests/browser.mjs와 tests/final.mjs에서 포인터·키보드와 표시되는 입력의 레이블을 검증한다.
+
+- web/js/formation.js의 roleMap·planMove는 자리별 포지션과 교환 계획을 계산한다. web/js/tactics.js에서 미리보기와 실제 이동에 함께 사용한다. 구역 변경 시 tests/formations.mjs도 확인한다.

@@ -6,25 +6,51 @@ import {versions,versionName} from './storage.js';
 import {trainingEditor} from './training.js';
 import {checkPlayer,ruleFor} from './rules.js';
 const $=id=>document.getElementById(id);
-const slots=[1,3,5,9,16,18,25,26,28,29,32];
-const defaults='LS RS LAM RAM LDM RDM LB LCB RCB RB GK'.split(' ');
+import {formations,identify,arrange,roleMap,planMove} from './formation.js';
+const preset=$('formationSelect');
+for(const key of Object.keys(formations))preset.add(new Option(key,key));
+function syncFormation(){
+  const actual=identify(players);
+  preset.value=actual;$('applyFormation').disabled=true;
+  $('formationInfo').textContent='현재 '+(actual||'직접 배치')+' · 이동 시 포지션 자동 변경';
+}
+preset.onchange=()=>{
+  const next=arrange(players,preset.value);
+  const count=next?.filter((p,i)=>p.position!==players[i].position).length;
+  $('applyFormation').disabled=!next||identify(players)===preset.value;
+  $('formationInfo').textContent=next?'포지션 변경 '+count+'명 · 적용 후 새 버전으로 저장하세요.':'골키퍼를 한 명으로 맞춰 주세요.';
+};
+$('applyFormation').onclick=()=>{
+  const next=arrange(players,preset.value);
+  if(!next)return;
+  const changed=next.filter((p,i)=>p.position!==players[i].position&&(p.orders.trim()||p.verifiedCode));
+  if(changed.length&&!confirm(changed.map(p=>p.name||p.position).join(', ')+' · 포지션이 바뀐 '+changed.length+'명의 개인 지시를 편집본에서 지울까요? 저장한 버전은 유지됩니다.')){syncFormation();return}
+  for(const p of changed){p.orders='';p.verifiedCode=''}
+  tracker?.reset();
+  players=next;roles=roleMap(players);dirty=true;select(selected);
+  $('formationInfo').textContent=preset.value+' 적용 완료 · 새 버전으로 저장하면 이전 배치도 유지됩니다.';
+};
 const fields=['name','season','level','attack','defense','orders'];
 const team=['squad','label','back','front','set'];
-let players,selected,base,dirty=false,rows=[];
+let roles,players,selected,base,dirty=false,rows=[];
 const report=text=>$('feedback').textContent=text;
 for(const role of positions){
   $('position').add(new Option(role,role));
 }
-for(let i=0;i<35;i++)$('slot').add(new Option('ABCDEFG'[Math.floor(i/5)]+(i%5+1),i));
+
 for(const key of ['attack','defense']){
   for(const n of ['','1','2','3'])$(key).add(new Option(n||'미확인',n));
 }
 const training=trainingEditor(()=>players[selected],()=>{dirty=true});
 function paint(){
+  cancelDrag();
+  syncFormation();
   $('pitch').replaceChildren();
   players.forEach((p,i)=>{
     const button=document.createElement('button');
     button.type='button';
+    button.dataset.index=i;button.dataset.slot=p.slot;
+    button.setAttribute('aria-describedby','moveHelp');
     button.style.gridRow=Math.floor(p.slot/5)+1;
     button.style.gridColumn=p.slot%5+1;
     button.setAttribute('aria-pressed',String(i===selected));
@@ -41,7 +67,7 @@ function select(i,focus=false){
   $('playerError').textContent='';
   selected=i;
   const p=players[i];
-  for(const key of [...fields,'slot','position'])$(key).value=p[key];
+  for(const key of [...fields,'position'])$(key).value=p[key];
   $('playerHeading').textContent='개인전술 · '+(i+1)+' / 11';
   paint();
   training.render();
@@ -52,12 +78,13 @@ function load(v){
   tracker?.reset();
   base=v;
   $('rule').value=ruleFor(v?.ruleId).id;
-  players=v?structuredClone(v.players):defaults.map((position,i)=>({
-    name:'',position,slot:slots[i],season:'',level:'',attack:'',defense:'',orders:''
+  players=v?structuredClone(v.players):formations['4-2-2-2'].map(({position,slot})=>({
+    name:'',position,slot,season:'',level:'',attack:'',defense:'',orders:''
   }));
   for(const key of team)$(key).value=v?.[key]??'';
+  roles=roleMap(players);
   $('versions').value=v?.id??'';
-  $('basis').textContent=v?'편집 기준 · '+versionName(v)+' / 저장하면 별도 버전이 생성됩니다.':'4-2-2-2 기본 배치입니다. 선발 11명과 GK 1명을 확인하세요.';
+  $('basis').textContent=v?'편집 기준 · '+versionName(v)+' / 저장하면 별도 버전이 생성됩니다.':'선발 11명과 GK 1명을 확인하세요.';
   dirty=false;
   $('ocr').dispatchEvent(new Event('clear-ocr'));
   report('');
@@ -79,14 +106,110 @@ for(const key of fields)$(key).oninput=()=>{
   if(key==='level')training.update();
   if(key==='name')paint();
 };
-$('slot').onchange=()=>{
-  const p=players[selected],slot=Number($('slot').value);
-  const other=players.find(x=>x.slot===slot);
-  if(other)other.slot=p.slot;
-  p.slot=slot;
+// 드래그·빈칸 클릭·키보드 모두 미리보기와 동일한 이동 계획을 쓴다.
+const pitch=$('pitch');
+let drag=null,ignoreClick=false;
+function movePlayer(index,slot){
+  const moves=planMove(players,index,slot,roles);
+  if(!moves){
+    if(slot!=null&&slot!==players[index].slot)$('formationInfo').textContent='골키퍼는 마지막 줄로 이동하거나 다른 선수와 교환하세요.';
+    return;
+  }
+  const changed=moves.filter(m=>players[m.index].position!==m.position);
+  if(changed.some(m=>players[m.index].verifiedCode)&&!confirm('포지션이 변경되는 선수의 기존 공식 지시 코드를 해제할까요? 메모는 유지됩니다.'))return;
+  const note=changed.some(m=>players[m.index].orders?.trim());
+  const summary=moves.map(({index,position})=>{
+    const p=players[index];
+    return (p.name||'선수 '+(index+1))+' '+p.position+' → '+position;
+  });
+  for(const m of moves){
+    const p=players[m.index];
+    roles[p.slot]=p.position;
+    if(p.position!==m.position&&p.verifiedCode)p.verifiedCode='';
+    p.slot=m.slot;p.position=m.position;
+  }
   dirty=true;
-  paint();
-};
+  select(index);
+  pitch.querySelectorAll('button')[index].focus({preventScroll:true});
+  $('formationInfo').textContent=summary.join(' / ')+(note?' · 기존 지시 메모는 유지했습니다. 호환성을 확인하세요.':'');
+}
+function targetSlot(x,y){
+  const rect=pitch.getBoundingClientRect(),style=getComputedStyle(pitch);
+  const left=rect.left+parseFloat(style.paddingLeft),top=rect.top+parseFloat(style.paddingTop);
+  const w=rect.width-2*parseFloat(style.paddingLeft),h=rect.height-2*parseFloat(style.paddingTop);
+  if(x<left||y<top||x>=left+w||y>=top+h)return null;
+  const dx=parseFloat(style.columnGap),dy=parseFloat(style.rowGap);
+  return Math.floor((x-left+dx/2)*5/(w+dx))+5*Math.floor((y-top+dy/2)*7/(h+dy));
+}
+function cancelDrag(){
+  if(!drag)return;
+  const {button,marker,id}=drag;
+  drag=null;
+  marker.remove();button.querySelector('b')?.remove();
+  button.classList.remove('moving');
+  button.style.removeProperty('transform');
+  pitch.classList.remove('dragging');
+  if(button.hasPointerCapture(id))button.releasePointerCapture(id);
+}
+pitch.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  ignoreClick=false;
+  const button=e.target.closest('button');
+  if(!button)return;
+  const marker=document.createElement('span');
+  marker.className='landing';marker.setAttribute('aria-hidden','true');
+  button.setPointerCapture(e.pointerId);
+  drag={button,marker,index:Number(button.dataset.index),id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+pitch.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!ignoreClick&&Math.hypot(dx,dy)<6)return;
+  ignoreClick=true;
+  const {button,marker}=drag;
+  if(!marker.isConnected){
+    pitch.append(marker);pitch.classList.add('dragging');button.classList.add('moving');
+  }
+  button.style.transform='translate('+dx+'px,'+dy+'px)';
+  const slot=targetSlot(e.clientX,e.clientY);
+  marker.hidden=slot===null;
+  if(slot===null)drag.button.querySelector('b')?.remove();
+  if(slot!==null){
+    marker.style.gridArea=(Math.floor(slot/5)+1)+' / '+(slot%5+1);
+    const moves=planMove(players,drag.index,slot,roles);
+    marker.classList.toggle('swap',moves?.length===2);
+    marker.textContent=moves?.[0].position??(players[drag.index].slot===slot?'':'불가');
+    drag.button.querySelector('b')?.remove();
+    if(marker.textContent){
+      const label=document.createElement('b');
+      label.textContent=marker.textContent;
+      drag.button.append(label);
+    }
+  }
+});
+pitch.addEventListener('pointerup',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const {index}=drag;
+  cancelDrag();
+  if(ignoreClick)movePlayer(index,targetSlot(e.clientX,e.clientY));
+});
+pitch.addEventListener('click',e=>{
+  if(ignoreClick&&e.detail){e.stopImmediatePropagation();e.preventDefault();return}
+  if(e.target===pitch&&e.detail)movePlayer(selected,targetSlot(e.clientX,e.clientY));
+},true);
+pitch.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){cancelDrag();return}
+  const button=e.target.closest('button');
+  if(!button||drag||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+  e.preventDefault();
+  const index=Number(button.dataset.index),slot=players[index].slot;
+  const next=slot+({ArrowLeft:-1,ArrowRight:1,ArrowUp:-5,ArrowDown:5})[e.key];
+  if(next<0||next>=35||Math.abs(next%5-slot%5)>1)return;
+  movePlayer(index,next);
+});
+for(const type of ['pointercancel','lostpointercapture'])pitch.addEventListener(type,e=>{if(e.pointerId===drag?.id)cancelDrag()});
+window.addEventListener('blur',cancelDrag);
+
 $('position').onchange=()=>{
   const p=players[selected];
   if((p.orders.trim()||p.verifiedCode)&&!confirm('포지션이 바뀌면 기존 지시의 호환성을 알 수 없습니다. 지시를 지우고 변경할까요?')){
@@ -95,6 +218,7 @@ $('position').onchange=()=>{
   }
   p.orders=$('orders').value='';
   p.position=$('position').value;
+  roles[p.slot]=p.position;
   p.verifiedCode='';
   training.render();
   dirty=true;
@@ -140,7 +264,7 @@ function applyReviewed(next){
     const {error}=checkPlayer(p,ruleFor($('rule').value));
     if(error)throw Error(error);
   }
-  players=next;dirty=true;select(selected);
+  players=next;roles=roleMap(players);dirty=true;select(selected);
 }
 setupLineup(()=>players,applyReviewed);
 tracker=setupCombined(()=>players,()=>rows,applyReviewed);
