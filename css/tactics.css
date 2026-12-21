@@ -40,8 +40,8 @@
 @media(max-width:480px){#applyFormation,#fresh{font-size:14px;padding:8px 12px}.versions,.formationTools{gap:8px}}
 @media(forced-colors:active){#editor select,.versions select{appearance:auto;background-image:none}}
 
-/* 선수 버튼에서만 터치 스크롤을 잠그고 빈 잔디에서는 페이지 이동을 허용한다. */
-#pitch button{touch-action:none;user-select:none;cursor:grab}
+/* 기본 스크롤은 유지하고 길게 누른 뒤의 이동만 tactics.js에서 처리한다. */
+#pitch button{touch-action:auto;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}
 #pitch.dragging{cursor:grabbing;overflow:hidden}
 #pitch button.moving{z-index:3;cursor:grabbing;opacity:.88;outline:2px solid var(--mint);transition:none}
 #pitch .landing{z-index:2;pointer-events:none;border:2px dashed #d6ffe8;border-radius:9px;background:#91efbc42}

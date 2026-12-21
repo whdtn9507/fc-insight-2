@@ -144,6 +144,7 @@ function targetSlot(x,y){
 function cancelDrag(){
   if(!drag)return;
   const {button,marker,id}=drag;
+  clearTimeout(drag.timer);
   drag=null;
   marker.remove();button.querySelector('b')?.remove();
   button.classList.remove('moving');
@@ -152,18 +153,40 @@ function cancelDrag(){
   if(button.hasPointerCapture(id))button.releasePointerCapture(id);
 }
 pitch.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.button!==0)return;
+  if(!e.isPrimary){cancelDrag();return}
+  if(drag||e.button!==0)return;
   ignoreClick=false;
   const button=e.target.closest('button');
   if(!button)return;
   const marker=document.createElement('span');
   marker.className='landing';marker.setAttribute('aria-hidden','true');
   button.setPointerCapture(e.pointerId);
-  drag={button,marker,index:Number(button.dataset.index),id:e.pointerId,x:e.clientX,y:e.clientY};
+  drag={button,marker,index:Number(button.dataset.index),id:e.pointerId,x:e.clientX,y:e.clientY,touch:e.pointerType==='touch'};
+  if(drag.touch){
+    const pending=drag;
+    drag.timer=setTimeout(()=>{
+      if(drag!==pending)return;
+      pending.ready=true;
+      button.classList.add('moving');
+    },320);
+  }
+});
+// 짧은 스와이프는 브라우저에 맡기고 길게 누른 손가락 한 개만 전술판에서 처리한다.
+pitch.addEventListener('touchmove',e=>{
+  if(!drag?.touch)return;
+  if(e.touches.length!==1||!e.cancelable){cancelDrag();return}
+  if(drag.ready)e.preventDefault();
+},{passive:false});
+pitch.addEventListener('contextmenu',e=>{
+  if(drag?.touch)e.preventDefault();
 });
 pitch.addEventListener('pointermove',e=>{
   if(!drag||e.pointerId!==drag.id)return;
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(drag.touch&&!drag.ready){
+    if(Math.hypot(dx,dy)>=6)cancelDrag();
+    return;
+  }
   if(!ignoreClick&&Math.hypot(dx,dy)<6)return;
   ignoreClick=true;
   const {button,marker}=drag;
