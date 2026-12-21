@@ -92,3 +92,6 @@ web/tactics.html, web/js/tactics.js, web/css/tactics.css 직접 배치와 입력
 
 ## 직접 배치
 node tests/check.mjs 12건, node tests/formations.mjs 프리셋 전환 49건·이동 대상 2695건 통과. node tests/browser.mjs --v2 --final --analysis --region --ocr 통과. Chrome에서 RAM→CAM, LAM과 RAM 교환, 버전 저장과 과거 연결 확인. 실기기 터치 미검증.
+
+## 모바일 전술판 터치
+Chrome 터치 에뮬레이션 320·390·768px에서 카드 위 스크롤, 길게 누른 후 스크롤 고정, 취소, RAM→CAM 이동 및 LAM과 교환 통과. 실제 Android와 iOS 기기 미검증.

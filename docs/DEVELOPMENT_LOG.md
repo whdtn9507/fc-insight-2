@@ -90,3 +90,6 @@ web/tactics.html, web/js/tactics.js, web/css/tactics.css 직접 배치와 입력
 
 ## 직접 배치 자동 포지션
 web/js/formation.js, web/js/tactics.js에서 이동과 역할 변경을 통합하고 web/tactics.html, web/css/tactics.css에 안내와 드래그 표시를 반영했다. tests/formations.mjs, tests/browser.mjs와 README.md, docs/{FILE_MAP,DATA_FLOW,QA_REPORT}.md를 갱신했다. 삭제·이동 없음. 로컬 검증 통과, 원격 미배포.
+
+## 모바일 전술판 터치
+web/tactics.html 안내, web/css/tactics.css 기본 스크롤, web/js/tactics.js 320ms 길게 누르기 및 취소, tests/browser.mjs 터치 회귀, docs/FILE_MAP.md 및 QA_REPORT.md 갱신. 파일 생성·삭제·이동 없음. node tests/formations.mjs 및 node tests/browser.mjs --pages 통과. 실기기 확인은 남아 있다.

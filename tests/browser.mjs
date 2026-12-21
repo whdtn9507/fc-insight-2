@@ -1,4 +1,4 @@
-// browser.mjs | 임시 Chrome 프로필로 review.html과 예시 MP4만 검사. 본인 프로필 사용 금지.
+// browser.mjs | 임시 Chrome 프로필로 로컬 및 Pages 화면과 터치 조작 검사. 본인 프로필 사용 금지.
 import {server as local} from '../server.mjs';
 import {createServer} from 'node:http';
 import {mkdtemp,readFile,rm} from 'node:fs/promises';
@@ -64,6 +64,42 @@ try{
      if(name==='index'){await ev("document.querySelector('[data-action=goal]').click()");await check("document.querySelector('#analysis').textContent.includes('크로스')")}
      console.log('PASS Pages',name,width);
    }
+   // 실제 터치 이벤트로 스크롤, 길게 눌러 이동, 교환, 취소를 검증한다.
+   await call('Emulation.setTouchEmulationEnabled',{enabled:true});
+   for(const width of [320,390,768]){
+     await visit('tactics.html',width);
+     await call('Emulation.setDeviceMetricsOverride',{width,height:740,deviceScaleFactor:2,mobile:true});
+     const center=async()=>{
+       await ev("document.getElementById('pitch').scrollIntoView({block:'center',behavior:'instant'})");
+       await pause(180);
+       return ev("[...document.querySelectorAll('#pitch button')].map(b=>{const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})");
+     };
+     const touch=(type,p)=>call('Input.dispatchTouchEvent',{type,touchPoints:p?[p]:[]});
+     let pts=await center(), y=await ev('scrollY');
+     await touch('touchStart',pts[3]);
+     for(let i=1;i<=5;i++)await touch('touchMove',{x:pts[3].x,y:pts[3].y-20*i});
+     await pause(150);await touch('touchEnd');
+     await check("scrollY>"+y+"&&document.querySelectorAll('#pitch button')[3].dataset.slot==='9'");
+     await pause(300);
+     pts=await center();y=await ev('scrollY');
+     const mid={x:(pts[2].x+pts[3].x)/2,y:pts[3].y};
+     async function slide(from,to,end='touchEnd'){
+       await touch('touchStart',from);await pause(390);
+       await check("!!document.querySelector('#pitch .moving')");
+       await touch('touchMove',{x:from.x,y:from.y+65});
+       await touch('touchMove',to);await touch(end);await pause(120);
+       await check("Math.abs(scrollY-"+y+")<2&&!document.querySelector('#pitch .moving')");
+     }
+     await slide(pts[3],mid,'touchCancel');
+     await check("document.querySelectorAll('#pitch button')[3].dataset.slot==='9'");
+     await slide(pts[3],mid);
+     await check("document.getElementById('position').value==='CAM'");
+     await slide(mid,pts[2]);
+     await check("document.getElementById('position').value==='LAM'&&document.querySelectorAll('#pitch button')[2].textContent.startsWith('CAM')");
+     await ev('window.onbeforeunload=null');
+     console.log('PASS touch scroll, cancel, move, swap',width);
+   }
+   await call('Emulation.setTouchEmulationEnabled',{enabled:false});
    await (await import('./details.mjs')).storedCharts({visit,ev,check});
    await visit('index.html',390);
    await check("document.querySelectorAll('#formation>span').length===11&&document.querySelector('#myForm .donut')");

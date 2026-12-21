@@ -121,3 +121,5 @@ web/js/navigation.js는 네 화면 헤더의 모바일 dialog, web/js/formation.
 web/js/tactics.js의 targetSlot은 포인터 좌표를 5열·7행 칸으로 바꾸고 movePlayer가 선수 이동과 교환을 처리한다. web/tactics.html과 web/css/tactics.css에서 수동 배치·시즌 입력을 없애고 드래그 위치를 안내한다. tests/browser.mjs와 tests/final.mjs에서 포인터·키보드와 표시되는 입력의 레이블을 검증한다.
 
 - web/js/formation.js의 roleMap·planMove는 자리별 포지션과 교환 계획을 계산한다. web/js/tactics.js에서 미리보기와 실제 이동에 함께 사용한다. 구역 변경 시 tests/formations.mjs도 확인한다.
+
+- web/js/tactics.js의 pointerdown·touchmove와 web/css/tactics.css가 길게 누른 이동과 스크롤을 구분한다. web/tactics.html에 조작법을 표시하며 tests/browser.mjs의 slide로 검증한다.
