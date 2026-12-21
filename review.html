@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- review.html | 개인 경기 입력·장면·기록 목록. review.js와 ocr.js 사용. 캡처 판독은 로컬에서만 처리한다. -->
+<html lang="ko"><head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 경기 복기 — FC Insight</title>
+<link rel="stylesheet" href="css/demo.css"><link rel="stylesheet" href="css/review.css"><link rel="stylesheet" href="css/ocr.css"></head>
+<body>
+<div class="sky"><header><a class="brand" href="index.html"><i></i>FC Insight</a><a class="pill" href="#history">내 기록 보기 ↓</a></header><p style="padding:8px 5%;font-size:14px;line-height:1.6">웹 미리보기 · 기록은 이 브라우저에 저장됩니다. 영상 예시와 Windows OCR은 로컬 전용입니다.</p>
+<div class="intro"><strong>개인 기록　 /　 이 브라우저에만 저장</strong><h1>한 경기 돌아보기</h1>
+<p>장면을 짚어 보고 다음 경기에서 바꿀 한 가지를 정하세요.</p></div></div>
+<main>
+<form id="review" autocomplete="off">
+<div class="workspace">
+<div class="viewer">
+<h2>경기 영상</h2>
+<video id="video" controls playsinline muted preload="metadata" aria-label="내 경기 영상"></video>
+<label class="picker">영상 선택 또는 다시 연결<input id="file" type="file" accept="video/*"></label>
+<p id="mediaState" role="status"></p>
+<p class="hint">원본은 기기에 남습니다. 다시 열 때 같은 파일을 선택하세요. 영상 없이도 결과와 과제를 저장할 수 있습니다.</p>
+<button type="button" id="unlink" hidden>영상 연결 해제</button>
+<details id="detailBatch"><summary>경기 상세 일괄 등록</summary>
+<p class="hint">공개 미리보기에서는 12행 통계표를 기기에서 판독합니다. 점수와 결과는 직접 입력하세요.</p>
+<label>상세 화면 1~6장<input type="file" multiple id="detailFiles" accept="image/png,image/jpeg,image/webp"></label>
+<button type="button" id="detailRead">상세 일괄 판독</button>
+<div id="detailRows"></div><p role="status" id="detailMessage"></p>
+<button type="button" id="detailSave" disabled>검수한 경기 일괄 저장</button></details>
+<details id="ocr" hidden inert style="display:none"><summary>경기 결과 캡처 판독</summary>
+<p class="hint">PNG·JPG·WebP 한 장을 선택하세요. 판독을 누르면 이 PC의 Windows OCR에서만 처리합니다. 이미지는 저장하지 않습니다.</p>
+<label>캡처 이미지<input id="capture" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<img id="source" hidden alt="직접 검수할 캡처 원본">
+<div id="region" hidden>
+<label>문자 보정<select id="tone"><option value="plain">원본 색상</option><option value="dark">어두운 배경 · 밝은 글자</option><option value="contrast">밝은 배경 · 흐린 글자</option></select></label>
+<details><summary>판독 영역 조절</summary>
+<p class="hint">원본의 왼쪽 위를 0%로 봅니다. 한 선수나 점수판이 남도록 조절하세요.</p>
+<label>왼쪽 <span id="leftEdgeValue"></span><input type="range" id="leftEdge" min="0" max="100" value="0"></label>
+<label>위쪽 <span id="topEdgeValue"></span><input type="range" id="topEdge" min="0" max="100" value="0"></label>
+<label>오른쪽 <span id="rightEdgeValue"></span><input type="range" id="rightEdge" min="0" max="100" value="100"></label>
+<label>아래쪽 <span id="bottomEdgeValue"></span><input type="range" id="bottomEdge" min="0" max="100" value="100"></label>
+<button id="whole" type="button">전체 영역과 원본 색상으로</button></details>
+<p>판독할 영역 · <span id="regionSize"></span></p><canvas id="regionPreview" aria-label="보정한 판독 영역 미리보기"></canvas></div>
+<div class="row"><button type="button" id="recognize" disabled>문자 판독</button><button type="button" id="dismiss">캡처 비우기</button></div>
+<p id="ocrMessage" role="status"></p>
+<div id="verify" hidden>
+<section id="panelReview" aria-label="화면별 검수"></section>
+<section id="batchArea" aria-label="여러 경기 등록"></section>
+<label>인식 원문<textarea id="raw" readonly></textarea></label>
+<div id="mapping"><label>인식한 줄<select id="line"></select></label>
+<label>가져올 항목<select id="field"></select></label>
+<button type="button" id="mapLine">선택한 줄을 후보로 가져오기</button></div>
+<p class="hint">후보를 직접 고치세요. 빈칸은 기존 입력을 유지합니다. 경기 시계와 점수의 혼동에 주의하세요.</p>
+<strong id="ocrTarget"></strong>
+<label >내 팀 위치<select id="side"><option value="">직접 선택</option><option value="left">왼쪽</option><option value="right">오른쪽</option></select></label>
+<div id="ocrValues"></div>
+<label class="consent"><input type="checkbox" id="checked">원본과 입력 대상을 확인했습니다.</label>
+<button class="pill" type="button" id="apply" disabled>검수한 값 반영</button>
+</div></details>
+</div>
+<div class="notes">
+<h2 id="heading">경기 결과</h2>
+<label>경기 이름<input id="title" required maxlength="80" placeholder="예: 스페인 공식경기"></label>
+<div class="pair"><label>내 팀 득점<input id="goals" type="number" required min="0" max="99" inputmode="numeric"></label>
+<label>실점<input id="against" type="number" required min="0" max="99" inputmode="numeric"></label></div>
+<label>경기 결과<select id="ending"><option value="">점수로 승무패 구분</option><option>승</option><option>무</option><option>패</option><option>몰수승</option><option>몰수패</option></select></label>
+<div id="performance"></div>
+<label>사용한 전술 버전 (선택)<select id="tactic"><option value="">연결 안 함</option></select></label>
+<p class="hint" id="versionNote"></p><div class="buttons"><a id="viewTactic" target="_blank" rel="noopener" hidden>선택한 전술 보기 ↗</a><a href="tactics.html" target="_blank" rel="noopener">전술 만들기 ↗</a></div>
+<label>경기 메모 (선택)<textarea id="memo" maxlength="2000" placeholder="어떤 상황이 어려웠나요?"></textarea></label>
+<h2>근거 장면</h2>
+<div id="scenes"></div>
+<button type="button" id="add" disabled>＋ 장면 추가</button>
+<h2>지난 과제 확인</h2>
+<label>이번 경기에 가져온 과제 (선택)<select id="prior"><option value="">선택하지 않음</option></select></label>
+<p id="trialText" class="hint"></p>
+<label>이번 경기 적용 결과<select id="outcome" disabled></select></label>
+<label>확인 근거 (선택)<textarea id="trialNote" maxlength="500" disabled></textarea></label>
+<p class="hint">선택한 문구는 이 경기에 복사됩니다. 원래 기록을 수정하거나 삭제해도 복사본은 유지됩니다.</p>
+<h2>다음 경기 과제</h2>
+<label>시험할 변화 한 가지<textarea id="task" maxlength="500" required placeholder="다음 경기에서 무엇을 다르게 해 볼까요?"></textarea></label>
+<p class="hint">영상 원본과 파일명은 저장하지 않습니다. 브라우저 데이터 삭제 시 기록도 사라집니다.</p>
+<div class="buttons"><button class="pill" id="save" type="submit">복기 저장</button><button id="clear" type="button">새 경기</button></div>
+<p id="message" role="status"></p>
+</div></div></form>
+<section id="history"><h2>내 경기 기록</h2><a href="analysis.html">전술별 누적 분석 보기 →</a><p id="historyStatus" tabindex="-1" role="status"></p><div id="matches"></div>
+<details id="backup"><summary>개인 기록 백업 및 복구</summary>
+<p>저장한 경기와 전술만 담습니다. 원본 영상·캡처와 예시 과제는 제외됩니다. 메모가 포함된 평문 파일이므로 개인 기기에 보관하세요.</p>
+<button type="button" id="export">JSON 백업 내려받기</button>
+<label>내 백업에서 없는 기록만 복구<input id="backupFile" type="file" accept=".json,application/json"></label>
+<p id="backupStatus" role="status"></p></details></section>
+</main>
+<template id="scene"><fieldset>
+<legend>장면</legend>
+<label>종류<select class="kind"><option>득점</option><option>실점</option><option>기타</option></select></label>
+<div class="pair"><label>시작 (초)<input class="start" required type="number" min="0" step="any"></label>
+<label>종료 (초)<input class="end" required type="number" min="0" step="any"></label></div>
+<div class="pair"><button type="button" class="markStart">현재 위치로 시작</button><button type="button" class="markEnd">현재 위치로 종료</button></div>
+<label>경기 시계 (선택)<input class="clock" placeholder="예: 43분" maxlength="24"></label>
+<label>관찰한 사실<textarea class="fact" required maxlength="1500"></textarea></label>
+<label>가능한 원인 (선택)<textarea class="cause" maxlength="1500"></textarea></label>
+<div class="buttons"><button type="button" class="play">구간 재생</button><button type="button" class="discard">장면 제거</button></div>
+</fieldset></template>
+<script type="module" src="js/review.js"></script><script type="module" src="js/ocr.js"></script></body></html>

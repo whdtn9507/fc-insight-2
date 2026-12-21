@@ -1,0 +1,98 @@
+<!doctype html>
+<!-- tactics.html | 개인 스쿼드와 버전 편집. tactics.js와 ocr.js 사용. 검수 전 후보와 원본을 저장하지 않는다. -->
+<html lang="ko"><head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 전술 — FC Insight</title><link rel="stylesheet" href="css/demo.css"><link rel="stylesheet" href="css/review.css"><link rel="stylesheet" href="css/tactics.css"><link rel="stylesheet" href="css/ocr.css"></head>
+<body><div class="sky"><header><a class="brand" href="index.html"><i></i>FC Insight</a><a class="pill" href="review.html">내 경기 복기 ↗</a></header><p style="padding:8px 5%;font-size:14px;line-height:1.6">웹 미리보기 · 기록은 이 브라우저에 저장됩니다. 영상 예시와 Windows OCR은 로컬 전용입니다.</p>
+<div class="intro"><strong>개인 기록　 /　 전술 편집</strong><h1>내 전술 만들기</h1><p>선발과 지시를 한 버전으로 남겨 두세요. 이전 경기는 당시 설정을 유지합니다.</p></div></div>
+<main>
+<div class="versions"><label>저장한 전술<select id="versions"><option value="">새 스쿼드</option></select></label><button id="fresh" type="button">＋ 새 스쿼드</button></div>
+<details id="merge" hidden inert style="display:none">
+<summary>여러 캡처로 선발 11명 등록</summary>
+<p>선발 목록과 개인전술판을 함께 선택하세요. 팀전술과 배치도는 선택 사항입니다. 배치도는 원본 대조에 사용합니다.</p>
+<label>캡처 2~4장<input type="file" id="mergeFiles" multiple accept="image/png,image/jpeg,image/webp"></label>
+<button type="button" id="mergeRead">통합 판독</button> <button type="button" id="mergeReset">비우기</button>
+<p><label><input type="checkbox" id="keepCorrections"> 새 버전 저장 시 이름·배지 교정을 이 브라우저에 기억</label> <button type="button" id="forgetCorrections">교정 이력 지우기</button></p>
+<div id="mergeRows"></div>
+<p role="status" id="mergeStatus"></p>
+<button type="button" id="mergeApply" disabled>11명 검수 후 일괄 반영</button>
+</details>
+<form id="editor" autocomplete="off">
+<div class="workspace">
+<div class="viewer">
+<div class="row"><h2>선발 배치</h2><strong id="count"></strong></div>
+<div id="pitch" role="group" aria-label="선발 선수 선택"></div>
+<p class="hint">공격 방향 ↑　선수를 선택한 뒤 배치 칸을 바꾸세요. 다른 선수가 있으면 두 위치가 교환됩니다. 포지션은 따로 지정합니다.</p>
+<details id="ocr" hidden inert style="display:none"><summary>스쿼드·전술 캡처 판독</summary>
+<p class="hint">PNG·JPG·WebP 한 장을 선택하세요. 판독을 누르면 이 PC의 Windows OCR에서만 처리합니다. 이미지는 저장하지 않습니다.</p>
+<label>캡처 이미지<input id="capture" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<img id="source" hidden alt="직접 검수할 캡처 원본">
+<div id="region" hidden>
+<label>문자 보정<select id="tone"><option value="plain">원본 색상</option><option value="dark">어두운 배경 · 밝은 글자</option><option value="contrast">밝은 배경 · 흐린 글자</option></select></label>
+<details><summary>판독 영역 조절</summary>
+<p class="hint">원본의 왼쪽 위를 0%로 봅니다. 한 선수나 점수판이 남도록 조절하세요.</p>
+<label>왼쪽 <span id="leftEdgeValue"></span><input type="range" id="leftEdge" min="0" max="100" value="0"></label>
+<label>위쪽 <span id="topEdgeValue"></span><input type="range" id="topEdge" min="0" max="100" value="0"></label>
+<label>오른쪽 <span id="rightEdgeValue"></span><input type="range" id="rightEdge" min="0" max="100" value="100"></label>
+<label>아래쪽 <span id="bottomEdgeValue"></span><input type="range" id="bottomEdge" min="0" max="100" value="100"></label>
+<button id="whole" type="button">전체 영역과 원본 색상으로</button></details>
+<p>판독할 영역 · <span id="regionSize"></span></p><canvas id="regionPreview" aria-label="보정한 판독 영역 미리보기"></canvas></div>
+<div class="row"><button type="button" id="recognize" disabled>문자 판독</button><button type="button" id="dismiss">캡처 비우기</button></div>
+<p id="ocrMessage" role="status"></p>
+<div id="verify" hidden>
+<section id="panelReview" aria-label="화면별 검수"></section>
+<label>인식 원문<textarea id="raw" readonly></textarea></label>
+<section id="comparison" aria-label="원본과 영역별 판독 결과 대조"></section>
+<details id="lineup">
+<summary>선발 11명 · 전술표 매칭</summary>
+<label>선수별 한 줄로 수정<textarea id="lineupText" spellcheck="false" placeholder="RAM 니코 9강 3/2 SC2"></textarea></label>
+<p>자동 연결은 문자 정확도를 보장하지 않습니다. 이름과 코드를 이미지와 대조하세요.</p><p>한 줄 예시 · RAM 니코 9강 3/2 SC2 시즌은 | 시즌: 값 으로 구분합니다. 빈 항목은 유지하며 코드는 메모로만 반영합니다.</p>
+<div class="row"><button type="button" id="rematch">다시 매칭</button><button type="button" id="chooseRows">자동 연결 행 선택</button></div>
+<div id="lineupRows"></div>
+<p role="status" id="lineupStatus"></p>
+<button type="button" id="applyRows">선택한 행 전술판에 반영</button>
+</details>
+<div id="mapping"><label>인식한 줄<select id="line"></select></label>
+<label>가져올 항목<select id="field"></select></label>
+<button type="button" id="mapLine">선택한 줄을 후보로 가져오기</button></div>
+<p class="hint">후보를 직접 고치세요. 빈칸은 기존 입력을 유지합니다. 선수 한 명씩 지정합니다. 개인 지시는 미검증 메모로만 반영합니다.</p>
+<strong id="ocrTarget"></strong>
+<label hidden>내 팀 위치<select id="side"><option value="">직접 선택</option><option value="left">왼쪽</option><option value="right">오른쪽</option></select></label>
+<div id="ocrValues"></div>
+<label class="consent"><input type="checkbox" id="checked">원본과 입력 대상을 확인했습니다.</label>
+<button class="pill" type="button" id="apply" disabled>검수한 값 반영</button>
+</div></details>
+</div>
+<div class="notes">
+<h2>스쿼드 설정</h2>
+<label>게임 규칙 기준 · 선발 전체<select id="rule"></select></label>
+<a id="official" hidden target="_blank" rel="noopener" href="#">집중훈련 적용 공지 ↗</a>
+<label>스쿼드 이름<input id="squad" required maxlength="60" placeholder="예: 스페인"></label>
+<label>버전 이름<input id="label" required maxlength="60" placeholder="예: 측면 전개"></label>
+<h2 id="playerHeading">개인전술</h2>
+<p id="playerError" role="alert"></p><label>선수 이름<input id="name" maxlength="48" placeholder="필수"></label>
+<div class="pair"><label>배치 칸<select id="slot"></select></label><label>포지션<select id="position"></select></label></div>
+<div class="pair"><label>시즌<input id="season" maxlength="32"></label><label>강화 단계<input id="level" type="number" min="1" max="99"></label></div>
+<div class="pair"><label>공격 참여도<select id="attack"></select></label><label>수비 참여도<select id="defense"></select></label></div>
+<label>공식 개인전술 코드<select id="code" disabled></select></label>
+<p class="hint" id="codeState"></p>
+<label>개인 지시 메모 · 코드와 내용<textarea id="orders" maxlength="600" placeholder="현재 적용한 지시를 입력하세요."></textarea></label>
+<h3>집중훈련</h3>
+<p class="hint">현재 적용된 증가량과 추가할 양을 나눠 적으세요. 기존 훈련이 없으면 0, 모르면 빈칸으로 둡니다. 능력치 이름은 직접 입력합니다.</p>
+<div id="trainingRows"></div>
+<p id="trainingState" tabindex="-1" role="status"></p>
+<button id="addTraining" type="button">＋ 능력치 추가</button>
+<label>훈련 메모 (선택)<textarea id="trainingMemo" maxlength="600" placeholder="아직 확인하지 못한 내용"></textarea></label>
+<template id="trainingTemplate"><fieldset><legend>능력치</legend>
+<label>능력치 이름<input data-field="name" maxlength="36" placeholder="예: 골 결정력"></label>
+<div class="pair"><label>기존 적용<input data-field="applied" type="number" min="0" step="1"></label><label>추가 계획<input data-field="extra" type="number" min="0" step="1"></label></div>
+<div class="row"><output></output><button type="button" class="discard">항목 제거</button></div></fieldset></template>
+<button type="button" id="next">다음 선수 →</button>
+<h2>팀 전술</h2>
+<label>수비 스타일·폭·깊이<textarea id="back" maxlength="600"></textarea></label>
+<label>공격 전개·기회 만들기<textarea id="front" maxlength="600"></textarea></label>
+<label>세트피스·팀 성향<textarea id="set" maxlength="600"></textarea></label>
+<p class="hint" id="basis"></p>
+<button class="pill" id="save">새 버전 저장</button>
+<p id="feedback" role="status"></p>
+</div></div></form></main>
+<script type="module" src="js/tactics.js"></script><script type="module" src="js/ocr.js"></script></body></html>

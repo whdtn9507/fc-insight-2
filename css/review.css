@@ -1,0 +1,43 @@
+/* review.css | review.html 작업 화면. demo.css의 공용 헤더와 하늘 배경을 유지한다. */
+.intro,main{width:min(90%,1320px);margin:auto}
+.intro{padding:48px 0}
+.intro h1{position:static;pointer-events:auto;font-size:clamp(36px,6vw,84px);line-height:1.16;margin:12px 0;letter-spacing:-.07em}
+.workspace{display:grid;grid-template-columns:7fr 5fr;gap:6%;align-items:start}
+.workspace>div{min-width:0}
+.viewer{position:sticky;top:12px}
+.viewer video{width:100%;aspect-ratio:16/9;background:#171719;display:block;border-radius:14px;max-height:54vh;object-fit:contain}
+main h2{font-size:clamp(24px,3vw,36px);line-height:1.2;margin:32px 0 20px}
+main label{display:block;font-weight:600;margin:14px 0;min-width:0}
+main :is(input,textarea,select){display:block;box-sizing:border-box;width:100%;min-width:0;background:white;border:1px solid #80858d;border-radius:10px;padding:10px 12px;font:inherit;font-weight:400;margin-top:6px;min-height:48px;color:#171719;cursor:auto}
+main textarea{min-height:96px;resize:vertical}
+main button{min-height:46px;font-weight:600}
+main button:not(.pill){color:#174fd1;text-decoration:underline;text-underline-offset:4px}
+main button:disabled{color:#575e69;cursor:not-allowed;text-decoration:none}
+main .hint{color:#575e69;font-size:14px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.buttons,.entry{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+fieldset{min-width:0;margin:16px 0;padding:18px;background:#e6eeff;border:0;border-radius:14px}
+legend{font-weight:bold;background:#174fd1;color:white;border-radius:18px;padding:4px 12px}
+#history{width:100%}
+.entry{padding:18px 0;border-top:1px solid #d1d5db}
+.entry div{flex:1 1 230px;min-width:0}
+.entry p,main strong{overflow-wrap:anywhere;white-space:pre-wrap}
+.entry p{margin:4px 0}
+main button.discard,main button.delete{color:#a12d28}
+[role=status]{color:#174692;overflow-wrap:anywhere}
+main [hidden]{display:none}
+@media(max-width:800px){
+.workspace{display:block}.viewer{position:static}.intro{padding:26px 0 12px}
+fieldset{padding:12px}.pair button{font-size:14px}
+main input[type=file]{font-size:14px}
+}
+
+main a{color:#174fd1;text-decoration:underline;text-underline-offset:4px}
+#tactic{max-width:100%}
+
+#backup{margin:28px 0}
+#backup summary{font-size:18px;font-weight:700;padding:12px 0;cursor:pointer}
+#backup input{max-width:100%}
+main :is(button,summary,input,select,textarea,a):focus-visible{outline:3px solid #174fd1;outline-offset:3px}
+main :is(label,p,legend,summary){overflow-wrap:anywhere}
+@media(max-width:480px){.pair{gap:8px}.buttons{gap:10px}.entry{gap:8px}main select{max-width:100%}}
