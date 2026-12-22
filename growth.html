@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- growth.html | growth-view.js의 개인 성장 리포트. 경기 필터와 독립 상황 기록을 분리한다. -->
+<html lang="ko"><head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>성장 리포트 — FC Insight</title><link rel="stylesheet" href="css/demo.css"><link rel="stylesheet" href="css/review.css"><link rel="stylesheet" href="css/studio.css"><link rel="stylesheet" href="css/growth.css"></head>
+<body><div class="sky"><header><a class="brand" href="index.html"><i></i>FC INSIGHT</a><nav><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 10L12 3 21 10V21H14V14H10V21H3Z"/></svg>홈</a><a href="review.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM10 9L15 12 10 15Z"/></svg>경기 복기</a><a href="tactics.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM12 5V19M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>내 전술</a><a href="analysis.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 3V21H22M8 16V10M13 16V5M18 16V8"/></svg>경기 분석</a><a href="review.html#history"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 3H20V21H4ZM8 8H16M8 12H16M8 16H12"/></svg>내 기록</a><a href="profile.html">플레이 진단</a><a href="skills.html">조작 훈련</a></nav><a class="pill" href="review.html">경기 복기 시작 →</a></header><p style="padding:6px 5%;font-size:13px;line-height:1.6;margin:0;color:var(--dim)">웹 미리보기 · 기록은 이 브라우저에 저장됩니다. 영상 예시와 Windows OCR은 로컬 전용입니다.</p>
+<div class="intro"><strong>경기 분석　 /　 실전 검증</strong><h1>성장 리포트</h1><p>어떤 전술을 썼고, 어떤 과제를 달성했는지 같은 조건에서 비교하세요.</p></div></div>
+<main><div class="jump"><a href="review.html">경기 기록 →</a><a href="#compare">추천 전후 비교</a><a href="#progress">숙련도 변화</a><a href="#practice">상황별 기록</a><button id="refresh">새로고침</button></div>
+<p role="status" id="message"></p>
+<div id="body" hidden>
+<div class="grid" id="period"><label>시작일 (KST)<input type="date" id="from"></label><label>종료일 (KST)<input type="date" id="to"></label></div>
+<p id="rangeError" role="alert"></p>
+<div id="report">
+<h2>경기와 과제</h2>
+<div class="grid" id="filters"><label>기록 모드<select id="mode"></select></label><label>조작 장치<select id="device"></select></label><label>패치<select id="patchId"></select></label><label>경기 유형<select id="matchType"></select></label><label>전술 버전<select id="versionId"></select></label></div>
+<div id="totals"></div><p id="excluded"></p>
+<details><summary>지표별 평균과 표본</summary><div id="averages"></div></details>
+<details><summary>경기별 체감과 과제</summary><div id="issues"></div></details>
+<div id="compare"><h2>추천 전후 비교</h2>
+<p>위 기간을 적용하고 경기 필터와 별도로 조건을 맞춥니다. 실전은 추천 버전을 저장하기 전의 A와 저장한 뒤의 B를, 테스트는 사용 순서와 관계없이 A와 B를 비교합니다.</p>
+<p id="emptyPair">기존 전술을 기준으로 추천을 저장하면 비교할 수 있습니다. <a href="coach.html">맞춤 추천 →</a></p>
+<form id="experiment" hidden>
+<label>저장한 비교 조건<select id="presets"></select></label>
+<label>추천 버전 B<select id="linkId"></select></label>
+<div class="grid"><label>비교 방식<select id="compareMode"></select></label>
+<label>경기 유형<select id="compareType"></select></label>
+<label>판단 지표<select id="metric"></select></label></div>
+<p id="conditions"></p>
+<label>확인할 변화 한 가지<input id="hypothesis" required maxlength="500" placeholder="예: 측면 전환 후 득점 기회가 늘어날까?"></label>
+<button class="pill">비교 조건 저장</button><p role="status" id="experimentMsg"></p>
+</form>
+<div id="comparison"></div></div>
+<div id="progress"><h2>숙련도와 자체 등급</h2>
+<p>저장일 기준으로 위 기간만 적용합니다. 장치별로 처음과 마지막에 확인된 단계를 비교합니다. 미확인 단계는 제외합니다.</p>
+<div id="changes"></div></div></div>
+<div id="practice"><h2>상황별 기록</h2><p>영상이나 경기 결과 없이 한 장면을 남기세요. 상황 기록은 경기 통계에 포함되지 않습니다.</p>
+<form id="observation">
+<div class="grid"><label>상황<select id="situation"></select></label><label>장치<select id="obsDevice" required></select></label><label>패치<select id="obsPatch"></select></label><label>사용 전술<select id="obsVersion"></select></label><label>실제 시각 (KST) · 선택<input type="datetime-local" id="obsTime"></label></div>
+<label>직접 관찰한 내용<textarea id="fact" required maxlength="500"></textarea></label>
+<label>원인 가설 · 선택<input id="cause" maxlength="500"></label>
+<label>다음 행동 · 연습 제안 수정 가능<input id="action" required maxlength="500"></label>
+<label>반복 결과<select id="outcome"></select></label>
+<label>메모 · 선택<input id="note" maxlength="500"></label>
+<button class="pill">상황 저장</button><p role="status" id="obsMsg"></p>
+</form><h3>전체 상황 이력</h3><div id="observations"></div></div>
+</div></main><script type="module" src="js/navigation.js"></script><script type="module" src="js/growth-view.js"></script></body></html>

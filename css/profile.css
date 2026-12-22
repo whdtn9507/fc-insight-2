@@ -1,0 +1,39 @@
+/* profile.css | profile.html의 자기진단 폼과 결과. studio.css 토큰 유지, 무응답 막대는 감춘다. */
+main{padding-bottom:72px}
+.tools,.resultTitle,#devices{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tools{margin:12px 0;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tools label{width:min(100%,360px)}
+#devices{border-radius:12px;padding:4px;background:var(--panel);gap:4px}
+#devices button{padding:8px 18px;border-radius:9px;text-decoration:none}
+#devices [aria-pressed=true]{background:var(--mint);color:var(--bg)}
+.diagnosis{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:6%;align-items:start}
+.diagnosis>*{min-width:0}
+#profile>h2:first-child{margin-top:0}
+#profile p,aside p,#notice,.resultTitle{color:var(--dim);line-height:1.65}
+#goal:not(:empty),#profile #saved,.resultTitle strong{color:var(--mint)}
+#notice:empty,#goal:empty{display:none}
+main select,main input{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+#tags fieldset,#questions fieldset{border:none;margin:18px 0;padding:0;min-width:0}
+#tags legend,#questions legend{padding:0;font-weight:750;margin-bottom:8px}
+#tags label{display:inline-flex;position:relative;margin:2px 4px 2px 0}
+#tags input{position:absolute;opacity:0;inset:0;cursor:pointer;min-height:0;height:100%;margin:0}
+#tags span{display:inline-flex;align-items:center;padding:8px 14px;border:1px solid #70877c;min-height:44px;border-radius:24px;font-size:15px}
+#tags input:checked+span{background:var(--lift);border-color:var(--mint);color:var(--mint)}
+#tags input:checked+span:before{content:'✓';margin-right:6px}
+#tags input:focus-visible+span{outline:3px solid var(--mint);outline-offset:2px}
+summary{cursor:pointer}
+#questions legend{color:var(--mint);font-size:19px}
+#questions fieldset{padding-bottom:12px;border-bottom:1px solid var(--line)}
+#questions label{display:grid;grid-template-columns:minmax(0,1fr) 46%;gap:12px;align-items:center;font-weight:500;line-height:1.55}
+#questions select{margin:0;font-size:15px}
+aside{position:sticky;top:20px}
+.result{background:var(--panel);border-radius:18px;padding:clamp(16px,2.2vw,32px)}
+.result h2{font-size:clamp(24px,2.4vw,36px);margin:18px 0 0}
+.metric{display:grid;grid-template-columns:5em 1fr 4em;align-items:center;gap:8px;font-size:15px;margin:18px 0}
+.metric output{text-align:right;font-variant-numeric:tabular-nums}
+progress{width:100%;height:9px;accent-color:var(--mint)}
+#confidence,aside>p{font-size:14px}
+#save{width:100%;min-height:52px}
+@media(max-width:900px),(max-height:680px){aside{position:static}}
+@media(max-width:900px){.diagnosis{display:flex;flex-direction:column;gap:12px}.diagnosis>*{width:100%}.tools label{margin:0}}
+@media(max-width:600px){#questions label,.pair{grid-template-columns:1fr;gap:4px}.pair label{margin:6px 0}#questions select{font-size:16px}#devices{width:100%}#devices button{flex:1;padding-inline:4px}}

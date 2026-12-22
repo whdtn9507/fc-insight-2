@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- coach.html | coach.js가 로컬 진단으로 초안을 비교한다. 명시적 검수 전에는 저장하지 않는다. -->
+<html lang="ko"><head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>맞춤 추천 — FC Insight</title><link rel="stylesheet" href="css/demo.css"><link rel="stylesheet" href="css/review.css"><link rel="stylesheet" href="css/studio.css"><link rel="stylesheet" href="css/coach.css"></head>
+<body><div class="sky"><header><a class="brand" href="index.html"><i></i>FC INSIGHT</a><nav><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 10L12 3 21 10V21H14V14H10V21H3Z"/></svg>홈</a><a href="review.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM10 9L15 12 10 15Z"/></svg>경기 복기</a><a href="tactics.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM12 5V19M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>내 전술</a><a href="analysis.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 3V21H22M8 16V10M13 16V5M18 16V8"/></svg>경기 분석</a><a href="review.html#history"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 3H20V21H4ZM8 8H16M8 12H16M8 16H12"/></svg>내 기록</a><a href="profile.html">플레이 진단</a><a href="skills.html">조작 훈련</a></nav><a class="pill" href="review.html">경기 복기 시작 →</a></header><p style="padding:6px 5%;font-size:13px;line-height:1.6;margin:0;color:var(--dim)">웹 미리보기 · 기록은 이 브라우저에 저장됩니다. 영상 예시와 Windows OCR은 로컬 전용입니다.</p>
+<div class="intro"><strong>내 플레이　 /　 맞춤 추천</strong><h1>다음 경기에서 시도할 플레이</h1>
+<p>저장한 진단과 조작 훈련을 바탕으로 플레이 방법을 비교하고 내 선수로 배치를 검토하세요.</p></div></div>
+<main>
+<div id="inputs"><label>플레이 진단<select id="diagnosis"></select></label>
+<label>기준 전술<select id="baseline"></select></label>
+<label>공식 근거 범위<select id="patch"><option value="kr-20261210">2026.12.10 · 패스와 자키</option><option value="">다른 패치 · 확인 보류</option></select></label></div>
+<p id="summary"></p>
+<p id="status" role="status">저장된 진단을 확인하고 있습니다.</p>
+<button id="retry" hidden>다시 불러오기</button>
+<div class="links"><a href="growth.html">성장 리포트 →</a><a href="profile.html">플레이 진단 →</a><a href="skills.html">조작 훈련 →</a><a href="tactics.html">내 전술 →</a></div>
+<div id="results" hidden>
+<h2>플레이 후보</h2>
+<p>적합도는 입력과의 일치 정도입니다. 승률을 예측하지 않습니다. 전술 효과는 실전 검증 전입니다.</p>
+<div id="choices" role="group" aria-label="플레이 후보 선택"></div>
+<div class="report"><div><strong id="scope"></strong><h2 id="title"></h2>
+<p id="action"></p><p id="defend"></p><p id="risk"></p><p id="role"></p>
+<h3>다음 경기 과제</h3><p id="task"></p>
+</div><div><h3>추천 근거</h3><ul id="why"></ul>
+<div id="weights"></div><p id="coverage"></p>
+<details><summary>공식 조작과 산정 방식</summary><p id="command"></p>
+<p>성향은 선택 태그 일치, 숙련은 최근 자기보고, 과제는 어려운 상황과 관련 축의 보완 필요도, 배치는 기존 포지션 유지 비율을 사용합니다. 미입력 항목은 제외하고 남은 가중치를 다시 나눕니다.</p>
+<p>공식 출처는 조작과 패치만 뒷받침합니다. 플레이와 배치는 FC Insight의 연습 가설입니다.</p><div id="sources"></div></details>
+</div></div>
+<h2>전술 비교</h2><p id="change"></p>
+<div class="boards"><div><h3 id="before"></h3><div class="field" id="original"></div></div><div><h3 id="after"></h3><div class="field" id="proposal"></div></div></div>
+<p>선수 배치는 기존 포지션과 거리 기준입니다. 선수별 능력과 적합성은 직접 확인하세요. 개인전술 코드·참여도·집중훈련은 변경하지 않습니다.</p>
+<form id="approval" autocomplete="off">
+<div class="pair"><label>스쿼드 이름<input id="squad" required maxlength="60"></label><label>새 버전 이름<input id="label" required maxlength="60"></label></div>
+<div id="roster"></div>
+<h3>팀 지시 비교</h3><p>기존 지시는 유지됩니다. 원하는 경우에만 플레이 제안을 기존 메모에 추가하세요.</p>
+<div id="instructions"></div>
+<label class="confirm"><input type="checkbox" id="reviewed" required>선발 11명과 변경 내역을 확인했습니다.</label>
+<div class="actions"><button id="cancel" type="button">초안 취소</button><button id="apply" class="pill" disabled>새 전술 버전으로 저장</button></div>
+<p id="error" role="alert"></p></form></div>
+<div id="history"></div></main>
+<script type="module" src="js/navigation.js"></script><script type="module" src="js/coach.js"></script></body></html>

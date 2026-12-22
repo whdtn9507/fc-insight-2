@@ -1,15 +1,42 @@
-// storage.js | 예시·경기·전술의 저장소 분리. v1 예시를 유지하고 원본 파일은 저장하지 않는다.
+// storage.js | v8 이전과 로컬 기록 관리. backup.js와 저장소 이름을 맞추고 기존 행을 재작성하지 않는다.
 import {notifyAnalysis,validDetail} from './match-data.js';
+import {validContext} from './growth.js';
 import {validTrial} from './stats.js';
 import {validateSnapshot} from './rules.js';
 export async function connect() {
   const db = await new Promise((resolve,reject)=>{
-    const open=indexedDB.open('fc-insight-2',3);
+    const open=indexedDB.open('fc-insight-2',8);
     open.onupgradeneeded=event=>{
       if(event.oldVersion<1) open.result.createObjectStore('demoTasks');
       if(event.oldVersion<2) open.result.createObjectStore('reviews',{keyPath:'id'});
-      const versions=open.result.createObjectStore('versions',{keyPath:'id'});
-      versions.createIndex('sequence',['squadId','number'],{unique:true});
+      if(event.oldVersion<3){
+        const versions=open.result.createObjectStore('versions',{keyPath:'id'});
+        versions.createIndex('sequence',['squadId','number'],{unique:true});
+      }
+      if(event.oldVersion<4){
+        const sources=open.result.createObjectStore('sources',{keyPath:'id'});
+        sources.createIndex('byPatch','patchId');
+      }
+      if(event.oldVersion<5){
+        const profiles=open.result.createObjectStore('profiles',{keyPath:'id'});
+        profiles.createIndex('deviceRevision',['device','revision'],{unique:true});
+        const assessments=open.result.createObjectStore('assessments',{keyPath:'id'});
+        assessments.createIndex('profileId','profileId',{unique:true});
+      }
+      if(event.oldVersion<6){
+        const progress=open.result.createObjectStore('skillProgress',{keyPath:'id'});
+        progress.createIndex('bySkill',['device','controlId','updatedAt']);
+      }
+      if(event.oldVersion<7){
+        const links=open.result.createObjectStore('recommendations',{keyPath:'id'});
+        links.createIndex('appliedVersionId','appliedVersionId',{unique:true});
+      }
+      if(event.oldVersion<8){
+        for(const name of ['observations','experiments']){
+          const store=open.result.createObjectStore(name,{keyPath:'id'});
+          store.createIndex('deviceTime',['device','createdAt']);
+        }
+      }
     };
     open.onerror=()=>reject(open.error);
     let blocked=false;
@@ -37,7 +64,7 @@ export async function demoTask(value){
 
 // 한 경기와 모든 장면·과제를 한 레코드로 커밋한다. 같은 버전의 동시 편집을 차단한다.
 export async function reviews(action,row){
-  if(action==='save'&&(!validTrial(row.trial)||!validDetail(row)))throw Error('invalid trial');
+  if(action==='save'&&(!validContext(row.context)||!validTrial(row.trial)||!validDetail(row)))throw Error('invalid trial');
   const db=await connect();
   try{
     return await new Promise((resolve,reject)=>{
@@ -78,12 +105,12 @@ export async function reviews(action,row){
 }
 
 // 전술은 추가만 허용한다. 같은 스쿼드의 다음 번호 조회와 추가는 한 트랜잭션이다.
-export async function versions(snapshot){
+export async function versions(snapshot,recommendation){
   if(snapshot)validateSnapshot(snapshot);
   const db=await connect();
   try{
     return await new Promise((resolve,reject)=>{
-      const tx=db.transaction('versions',snapshot?'readwrite':'readonly');
+      const tx=db.transaction(recommendation?['versions','recommendations']:'versions',snapshot?'readwrite':'readonly');
       const store=tx.objectStore('versions');
       let result;
       if(!snapshot){
@@ -95,6 +122,7 @@ export async function versions(snapshot){
         last.onsuccess=()=>{
           result={...snapshot,id:crypto.randomUUID(),number:(last.result?.value.number??0)+1,created:Date.now()};
           store.add(result);
+          if(recommendation)tx.objectStore('recommendations').add({...recommendation,appliedVersionId:result.id});
         };
       }
       tx.oncomplete=()=>resolve(result);

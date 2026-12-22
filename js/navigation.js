@@ -1,4 +1,4 @@
-// navigation.js | 네 페이지의 기존 링크를 모바일 대화상자에 재사용한다. 이동 시 폼 저장 경고를 유지한다.
+// navigation.js | 공통 헤더의 기존 링크를 모바일 대화상자에 재사용한다. 이동 시 폼 저장 경고를 유지한다.
 const header=document.querySelector('header');
 const trigger=document.createElement('button');
 trigger.id='hamburger';
@@ -20,6 +20,8 @@ const extra=document.createElement('div');
 function link(text,href){
   const a=document.createElement('a');a.href=href;a.textContent=text;extra.append(a);
 }
+link('성장 리포트','growth.html');
+link('맞춤 플레이 추천','coach.html');
 link('예시 경기 분석','index.html#match');
 link('예시 전술과 훈련','index.html#tactics');
 link('개인 기록 백업 및 복구','review.html#backup');
