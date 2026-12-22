@@ -33,8 +33,7 @@ for(const page of ['index','dashboard','tactics','review','analysis','profile','
     .replace(/media\/sample-\d.jpg/g,'pitch.svg').replace('실점 장면 보기　00:10','실점 분석 보기')
     .replace('공개 배포 금지','미디어 제외 웹 미리보기').replace('<head>',`<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">`)
     .replace(/<details id="(merge|ocr)">/g,'<details id="$1" hidden inert style="display:none">')
-    .replace(/목록과 연결하려면[^<]+/,'공개 미리보기에서는 12행 통계표를 기기에서 판독합니다. 점수와 결과는 직접 입력하세요.')
-    .replace(page==='index'?'<!-- no banner -->':'</header>','</header><p style="padding:6px 5%;font-size:13px;line-height:1.6;margin:0;color:var(--dim)">웹 미리보기 · 기록은 이 브라우저에 저장됩니다. 영상 예시와 Windows OCR은 로컬 전용입니다.</p>');
+    .replace(/목록과 연결하려면[^<]+/,'공개 미리보기에서는 12행 통계표를 기기에서 판독합니다. 점수와 결과는 직접 입력하세요.');
   if(/fetch\(|media\/sample|src="\//.test(html))throw Error(page);
   write(page+'.html',html);
 }
