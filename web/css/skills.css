@@ -1,0 +1,32 @@
+/* skills.css | skills.html의 조작 목록, 기술 시트와 패치 탐색. studio.css 색상과 모바일 메뉴를 유지한다. */
+main{padding-bottom:70px}
+.skillTop,#devices,#catalog button{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.skillTop{padding:18px 0;border-bottom:1px solid var(--line)}
+#devices{border-radius:12px;padding:4px;background:var(--panel);gap:4px}
+#devices button{padding:8px 18px;border-radius:9px;text-decoration:none}
+#devices button[aria-pressed=true]{background:var(--mint);color:var(--bg)}
+.work{display:grid;grid-template-columns:minmax(290px,2fr) minmax(0,3fr);gap:5%;align-items:start;margin:24px 0}
+.library{position:sticky;top:14px}
+.library>label{margin:0}
+#catalog{max-height:54vh;overflow:auto;overscroll-behavior:contain;padding:4px}
+#catalog button{width:100%;text-decoration:none;color:var(--fg);padding:14px 12px;border-bottom:1px solid var(--line);text-align:left}
+#catalog small,#source small,#change small,main p{color:var(--dim);line-height:1.65}
+#catalog button[aria-pressed=true]{background:var(--lift);color:var(--mint);box-shadow:inset 3px 0 var(--mint)}
+#catalog button:hover{background:var(--panel)}
+.command{background:var(--panel);border-radius:16px;padding:clamp(16px,3vw,32px)}
+#type,#saved{color:var(--mint)}
+#skill{margin:10px 0 22px}
+#keys{display:inline-block;background:var(--mint);color:var(--bg);font-weight:750;font-size:clamp(18px,2vw,26px);border-radius:8px;padding:10px 16px;overflow-wrap:anywhere}
+#source a,#source small,#change a,#change small,#related a{display:block;margin-top:6px}
+#source,#related:not(:empty){border-top:1px solid var(--line);padding-top:10px}
+main p:empty{display:none}
+main :is(p,h2,small,summary,button,select){overflow-wrap:anywhere;min-width:0;max-width:100%}
+main select{text-overflow:ellipsis}
+.task,#updates{margin:26px 0;padding:4px 0 16px;border-bottom:1px solid var(--line)}
+.task p{margin:6px 0}
+#save{width:100%}
+#history details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer}
+#updates{max-width:760px;scroll-margin-top:18px}
+@media(max-width:800px){.work{display:block}.library{position:static}#catalog{max-height:240px;overscroll-behavior:auto}#detail{margin-top:22px;scroll-margin-top:12px}.skillTop{gap:16px}}
+@media(max-width:480px){#devices{width:100%}#devices button{flex:1;padding-inline:4px}.pair{gap:8px}.pair select{padding-inline:6px}}

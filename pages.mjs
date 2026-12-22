@@ -28,7 +28,7 @@ for(const dir of ['js','css']){
     write(name,s);
   }
 }
-for(const page of ['index','tactics','review','analysis']){
+for(const page of ['index','tactics','review','analysis','profile','skills','coach','growth']){
   let html=readFileSync('web/'+page+'.html','utf8')
     .replace(/media\/sample-\d.jpg/g,'pitch.svg').replace('실점 장면 보기　00:10','실점 분석 보기')
     .replace('공개 배포 금지','미디어 제외 웹 미리보기').replace('<head>',`<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">`)

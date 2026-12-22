@@ -68,7 +68,7 @@ function select(i,focus=false){
   selected=i;
   const p=players[i];
   for(const key of [...fields,'position'])$(key).value=p[key];
-  $('playerHeading').textContent='개인전술 · '+(i+1)+' / 11';
+  $('playerHeading').textContent='선수 편집 · '+(i+1)+' / 11';
   paint();
   training.render();
   if(focus)$('name').focus();
@@ -253,6 +253,10 @@ function options(){
   $('versions').length=1;
   for(const v of rows)$('versions').add(new Option(versionName(v),v.id));
 }
+$('editor').addEventListener('invalid',e=>{
+  const panel=e.target.closest('details');
+  if(panel)panel.open=true;
+},true);
 $('editor').onsubmit=async e=>{
   e.preventDefault();
   for(const key of ['squad','label']){
@@ -261,13 +265,13 @@ $('editor').onsubmit=async e=>{
   const missing=players.findIndex(p=>!p.name.trim());
   if(missing!==-1){select(missing,true);$('playerError').textContent='선발 11명의 이름을 입력하세요.';return}
   const invalid=players.findIndex(p=>p.level!==''&&(!Number.isInteger(+p.level)||+p.level<1||+p.level>99));
-  if(invalid!==-1){select(invalid);$('level').focus();$('playerError').textContent='강화 단계를 확인하세요.';return}
+  if(invalid!==-1){select(invalid);$('trainingPanel').open=true;$('level').focus();$('playerError').textContent='강화 단계를 확인하세요.';return}
   if(players.filter(p=>p.position==='GK').length!==1){
     report('GK는 정확히 한 명이어야 합니다.');return;
   }
   const rule=ruleFor($('rule').value);
   const bad=players.findIndex(p=>checkPlayer(p,rule).error);
-  if(bad!==-1){select(bad);$('trainingState').focus();return}
+  if(bad!==-1){select(bad);$('trainingPanel').open=true;$('trainingState').focus();return}
   const snapshot={ruleId:rule.id,players:structuredClone(players),squadId:base?.squadId??crypto.randomUUID(),parentId:base?.id??null};
   for(const key of team)snapshot[key]=$(key).value.trim();
   document.querySelector('main').inert=true;

@@ -135,3 +135,13 @@ body:has(#mobileMenu[open]){overflow:hidden}
  #hamburger span{width:24px;height:2px;background:currentColor;box-shadow:0 -7px currentColor,0 7px currentColor}
 }
 @media(prefers-reduced-motion:no-preference){#mobileMenu[open]{animation:enter .18s ease-out}}
+
+/* 진단 진입 링크와 여섯 메뉴의 중간 폭 대응 */
+.studioTitle .diagnose{font-size:16px;color:var(--mint);font-weight:700;margin-left:auto}
+.studioTitle{flex-wrap:wrap}
+@media(min-width:801px) and (max-width:1180px){header nav{gap:12px}header nav .icon{display:none}header nav a{font-size:14px}header{gap:8px}header .pill{padding-inline:10px}}
+@media(max-width:600px){.studioTitle .diagnose{margin-left:0}}
+
+/* 조작 훈련을 포함한 데스크톱 메뉴 */
+@media(min-width:801px) and (max-width:1320px){header nav{gap:12px}header nav .icon{display:none}}
+@media(min-width:801px) and (max-width:960px){header>.pill{display:none}header nav{gap:9px}header .brand{font-size:18px}header #toggle{font-size:13px;padding-inline:4px}}

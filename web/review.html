@@ -4,7 +4,7 @@
 <title>내 경기 복기 — FC Insight</title>
 <link rel="stylesheet" href="css/demo.css"><link rel="stylesheet" href="css/review.css"><link rel="stylesheet" href="css/ocr.css"><link rel="stylesheet" href="css/studio.css"></head>
 <body>
-<div class="sky"><header><a class="brand" href="index.html"><i></i>FC INSIGHT</a><nav><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 10L12 3 21 10V21H14V14H10V21H3Z"/></svg>홈</a><a aria-current="page" href="review.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM10 9L15 12 10 15Z"/></svg>경기 복기</a><a href="tactics.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM12 5V19M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>내 전술</a><a href="analysis.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 3V21H22M8 16V10M13 16V5M18 16V8"/></svg>경기 분석</a><a href="review.html#history"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 3H20V21H4ZM8 8H16M8 12H16M8 16H12"/></svg>내 기록</a></nav><a class="pill" href="#history">내 기록 보기 ↓</a></header>
+<div class="sky"><header><a class="brand" href="index.html"><i></i>FC INSIGHT</a><nav><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 10L12 3 21 10V21H14V14H10V21H3Z"/></svg>홈</a><a aria-current="page" href="review.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM10 9L15 12 10 15Z"/></svg>경기 복기</a><a href="tactics.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM12 5V19M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>내 전술</a><a href="analysis.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 3V21H22M8 16V10M13 16V5M18 16V8"/></svg>경기 분석</a><a href="review.html#history"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 3H20V21H4ZM8 8H16M8 12H16M8 16H12"/></svg>내 기록</a><a href="profile.html">플레이 진단</a><a href="skills.html">조작 훈련</a></nav><a class="pill" href="#history">내 기록 보기 ↓</a></header>
 <div class="intro"><strong>개인 기록　 /　 이 브라우저에만 저장</strong><h1>한 경기 돌아보기</h1>
 <p>장면을 짚어 보고 다음 경기에서 바꿀 한 가지를 정하세요.</p></div></div>
 <main>
@@ -56,6 +56,17 @@
 </div>
 <div class="notes">
 <h2 id="heading">경기 결과</h2>
+<p><a href="growth.html">성장 리포트 · 영상 없이 상황 기록 →</a></p>
+<label>기록 모드<select id="mode"><option value="">분류 안 함</option><option value="live">실전</option><option value="test">테스트</option></select></label>
+<div id="conditions" hidden>
+<div class="pair"><label>경기 유형<select id="matchType"><option value="">미확인</option></select></label>
+<label>장치<select id="device"><option value="">미확인</option></select></label></div>
+<label>적용 패치<select id="patchId"><option value="">미확인</option></select></label>
+<label>실제 경기 시각 (한국 시간) · 모르면 비워 두세요<input type="datetime-local" id="playedAt"></label>
+<label>체감 문제<input id="problem" maxlength="500"></label>
+<label>상대 실력·스쿼드 변화 메모<input id="opponent" maxlength="120"></label>
+<p class="hint">아래에서 사용 전술과 지난 과제 결과를 선택하세요. 테스트는 한 번에 한 가지 변화만 권장합니다.</p>
+</div>
 <label>경기 이름<input id="title" required maxlength="80" placeholder="예: 스페인 공식경기"></label>
 <div class="pair"><label>내 팀 득점<input id="goals" type="number" required min="0" max="99" inputmode="numeric"></label>
 <label>실점<input id="against" type="number" required min="0" max="99" inputmode="numeric"></label></div>

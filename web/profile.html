@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- profile.html | 플레이 진단과 이력. profile.js가 장치별 입력을 분리하며 빈 응답은 0점과 다르다. -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>플레이 진단 — FC Insight</title>
+<link rel="stylesheet" href="css/demo.css"><link rel="stylesheet" href="css/review.css"><link rel="stylesheet" href="css/studio.css"><link rel="stylesheet" href="css/profile.css"></head>
+<body><div class="sky"><header><a class="brand" href="index.html"><i></i>FC INSIGHT</a><nav><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 10L12 3 21 10V21H14V14H10V21H3Z"/></svg>홈</a><a href="review.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM10 9L15 12 10 15Z"/></svg>경기 복기</a><a href="tactics.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM12 5V19M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>내 전술</a><a href="analysis.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 3V21H22M8 16V10M13 16V5M18 16V8"/></svg>경기 분석</a><a href="review.html#history"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 3H20V21H4ZM8 8H16M8 12H16M8 16H12"/></svg>내 기록</a><a aria-current="page" href="profile.html">플레이 진단</a><a href="skills.html">조작 훈련</a></nav><a class="pill" href="review.html">경기 복기 시작 →</a></header>
+<div class="intro"><strong>내 플레이　 /　 자기진단</strong><h1>플레이 진단</h1>
+<p>평소 경기에서 반복할 수 있는 행동을 기준으로 답하세요. 아직 모르는 문항은 비워 두어도 됩니다.</p></div></div>
+<main><div class="tools"><div id="devices" role="group" aria-label="조작 장치"><button data-device="keyboard" aria-pressed="true">키보드</button><button data-device="gamepad" aria-pressed="false">게임패드</button></div>
+<label>진단 이력 · 한국 시간<select id="history"><option value="">새 진단</option></select></label></div>
+<p id="notice" role="status"></p><button id="retry" hidden>다시 불러오기</button>
+<div class="diagnosis"><form id="profile" autocomplete="off">
+<h2>내 플레이 스타일</h2>
+<div class="pair"><label>현재 티어<select id="currentTier" required></select></label><label>목표 티어<select id="targetTier" required></select></label></div>
+<p id="goal"></p>
+<div class="pair"><label>구단가치 (BP) · 선택<input id="budgetBp" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="100" placeholder="숫자만 입력"></label>
+<label>사용 전술 · 선택<select id="tacticVersionId"><option value="">연결 안 함</option></select></label></div>
+<p>공격·수비 성향을 하나 이상 선택하거나 플레이 설명을 작성하세요.</p>
+<div id="tags"></div>
+<label>플레이 설명<textarea id="playText" maxlength="2000" placeholder="예: 상대가 압박하면 측면으로 공을 돌려요."></textarea></label>
+<details><summary>보유 선수와 조작 설정 · 선택</summary>
+<label>보유 선수<input id="roster" maxlength="500"></label>
+<label>개인기 활용<select id="frequency"><option value="">미입력</option><option>거의 없음</option><option>가끔</option><option>자주</option></select></label>
+<label>사용 중인 키 또는 버튼 설정<input id="bindings" maxlength="300"></label></details>
+<h2>6가지 경기 능력</h2>
+<p>각 문항에서 현재 수준을 선택하세요. 한 영역당 세 문항에 답하면 점수가 표시됩니다.</p>
+<div id="questions"></div>
+<button class="pill" id="save" disabled>진단 기록 저장</button><p id="saved" role="status"></p>
+</form>
+<aside aria-label="진단 결과"><p><a href="coach.html">저장한 진단으로 맞춤 추천 보기 →</a></p><div class="result">
+<div class="resultTitle"><strong id="deviceLabel">키보드</strong><span id="progress"></span></div>
+<h2 id="grade" aria-live="polite">미진단</h2>
+<p id="total"></p><div id="bars"></div>
+<p id="confidence"></p>
+<details><summary>등급 산정 기준</summary><p>영역별 응답 평균 × 25를 계산한 뒤 여섯 영역에 같은 비중을 둡니다. 반올림 전 점수로 판정합니다.</p>
+<p>D 0 이상 · C 40 이상 · B 55 이상 · A 70 이상 · S 85 이상 · SS 95 이상</p>
+<p>공식 티어, 승률, BP는 등급에 영향을 주지 않습니다. 실제 경기 검증을 거치지 않은 자기평가입니다.</p></details></div>
+<p>저장할 때마다 새 기록이 남습니다. 이 브라우저의 <a href="review.html#backup">백업 및 복구</a>에서 진단도 함께 관리하세요.</p></aside>
+</div></main><script type="module" src="js/navigation.js"></script><script type="module" src="js/profile.js"></script></body></html>

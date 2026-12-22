@@ -82,6 +82,10 @@ Phase 6-6 파일 지도에 기록한 판독·배치·필터·로컬 교정 모�
 ## Phase 7-2 · 전술 분석실
 web의 HTML 4개, css/review.css와 신규 css/studio.css, fonts의 Pretendard·라이선스로 화면 통합. js/studio.js·performance.js·report.js 추가, demo.js·analysis.js·insights.js·review.js에 예시와 실기록 분리, 차트와 리포트 연결. server.mjs와 pages.mjs 경로 갱신. tests/analysis.mjs·browser.mjs·final.mjs 및 README, FILE_MAP, DATA_FLOW, QA_REPORT, DEVELOPMENT_LOG 갱신. 파일 삭제·이동 없음. node tests/check.mjs 12건, stats/rules/lineup/sections/stability 및 Chrome --captures, --combined, --matches, --v2 --final --analysis --region --ocr, --batch, --details, --pages 통과. Pretendard 라이선스 22행 공백은 원문과 해시 일치 확인 후 유지.
 
+## 로컬 서버 재실행
+server.mjs에서 EADDRINUSE와 다른 실행 오류를 구분했다. README.md와 파일 지도에 재실행 동작을 기록했다. 파일 이동·삭제 없음.
+
+
 ## 모바일 메뉴와 포메이션
 신규 web/js/navigation.js, formation.js 및 tests/formations.mjs. web의 HTML 4개와 css/studio.css·tactics.css에서 헤더·선택 상자 정리, js/demo.js·tactics.js에서 포커스와 배치 연결. server.mjs 허용 경로 및 tests/browser.mjs·final.mjs 회귀 검사 갱신. README, FILE_MAP, DATA_FLOW, QA_REPORT와 이 기록 갱신. node tests/check.mjs 12건, tests/formations.mjs 49건 및 Chrome --v2 --final --analysis --region --ocr, --pages 통과. 삭제·이동 없음.
 
@@ -93,3 +97,22 @@ web/js/formation.js, web/js/tactics.js에서 이동과 역할 변경을 통합�
 
 ## 모바일 전술판 터치
 web/tactics.html 안내, web/css/tactics.css 기본 스크롤, web/js/tactics.js 320ms 길게 누르기 및 취소, tests/browser.mjs 터치 회귀, docs/FILE_MAP.md 및 QA_REPORT.md 갱신. 파일 생성·삭제·이동 없음. node tests/formations.mjs 및 node tests/browser.mjs --pages 통과. 실기기 확인은 남아 있다.
+
+## 선수 편집 간소화
+web/tactics.html, web/css/tactics.css에서 기본 입력과 다음 선수 이동을 상단에 배치했다. web/js/tactics.js에서 훈련 오류 시 펼침 추가. tests/browser.mjs에 기본 접힘, 다음 선수 포커스, 오류 표시를 추가했다. docs/FILE_MAP.md 갱신. node tests/check.mjs 12건, node tests/formations.mjs, node tests/browser.mjs --v2 --final 및 --pages 통과. 소스 생성·삭제·이동 없음. 실기기 미검증, 로컬 변경.
+
+## Phase 8A · 2026-12-22
+main 1fee419 기준. 작업 전 미커밋 8개 파일을 보존했다. web/js/storage.js에 v3 생성 가드와 v4 출처 저장소, web/js/backup.js에 호환 복구 추가. web/js/source-contract.js 및 tests/contracts.mjs 신규. server.mjs에서 모듈 허용, tests/check.mjs 및 tests/browser.mjs에서 검증 연결. docs/PHASE_8A.md 신규, README.md와 docs/FILE_MAP.md, DATA_FLOW.md, GAME_RULES.md, QA_REPORT.md에 실행·파일·규칙·검증 범위를 기록했다. 명령과 통과 결과는 QA_REPORT의 Phase 8A 참조. 삭제·이동 없음. 실기기 검증과 8B 프로필은 남아 있다.
+
+## Phase 8B · 2026-12-22
+선수 편집 간소화와 8A 로컬 변경을 유지했다. 신규 web/profile.html, web/css/profile.css, web/js/{assessment,profile}.js, tests/{assessment,profile}.mjs에 진단 UI·평가·검사를 구현했다. 기존 index, review, tactics, analysis HTML, studio.css, navigation.js는 진입점, storage.js·backup.js는 v5와 /3, server.mjs·pages.mjs는 경로, tests/{browser,check,contracts,final}.mjs는 회귀 검사에 맞춰 수정했다. README.md와 docs/{FILE_MAP,DATA_FLOW,GAME_RULES,QA_REPORT,DEVELOPMENT_LOG}.md 갱신. 삭제·이동 없음. QA_REPORT에 명령과 결과 기록. 다음 단계 9A는 공식 근거와 조작 숙련도다. 원격 배포 없음.
+
+## Phase 9A · 2026-12-22
+신규 web/skills.html, web/css/skills.css, web/js/{knowledge,skills}.js와 tests/{knowledge,skills}.mjs에 공식 자료 탐색, 연습 기록, 근거·브라우저 검사를 추가했다. 기존 index, review, tactics, analysis, profile HTML과 studio.css는 메뉴, storage.js 및 backup.js는 이전·복구, server.mjs와 pages.mjs는 경로, tests/{browser,check,contracts,final}.mjs는 회귀 검사를 갱신했다. README.md와 docs/{GAME_RULES,DATA_FLOW,FILE_MAP,QA_REPORT,DEVELOPMENT_LOG}.md를 갱신했다. 삭제·이동 없음. 검사 명령, 통과 및 미검증 범위는 QA_REPORT 참조. 로컬 작업이며 다음 단계는 근거 기반 추천과 전술 초안 비교다.
+
+## Phase 9B · 2026-12-22
+신규 web/coach.html, web/css/coach.css, web/js/{coach,recommend}.js, tests/{coach,recommend}.mjs에서 로컬 추천, 비교와 검수, 이력 보존을 구현했다. web/{index,profile,skills}.html, web/js/navigation.js는 진입점, storage.js·backup.js는 동시 저장과 복원, server.mjs·pages.mjs는 경로, tests/{browser,contracts,check}.mjs는 회귀 검사를 갱신했다. 동점 기대값과 화면 후보 수 오류를 고쳤다. README 및 docs/{FILE_MAP,DATA_FLOW,GAME_RULES,QA_REPORT,DEVELOPMENT_LOG}.md 갱신. 삭제·이동 없음. QA_REPORT에 명령과 결과 기록. 다음 단계는 실전 기록을 활용한 효과 비교다. 외부 AI 및 배포 보류.
+
+## Phase 10 · 실전 검증과 성장 리포트
+
+2026-12-22 · FILE_MAP의 Phase 10 파일을 추가·수정해 선택 경기 조건과 상황, 추천 비교, 숙련 이력을 연결했습니다. 삭제·이동 없음. node tests/check.mjs 29건, node tests/growth-unit.mjs 및 QA_REPORT의 node tests/browser.mjs 시나리오 통과. 다음 확인은 본인 기록에서 비교 가능한 표본 확보입니다.

@@ -99,3 +99,27 @@ IndexedDB의 reviews·versions → transfer → scope 및 버전별 분류 → s
 
 ## 전술판 직접 이동
 직접 배치 시 편집본의 slot과 position을 함께 변경한다. 기존 자리의 역할을 우선하고 빈칸 기본값은 편집기 기준이다. 메모는 유지하며 포지션 변경 시 기존 공식 코드는 확인 후 해제한다. 기존 season 값은 OCR 연동용 숨김 필드에 연결하고 버전 저장 및 복원 구조는 유지한다.
+
+## Phase 8A
+connect → 이전 버전별 생성 분기 → v4 sources 추가. 기존 경기·전술·데모 행과 인덱스는 변경하지 않는다. byPatch는 null을 색인하지 않는다.
+내보내기는 versions, reviews, sources를 한 트랜잭션에서 읽는다. 출처가 없으면 fc-insight-2/1, 있으면 fc-insight-2/2와 sources 배열을 내보낸다. 가져오기는 전체 형식 검증 → 사용자 확인 → 재검증 → 단일 트랜잭션 추가 순서다. /1은 sources를 건드리지 않는다. 같은 ID와 동일한 직렬화 내용은 건너뛰며 다른 내용이면 모두 롤백한다. 출처 URL은 요청하지 않는다.
+
+## Phase 8B
+v5는 기존 행을 변경하지 않고 profiles와 assessments를 추가한다. profiles는 UUID별 불변 스냅샷이며 deviceRevision(device, revision)은 고유하다. 동일 장치 동시 저장 충돌은 다시 불러온 후 재시도한다. assessments는 profileId 고유 인덱스로 연결한다. 두 행은 하나의 트랜잭션에서 추가한다. 선택 전술은 기존 versions.id를 참조하고 수정하지 않는다. 시각은 ISO UTC로 저장해 한국 시간으로 표시한다.
+장치별 임시 작성본은 메모리에만 둔다. 선택 필드는 미입력 null, 태그는 배열, BP는 최대 100자리 숫자 문자열이다. 18개 answers와 self-1 산식·점수·등급을 함께 저장한다. 평가 근거는 응답 개수에서 얻는다. 패치별 공식 행동 추천을 하지 않으므로 patchId를 추정하지 않는다.
+진단이 하나라도 있으면 fc-insight-2/3에 profiles, assessments, sources(없으면 빈 배열), reviews, versions를 담는다. 가져올 때 장치별 중복 회차·참조·항목 수·평가 재계산을 검사한다. 기존 /1·/2 복원은 새 저장소를 변경하지 않는다. 추후 산식 버전별 검증을 추가하기 전에는 self-1을 변경하지 않는다.
+
+## Phase 9A
+HTML → skills.js → knowledge.js 모듈. 읽기 전용 한국 FC 온라인 공식 출처와 변경점은 로컬 번들에 있다. /2부터 지원한 사용자 입력 sources와 혼합하지 않는다. 네트워크 수집은 없고 사용자가 링크를 선택해야 원문을 연다.
+v6는 skillProgress(id UUID, bySkill 인덱스 device/controlId/updatedAt)를 추가한다. 자기보고 한 건마다 새 행을 저장한다. profileId는 화면을 열 때 해당 장치의 최신 진단, 없으면 null이다. 기술별 이력은 장치와 controlId로 묶고 마지막 상태를 표시한다. 다른 회차의 진단으로 과거 연결을 바꾸지 않는다. 연습 시각은 저장 시각 UTC를 KST로 표시한다.
+catalogVersion은 조회한 자료판, patchId는 기술의 원문 근거가 특정 패치인 경우에만 기록한다. 실제 경기 빌드나 당시 적용 패치를 추정하지 않는다. state와 성공 횟수는 독립적이며 attempts와 successes는 함께 null이거나 시도 1~9999, 성공 0~시도다. 직접 관찰한 경기 증거는 연결하지 않으며 evidenceType은 self만 허용한다.
+연습이 있으면 fc-insight-2/4에 기존 /3 배열과 skillProgress를 담는다. 프로필·장치 연결, 자료판·기술·근거 패치, 중복 ID, 횟수를 확인해 일괄 복구한다. 이전 백업은 연습 기록을 건드리지 않는다.
+
+## Phase 9B
+선택한 진단과 동일 장치의 자료판별 최신 기술 기록, 선택한 전술 → rank 전체 후보 정렬 → 화면 상위 3개 → 복사한 선발과 지시 비교 → 검수 체크 후 저장. 편집 시 체크를 해제한다. 미리보기·취소 중에는 저장하지 않는다.
+DB v7은 recommendations(id, appliedVersionId 고유 인덱스)를 추가한다. versions와 같은 쓰기 트랜잭션에서 진단·평가 ID, 근거 기술 이력 ID, 자료판, 패치, 알고리즘, 템플릿, 적합도와 근거를 기록한다. 기존 버전을 기준으로 한 경우 parentId에 선택한 버전을 넣으며 새 번호는 스쿼드 안에서 증가한다. reviews를 변경하지 않는다.
+적용 이력이 있을 때 fc-insight-2/5 형식으로 내보낸다. 복구는 당시 선택한 근거와 부모 배치를 사용해 후보와 점수를 다시 계산하고 ID·배치와 대조한다. 이때 다른 기술의 과거 순위에 의존하지 않도록 전체 후보를 검사한다. /1~4 파일은 추천 이력을 변경하지 않는다.
+
+## Phase 10 · 실전 검증과 성장 리포트
+
+reviews.context는 선택 사항입니다. observations에 상황·행동·반복 결과를 저장하고 experiments에 추천 링크·가설·비교 조건을 저장합니다. recommendations의 적용 버전과 부모를 조합하며 결과는 재계산합니다. profiles와 assessments, skillProgress는 장치별로 구분합니다. IndexedDB v8, 성장 데이터 포함 시 백업 /6이며 이전 형식도 읽습니다.

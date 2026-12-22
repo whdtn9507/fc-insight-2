@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- skills.html | 조작 훈련과 패치 원문 탐색. skills.js가 사용자 기록과 공식 근거를 구분한다. -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>조작 훈련 — FC Insight</title>
+<link rel="stylesheet" href="css/demo.css"><link rel="stylesheet" href="css/review.css"><link rel="stylesheet" href="css/studio.css"><link rel="stylesheet" href="css/skills.css"></head>
+<body><div class="sky"><header><a class="brand" href="index.html"><i></i>FC INSIGHT</a><nav><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 10L12 3 21 10V21H14V14H10V21H3Z"/></svg>홈</a><a href="review.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM10 9L15 12 10 15Z"/></svg>경기 복기</a><a href="tactics.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM12 5V19M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>내 전술</a><a href="analysis.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 3V21H22M8 16V10M13 16V5M18 16V8"/></svg>경기 분석</a><a href="review.html#history"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 3H20V21H4ZM8 8H16M8 12H16M8 16H12"/></svg>내 기록</a><a href="profile.html">플레이 진단</a><a aria-current="page" href="skills.html">조작 훈련</a></nav><a class="pill" href="review.html">경기 복기 시작 →</a></header>
+<div class="intro"><strong>내 플레이　 /　 기술별 연습</strong><h1>조작 훈련</h1>
+<p>기본 조작과 개인기 조건을 확인하고, 장치별로 연습 과정을 남기세요.</p></div></div>
+<main id="workspace">
+<div class="skillTop"><div id="devices" role="group" aria-label="입력 장치"><button data-device="keyboard" aria-pressed="true">키보드</button><button data-device="gamepad" aria-pressed="false">게임패드</button></div>
+<a href="coach.html">맞춤 추천 →</a><a href="#updates">패치별 변경점 ↓</a></div>
+<p id="notice" role="status"></p><button type="button" id="retry" hidden>저장소 다시 열기</button>
+<div class="work"><div class="library">
+<label>기술 검색<input id="search" type="search" placeholder="기술명, 조작 키, 특성"></label>
+<div class="pair"><label>분류<select id="category"><option value="">전체 기술</option></select></label>
+<label>숙련도<select id="filter"><option value="">전체 단계</option></select></label></div>
+<p id="count" role="status"></p><div id="catalog" role="group" aria-label="기술 목록"></div></div>
+<div id="detail">
+<div class="command"><div id="type"></div><h2 id="skill" tabindex="-1"></h2>
+<div id="keys"></div><p id="condition"></p><p id="direction"></p>
+<div id="source"></div><p id="related"></p></div>
+<div class="task"><h3>연습 제안</h3><p id="when"></p><p id="avoid"></p><p id="success"></p></div>
+<form id="practice" autocomplete="off">
+<h2>연습 기록</h2><p id="profileInfo"></p>
+<label>나의 숙련도<select id="state"></select></label>
+<div class="pair"><label>시도 횟수<input type="number" inputmode="numeric" id="attempts" min="1" max="9999" placeholder="선택"></label><label>성공 횟수<input type="number" inputmode="numeric" id="successes" min="0" max="9999" placeholder="선택"></label></div>
+<label>내 조작 설정 · 선택<input id="custom" maxlength="100" placeholder="기본과 다를 때만 입력"></label>
+<label>연습 메모 · 선택<textarea id="note" maxlength="500" placeholder="어떤 상황에서 동작이 어려웠나요?"></textarea></label>
+<p>본인 기록은 게임 내 집중훈련이나 자체 등급에 반영되지 않습니다.</p>
+<button class="pill" id="save" disabled>연습 기록 저장</button><p id="saved" role="status"></p>
+</form>
+<h3>이 기술의 기록</h3><p id="stats"></p><div id="history"></div></div>
+</div>
+<div id="updates"><h2>패치별 변경점</h2>
+<p id="checked"></p><label>적용 시점<select id="patch"></select></label>
+<div id="change"></div>
+<p>한국 FC 온라인 공식 자료에서 확인한 항목만 수록했습니다. 과거 공지와 현재 설정이 다를 수 있습니다. 패드는 공식 표의 버튼 표기를 사용하며 다른 기종으로 임의 변환하지 않습니다.</p>
+<a href="#devices">조작 목록으로 ↑</a></div>
+</main><script type="module" src="js/navigation.js"></script><script type="module" src="js/skills.js"></script></body></html>

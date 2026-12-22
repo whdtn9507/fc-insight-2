@@ -51,3 +51,17 @@
 #pitch .landing[hidden]{display:none}
 #pitch button.moving{position:relative;overflow:visible}
 #pitch button.moving b{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:#10281e;color:#9df2c7;border:1px solid currentColor;border-radius:6px;padding:2px 8px;white-space:nowrap}
+
+/* 기본 입력은 두 줄로 유지하고 추가 설정은 필요할 때 펼친다. */
+#editor .playerBar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+#playerHeading{margin:0;font-size:clamp(18px,2vw,23px)}
+#next{padding:8px 10px;min-height:44px;font-size:14px;background:var(--lift);border-radius:9px}
+#editor .notes label{margin:7px 0}
+#editor .identity{grid-template-columns:minmax(0,1fr) minmax(100px,36%)}
+#editor .notes details{border-bottom:1px solid var(--line);padding:2px 0}
+#editor .notes summary{cursor:pointer;color:var(--fg);line-height:1.5}
+#editor .notes summary::marker,#editor .notes details[open] summary,#editor .notes summary:hover{color:var(--mint)}
+#playerError:empty,#feedback:empty{display:none}
+.versionFields{margin-top:14px}
+#editor #save{width:100%}
+@media(max-width:480px){#editor .playerBar{margin-top:16px}#next{padding-inline:6px}}

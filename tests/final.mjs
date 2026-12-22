@@ -54,12 +54,12 @@ export async function finalQA({visit,check,call,ev,pause}){
   await key('Tab',9);
   await check('document.activeElement.id==="hamburger"');
   await key('Enter',13);
-  await check('document.querySelector("#mobileMenu").open&&document.querySelectorAll("#mobileMenu nav a").length===5');
+  await check('document.querySelector("#mobileMenu").open&&document.querySelectorAll("#mobileMenu nav a").length===7');
   await key('Escape',27);
   await check('document.activeElement.id==="hamburger"&&!document.querySelector("#mobileMenu").open');
   await visit('',1440);
   await key('Tab',9);
-  for(let i=0;i<5;i++){
+  for(let i=0;i<7;i++){
     await key('Tab',9);
     await check('document.activeElement===document.querySelectorAll("header nav a")['+i+']');
   }

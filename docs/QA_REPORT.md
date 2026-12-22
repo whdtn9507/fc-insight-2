@@ -95,3 +95,31 @@ node tests/check.mjs 12건, node tests/formations.mjs 프리셋 전환 49건·�
 
 ## 모바일 전술판 터치
 Chrome 터치 에뮬레이션 320·390·768px에서 카드 위 스크롤, 길게 누른 후 스크롤 고정, 취소, RAM→CAM 이동 및 LAM과 교환 통과. 실제 Android와 iOS 기기 미검증.
+
+## Phase 8A · 2026-12-22
+- 변경 전 node tests/check.mjs 12건, 변경 후 13건 통과. node tests/rules.mjs, node tests/stats.mjs, node tests/formations.mjs 전후 통과(전환 49, 이동 대상 2695).
+- node tests/browser.mjs --contracts N (N은 0, 1, 2, 3으로 각각 실행) 통과. 비어 있는 임시 프로필만 허용. 이전 과제, 경기 내용과 버전 연결, 고유 인덱스 조회, 출처 인덱스, /1 병합, /2 왕복, 중복·상태 위조·잘못된 날짜·위험 URL·태그 거부, 서로 다른 저장소 사이의 충돌 롤백 확인.
+- node tests/browser.mjs --v2 --final --analysis --region --ocr 전후 통과. 복구·오류·키보드·전술·분석과 Windows 합성 OCR 확인. 실제 경기 판독 정확도 측정은 제외.
+- node pages.mjs 새폴더 후 FC_PAGES_DIR을 해당 폴더로 지정하고 node tests/browser.mjs --pages 통과. 로컬 하위 경로 네 화면 390·1440, 반응형 320~1920, 터치 에뮬레이션 320·390·768. 실제 모바일 기기, 스크린리더, 운영 배포, 개인 DB는 미검증.
+
+## Phase 8B · 2026-12-22
+- node tests/assessment.mjs 및 node tests/check.mjs 통과. 73개 합계, 등급 경계, 81개 티어 조합, 서버 17개 검사.
+- node tests/browser.mjs --contracts N (0~4 각각), --profile 통과. 임시 Chrome에서 v4 출처 보존, 장치 전환, 미응답과 0점, 20자리 BP, 강제 저장 실패와 재시도, 이력 재조회, /3 복원, 위조 점수 및 전술 참조 차단 확인.
+- node tests/rules.mjs, node tests/stats.mjs, node tests/formations.mjs 통과. node tests/browser.mjs --v2 --final --analysis --region --ocr는 기존 메뉴 5개 고정 검사에서 실패한 후 6개 링크 및 키보드 순서로 수정해 통과.
+- node pages.mjs 새폴더 후 FC_PAGES_DIR 지정 및 node tests/browser.mjs --pages 통과. 5개 화면 320~1920px, 390·1440 진단 캡처 확인. 실제 모바일 기기, 스크린리더, 자기진단과 실전 성과 상관성은 미검증.
+
+## Phase 9A · 2026-12-22
+- node tests/knowledge.mjs, node tests/check.mjs 통과. 기술 26개, 변경점 4개, 출처 6건 연결 검사, 서버 21건. 공식 원문은 별도 대조했다.
+- node tests/browser.mjs --contracts N (0~5 각각), --skills, --profile 통과. 임시 프로필에서 장치 분리, 진단 참조, 초안 유지, 0회와 미입력, 성공 초과 차단, XSS 텍스트 출력, 재조회, 근거 링크, /4 JSON 왕복·병합 및 변조 차단 확인.
+- node tests/rules.mjs, node tests/stats.mjs, node tests/assessment.mjs, node tests/formations.mjs와 node tests/browser.mjs --v2 --final --analysis --region --ocr 통과. 키보드, 복구, OCR, 분석과 전술 편집 포함.
+- node pages.mjs 새폴더, FC_PAGES_DIR 지정 후 node tests/browser.mjs --pages 통과. 로컬 하위 경로 6개 화면 320~1920px 검사, 390·1440 캡처 검토. 실게임 조작·게임패드 하드웨어·실제 모바일 및 스크린리더 미검증.
+
+## Phase 9B · 2026-12-22
+- 최초 측면 단일 태그에서 recover와 wide 모두 1점이었다. ID 순을 확인하는 동점 검사와 측면+크로스 단독 우위 검사를 분리했다. 전체 후보 5개를 노출하던 화면은 정렬 후 3개로 제한했다. node tests/recommend.mjs 통과.
+- node tests/browser.mjs --coach 통과. 임시 Chrome에서 진단·연습 작성, 상위 link/narrow/cover 순서, 취소 전후 백업 동일성, 빈 배치 v1 생성, 경기 연결, 11명 비교, 수정 후 재검수, v2 생성과 parentId, v1·기존 경기 전체 필드 보존, 새 경기 v2 연결, 320px 이력 재조회 확인. 중복 추천 ID로 쓰기 실패 시 롤백, /5 동일 백업 병합과 점수 변조 거부 확인.
+- node tests/check.mjs 25건 및 rules, stats, assessment, knowledge, formations 단위 검사 통과. node tests/browser.mjs --contracts N (0~6 각각), --profile, --skills, --v2 --final --analysis --region --ocr 통과.
+- node pages.mjs 새폴더 및 FC_PAGES_DIR 지정 후 node tests/browser.mjs --pages 통과. 로컬 정적 7개 화면, 320~1920px, 터치 에뮬레이션 포함. 실제 모바일·스크린리더·실전 효과·원격 배포 미검증.
+
+## Phase 10 · 실전 검증과 성장 리포트
+
+격리 Chrome에서 --growth, --contracts 0~7, --profile, --skills, --coach, --v2 --final --analysis --region --ocr 및 로컬 --pages 통과. 성장 페이지 390·1440px와 저장 후 320px 확인. 동일 백업 재병합, 기존 버전 보존 확인. 개인 DB와 원격 Pages는 미검증.

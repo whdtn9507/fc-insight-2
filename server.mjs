@@ -16,7 +16,7 @@ export const server=createServer((req,res)=>{
   if(!['GET','HEAD'].includes(req.method)) return res.writeHead(405).end();
   const versionLink=/^\/tactics\.html\?id=[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(req.url);
   const url=versionLink?'/tactics.html':req.url==='/'?'/index.html':req.url;
-  if(!/^\/((index|review|tactics|analysis)\.html|css\/(studio|ocr|demo|review|tactics|analysis)\.css|js\/(navigation|formation|performance|studio|report|insights|detail-batch|comparison|detail-table|detail-ocr|match-data|match-import|badge-ocr|review-tools|badges|combined|capture-view|capture|sections|lineup|lineup-view|ocr|region|candidates|analysis|stats|trial|backup|storage|demo|review|media|tactics|rules|training)\.js|fonts\/PretendardVariable\.woff2|media\/sample-\d+\.(jpg|mp4))$/.test(url))return res.writeHead(404).end();
+  if(!/^\/((index|review|tactics|analysis|growth|coach|skills|profile)\.html|css\/(growth|coach|skills|profile|studio|ocr|demo|review|tactics|analysis)\.css|js\/(growth|growth-view|coach|recommend|skills|knowledge|profile|assessment|navigation|formation|performance|studio|report|insights|detail-batch|comparison|detail-table|detail-ocr|match-data|match-import|badge-ocr|review-tools|badges|combined|capture-view|capture|sections|lineup|lineup-view|ocr|region|candidates|analysis|stats|trial|backup|source-contract|storage|demo|review|media|tactics|rules|training)\.js|fonts\/PretendardVariable\.woff2|media\/sample-\d+\.(jpg|mp4))$/.test(url))return res.writeHead(404).end();
   try {
     const file=realpathSync(join(root,url));
     if(!file.startsWith(root+sep))return res.writeHead(403).end();
@@ -36,12 +36,29 @@ export const server=createServer((req,res)=>{
     res.end(bytes.subarray(start,end+1));
   }catch{res.writeHead(404).end();}
 });
+// 실행.bat 중복 실행 시 같은 프로젝트의 응답만 재사용한다. 다른 프로세스는 종료하지 않는다.
 if(import.meta.main){
-  server.on('error',()=>{console.error('5210 포트와 실행 권한을 확인하세요.');process.exitCode=1;});
-  server.listen(5210,'127.0.0.1',()=>{
-    const url='http://127.0.0.1:5210/';
-    console.log(url+'  종료 Ctrl+C');
+  const url='http://127.0.0.1:5210/';
+  function openPage(){
     if(process.argv.includes('--open')&&process.platform==='win32')
       execFile('rundll32.exe',['url.dll,FileProtocolHandler',url],err=>{if(err)console.log(url);});
+  }
+  server.on('error',async error=>{
+    if(error.code==='EADDRINUSE'){
+      try{
+        const response=await fetch(url+'analysis.html',{redirect:'error',signal:AbortSignal.timeout(2000)});
+        if(response.ok&&Buffer.from(await response.arrayBuffer()).equals(readFileSync(join(root,'analysis.html')))){
+          console.log('FC INSIGHT가 이미 실행 중입니다. '+url);
+          openPage();
+          return;
+        }
+      }catch{}
+      console.error('5210 포트가 사용 중이며 현재 FC INSIGHT 버전을 확인할 수 없습니다.');
+    }else console.error('서버 시작 실패 ('+error.code+') · 5210 포트와 실행 권한을 확인하세요.');
+    process.exitCode=1;
+  });
+  server.listen(5210,'127.0.0.1',()=>{
+    console.log(url+'  종료 Ctrl+C');
+    openPage();
   });
 }

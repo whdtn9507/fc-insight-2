@@ -23,7 +23,7 @@
 - web/index.html, server.mjs — 내 전술 메뉴와 정적 경로, 전술 UUID 주소 허용
 - web/tactics.html, web/css/tactics.css — 스쿼드와 캡처, 5열 7행 전술판 및 입력 화면. demo.css·review.css 사용
 - web/js/tactics.js — paint, select, load, change와 제출 처리로 선수 편집·검증 및 버전 추가
-- web/js/storage.js — connect로 v3 이전, versions로 버전 목록·추가, versionName으로 표시, reviews로 연결 검증
+- web/js/storage.js — connect로 v4 이전, versions로 버전 목록·추가, versionName으로 표시, reviews로 연결 검증
 - web/review.html, web/js/review.js — reloadVersions, syncTactic, showLink와 목록에서 당시 전술 조회
 - tests/check.mjs, tests/browser.mjs — 전술 주소 검사, 격리된 Chrome에서 이력과 이전 버전 검사
 
@@ -113,6 +113,10 @@ pages.mjs는 web의 미디어를 제외하고 정적 HTML·CSS·JS, pitch.svg �
 ## Phase 7-2 · 전술 분석실
 신규 web/css/studio.css는 공통 테마와 모션을, web/js/studio.js는 최신 전술·과제와 최근 리포트 연결을, web/js/performance.js는 performanceChart로 득실·승무패 차트를, web/js/report.js는 report로 경기별 읽기 전용 리포트를 만든다. web/fonts/PretendardVariable.woff2 및 Pretendard-LICENSE.txt는 로컬 폰트와 원문이다. pages.mjs와 server.mjs는 폰트와 모듈을 제공한다. tests/browser.mjs는 배포용 정적 경로와 모션도 검증한다.
 
+## 로컬 서버 재실행
+server.mjs의 openPage는 서버 시작 및 동일한 analysis.html 응답 확인 후 실행.bat의 --open 옵션에 따라 브라우저를 연다.
+
+
 ## 모바일 메뉴와 포메이션
 web/js/navigation.js는 네 화면 헤더의 모바일 dialog, web/js/formation.js는 identify·arrange와 7종 배치를 제공한다. web/js/tactics.js가 선택과 적용을 분리한다. tests/formations.mjs는 49개 배치 전환을 확인한다.
 
@@ -123,3 +127,36 @@ web/js/tactics.js의 targetSlot은 포인터 좌표를 5열·7행 칸으로 바�
 - web/js/formation.js의 roleMap·planMove는 자리별 포지션과 교환 계획을 계산한다. web/js/tactics.js에서 미리보기와 실제 이동에 함께 사용한다. 구역 변경 시 tests/formations.mjs도 확인한다.
 
 - web/js/tactics.js의 pointerdown·touchmove와 web/css/tactics.css가 길게 누른 이동과 스크롤을 구분한다. web/tactics.html에 조작법을 표시하며 tests/browser.mjs의 slide로 검증한다.
+
+- web/tactics.html의 .notes는 기본 선수 입력과 세부 설정 3개를 제공한다. web/css/tactics.css에서 배치를, web/js/tactics.js에서 훈련 오류 시 자동 펼침을 관리한다.
+
+## Phase 8A
+- docs/PHASE_8A.md — 명세 대비 구현 상태, 이전 및 후속 저장 계약. 저장 구조 변경 시 함께 수정한다.
+- web/js/storage.js — connect가 v1~v3 또는 신규 DB를 v4로 연다. sources.byPatch 추가. 기존 sequence 유지.
+- web/js/source-contract.js — validSource가 JSON 객체의 허용 필드·시간·URL·상태를 검사한다. server.mjs 정적 허용 목록 및 pages.mjs 모듈 복사와 연결된다.
+- web/js/backup.js — validateBackup, transfer, counts가 /1·/2 검증과 일괄 복구, 건수 안내를 담당한다.
+- tests/browser.mjs의 --contracts 분기 → tests/contracts.mjs의 contracts, run. 임시 Chrome에서만 이전·충돌을 검증한다. tests/check.mjs는 서버 모듈 경로를 검사한다.
+
+## Phase 8B
+- web/profile.html, web/css/profile.css — 장치 선택, 이력, 입력 폼과 축별 결과. web/css/studio.css와 기존 네 HTML의 공통 메뉴, web/js/navigation.js 연동.
+- web/js/profile.js — read·fill·show로 장치별 작성본과 이력 전환, preview로 결과 표시, records로 원자적 저장. web/js/assessment.js의 evaluate·grade·goal·validatePairs는 순수 계산 및 백업 계약이다.
+- web/js/storage.js, web/js/backup.js — v5 업그레이드와 /3 검증·복원. server.mjs, pages.mjs는 신규 화면 및 자산을 허용한다.
+- tests/assessment.mjs, tests/profile.mjs — 경계값과 진단 통합 검사. tests/contracts.mjs, tests/browser.mjs, tests/check.mjs, tests/final.mjs는 이전, 화면, 경로와 메뉴 키보드 순서를 함께 확인한다.
+
+## Phase 9A
+- web/skills.html, web/css/skills.css — 기술 필터·기본 조작·출처·연습 폼·기록·패치 탐색. 기존 5개 HTML과 web/css/studio.css에는 메뉴와 중간 폭 대응 추가.
+- web/js/knowledge.js — 공식 출처, patches, controls, 자료판 reference, validPractice. 공식 변경 검토 시 이전 자료판 보존.
+- web/js/skills.js — list·show·patch로 장치별 자료를 보여주고 load·history로 skillProgress를 조회한다. 사용자 입력은 텍스트로만 출력한다.
+- web/js/storage.js, web/js/backup.js — v6 저장소·/4 백업. server.mjs와 pages.mjs는 허용 경로와 정적 페이지 목록을 담당한다.
+- tests/knowledge.mjs, tests/skills.mjs — 근거 연결 및 임시 프로필 검증. tests/{contracts,browser,check,final}.mjs는 이전 경로·화면·경로 허용·키보드 메뉴 회귀 검사.
+
+## Phase 9B
+- web/coach.html, web/css/coach.css — 입력 선택·근거·5×7 비교·검수 폼. web/index.html, profile.html, skills.html과 web/js/navigation.js는 진입 링크를 제공한다.
+- web/js/recommend.js — rank, weighted, draft, checkDraft, receipt, validLinks. knowledge.js와 assessment.js의 근거, formation.js의 배치, rules.js 검증을 사용한다. 산식 변경 시 이전 백업의 검증 방식도 보존한다.
+- web/js/coach.js — generate에서 상위 3개만 노출하고 choose, roster, instructions로 변경점을 표시한다. 검수 후 storage.js의 versions로 저장한다.
+- web/js/storage.js, backup.js — DB v7, 추천 적용과 전술 동시 추가, /5 백업 연결 검증. server.mjs 및 pages.mjs는 로컬 허용 경로와 정적 페이지를 등록한다.
+- tests/recommend.mjs, tests/coach.mjs — 후보 정렬, 전술 및 경기 연결, 충돌 검사. tests/check.mjs, browser.mjs, contracts.mjs는 경로, Chrome 검사 진입점, 이전 검사 담당.
+
+## Phase 10 · 실전 검증과 성장 리포트
+
+web/growth.html, web/css/growth.css, web/js/growth-view.js는 필터·표·상황 입력과 재조회 화면입니다. web/js/growth.js의 report, compare, timeline, validExtra가 통계와 검증을 담당합니다. web/review.html과 web/js/review.js는 경기 조건을 입력하고 web/js/storage.js와 web/js/backup.js는 v8과 /6을 관리합니다. web/analysis.html, web/coach.html, web/js/navigation.js, server.mjs, pages.mjs는 진입 경로입니다. tests/growth-unit.mjs는 계산, tests/growth.mjs는 Chrome 저장 흐름, tests/browser.mjs, tests/contracts.mjs, tests/check.mjs는 실행과 호환 검사입니다.

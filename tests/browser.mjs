@@ -56,7 +56,7 @@ try{
      if(m.method==='Runtime.exceptionThrown'||m.method==='Network.responseReceived'&&m.params.response.status>=400&&!m.params.response.url.endsWith('favicon.ico'))errors.push(m.method+' '+(m.params.exceptionDetails?.exception?.description||m.params.response?.url));
    });
    await call('Runtime.enable');await call('Network.enable');
-   for(const width of [390,1440])for(const [name,selector] of Object.entries({index:'#analysis h3',review:'#performance details',tactics:'#versions',analysis:'#versionTotals'})){
+   for(const width of [390,1440])for(const [name,selector] of Object.entries({index:'#analysis h3',growth:'#totals',coach:'#diagnosis',skills:'#catalog button',profile:'#questions select',review:'#performance details',tactics:'#versions',analysis:'#versionTotals'})){
      await visit(name+'.html',width);
      if(errors.length)throw Error(errors.join(' / '));
      await check("!!document.querySelector('"+selector+"')");
@@ -109,12 +109,12 @@ try{
    await check("!!document.querySelector('.matchReport[open]')");
    await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
    for(const width of [320,390,768,1024,1440,1920]){
-     for(const page of ['index','review','tactics','analysis']){
+     for(const page of ['index','review','tactics','analysis','profile','skills','coach','growth']){
        await visit(page+'.html',width);
        if(width<=800){
          await check("document.querySelector('header nav').offsetWidth===0&&document.getElementById('hamburger').offsetWidth>=44");
          await ev("document.getElementById('hamburger').click()");
-         await check("document.querySelector('#mobileMenu').open&&document.querySelectorAll('#mobileMenu nav a').length===5&&document.querySelector('#mobileMenu').scrollWidth<=innerWidth");
+         await check("document.querySelector('#mobileMenu').open&&document.querySelectorAll('#mobileMenu nav a').length===7&&document.querySelector('#mobileMenu').scrollWidth<=innerWidth");
          await ev("document.querySelector('#mobileMenu>button').click()");
        }
        if(page==='tactics'){
@@ -142,6 +142,11 @@ try{
    }
    assert.deepEqual(errors,[]);
  }
+ else if(process.argv.includes('--growth'))await (await import('./growth.mjs')).growth({visit,ev,check});
+ else if(process.argv.includes('--coach'))await (await import('./coach.mjs')).coach({visit,ev,check});
+ else if(process.argv.includes('--skills'))await (await import('./skills.mjs')).skills({visit,ev,check});
+ else if(process.argv.includes('--profile'))await (await import('./profile.mjs')).profile({visit,ev,check});
+ else if(process.argv.includes('--contracts'))await (await import('./contracts.mjs')).contracts({visit,ev});
  else if(process.argv.includes('--batch'))await (await import('./batch.mjs')).batch({visit,ev,call,check,pause});
  else if(process.argv.includes('--details'))await (await import('./details.mjs')).details({visit,ev,call,check,pause});
  else if(process.argv.includes('--matches'))await (await import('./matches.mjs')).matches({visit,ev,call,check,pause});
@@ -210,6 +215,10 @@ try{
  await check('!document.querySelector("#remove").hidden');
  await visit('tactics.html',390);
  await check('document.querySelectorAll("#pitch button").length===11');
+ await check('document.querySelectorAll(".notes details:not([open])").length===3&&document.querySelector("#name").offsetWidth>0');
+ await ev('document.querySelector("#next").click()');
+ await check('document.activeElement.id==="name"&&document.querySelector("#playerHeading").textContent.includes("2 / 11")');
+ await ev('document.querySelector("#pitch button").click()');
  await ev(`window.setField=(id,value)=>{const n=document.getElementById(id);n.value=value;n.dispatchEvent(new Event('input'));n.dispatchEvent(new Event('change'))};
  setField('squad','스페인');setField('label','기본');setField('front','측면');
  document.querySelector('#save').click()`);
@@ -246,7 +255,7 @@ try{
  for(let i=0;i<5;i++)addRow(i)`);
  await check('document.querySelector("#addTraining").disabled&&document.querySelector("output").textContent.includes("+2")&&document.documentElement.scrollWidth<=innerWidth');
  await ev("setField('level','11');addRow(5);setField('level','10');document.querySelector('#save').click()");
- await check('document.querySelector("#trainingState").textContent.includes("최대 5")&&document.querySelector("#versions").options.length===1');
+ await check('document.querySelector("#trainingPanel").open&&document.querySelector("#trainingState").textContent.includes("최대 5")&&document.querySelector("#versions").options.length===1');
  await ev("setField('level','11');setField('rule','before-2025-08-28.1')");
  await check('document.querySelector("#trainingState").textContent.includes("최대 5")');
  await ev("setField('rule','2025-08-28.1');document.querySelector('#save').click()");

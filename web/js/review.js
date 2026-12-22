@@ -3,12 +3,19 @@ import {report as matchReport} from './report.js';
 import {setupBatch,performanceEditor} from './match-import.js';
 import {validDetail,outcome} from './match-data.js';
 import {loadTrial,updateChoices,readTrial} from './trial.js';
+import {patches} from './knowledge.js';
+import {kst,utc,types,devices,modes} from './growth.js';
 import {setupBackup} from './backup.js';
 import {reviews,versions,versionName} from './storage.js';
 import {createPlayer} from './media.js';
 
 const el=id=>document.getElementById(id);
 const form=el('review');
+for(const type of types)el('matchType').add(new Option(type,type));
+for(const [k,v] of Object.entries(devices))el('device').add(new Option(v,k));
+for(const p of patches)el('patchId').add(new Option(p.date+' · '+p.title,p.id));
+const contextKeys=['mode','matchType','device','patchId','opponent','problem'];
+el('mode').onchange=()=>{el('conditions').hidden=!el('mode').value};
 const performanceForm=performanceEditor(el('performance'));
 setupBatch(refresh);
 const video=el('video');
@@ -157,6 +164,9 @@ function show(record){
   connected=false;
   media=record?.media??null;
   form.reset();
+  for(const key of contextKeys)el(key).value=record?.context?.[key]??'';
+  el('playedAt').value=kst(record?.context?.playedAt);
+  el('conditions').hidden=!el('mode').value;
   performanceForm.load(record);
   el('ending').value=record?.result||'';
   el('task').required=!record?.origin;
@@ -199,7 +209,13 @@ form.onsubmit=async e=>{
   if(current?.origin)record.origin=current.origin;
   else if(!current&&sourceRow)record.origin=sourceRow;
   record.result=el('ending').value||outcome(record.goals,record.against);
-  try{record.performance=performanceForm.read()}
+  try{
+    if(el('mode').value){
+      record.context=Object.fromEntries(contextKeys.map(k=>[k,el(k).value.trim()||(['problem','opponent'].includes(k)?'':null)]));
+      record.context.playedAt=utc(el('playedAt').value);
+    }
+    record.performance=performanceForm.read();
+  }
   catch(error){el('message').textContent=error.message;return}
   if(!validDetail(record)){el('message').textContent='내 팀 득실과 선택한 경기 결과가 다릅니다.';return}
   lock(true);
@@ -237,7 +253,7 @@ async function refresh(){
       const info=node('div','');
       const date=new Date(row.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
       info.append(node('strong',row.title+'　'+(row.goals??'—')+' : '+(row.against??'—')),
-        node('p',row.task),node('small',(row.result?row.result+' · ':'')+date+' KST · 장면 '+row.scenes.length+'개'));
+        node('p',row.task),node('small',(row.result?row.result+' · ':'')+(row.context?modes[row.context.mode]+' · 경기 '+(kst(row.context.playedAt).replace('T',' ')||'시각 미확인')+' · ':'')+'수정 '+date+' KST · 장면 '+row.scenes.length+'개'));
       if(row.versionId){
         const link=node('a','저장 당시 전술 보기 ↗');
         link.href='tactics.html?id='+encodeURIComponent(row.versionId);

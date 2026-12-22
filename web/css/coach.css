@@ -1,0 +1,34 @@
+/* coach.css | coach.html의 후보·근거·5×7 전술 비교. studio.css 색상 및 모바일 메뉴 유지. */
+main{padding-bottom:72px}
+main [hidden]{display:none!important}
+#inputs,#choices,.report,.boards,.player{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+main select{max-width:100%;text-overflow:ellipsis}
+main p,main li,main small{color:var(--dim);line-height:1.7;overflow-wrap:anywhere}
+.links,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:20px}
+#choices button{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;text-align:left;text-decoration:none;overflow-wrap:anywhere}
+#choices button[aria-pressed=true]{border-color:var(--mint);background:var(--lift)}
+#choices button[aria-pressed=true]::before{content:"선택됨 · "}
+#choices small,#sources a{display:block;margin-top:8px}
+.report,.boards{grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;margin-top:24px}
+.report{background:var(--panel);padding:clamp(16px,3vw,36px);border-radius:16px}
+.report h2,.report h3{margin:12px 0}
+.report ul{padding-left:20px}
+#scope,#task,#coverage{color:var(--mint)}
+#weights{display:grid;gap:8px}
+#weights div{display:grid;grid-template-columns:1fr 1fr 4em;align-items:center;gap:8px;font-size:14px}
+#weights span{text-align:right}
+progress{width:100%;accent-color:var(--mint)}
+.field{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(7,1fr);height:400px;gap:4px;background:repeating-linear-gradient(#17523f 0 14.2857%,#1c5d48 14.2857% 28.5714%);padding:8px;border-radius:14px}
+.field span{align-self:center;display:grid;text-align:center;background:var(--panel);border-radius:8px;color:var(--mint);padding:4px 0;font-size:14px}
+.field small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player{align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);border-bottom:1px solid var(--line);padding:10px 0}
+.player>*,main h3,main summary{overflow-wrap:anywhere}
+.player label{margin:0}
+.player small{display:block}
+summary{cursor:pointer}
+#instructions>div{padding:12px 0;border-bottom:1px solid var(--line)}
+main .confirm{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+main .confirm input{width:21px;min-height:21px;height:21px;flex:none;margin:0;accent-color:var(--mint)}
+#history a{display:inline-block;margin:8px 12px 8px 0;overflow-wrap:anywhere}
+#error{color:var(--loss)}
+@media(max-width:800px){#inputs,#choices,.report,.boards,.pair,.player{grid-template-columns:1fr;gap:8px}#inputs label{margin:4px 0}.links{gap:12px}.field{height:350px}.actions{justify-content:space-between}.report>div{min-width:0}}
