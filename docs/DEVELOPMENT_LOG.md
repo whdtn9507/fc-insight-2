@@ -116,3 +116,6 @@ main 1fee419 기준. 작업 전 미커밋 8개 파일을 보존했다. web/js/st
 ## Phase 10 · 실전 검증과 성장 리포트
 
 2026-12-22 · FILE_MAP의 Phase 10 파일을 추가·수정해 선택 경기 조건과 상황, 추천 비교, 숙련 이력을 연결했습니다. 삭제·이동 없음. node tests/check.mjs 29건, node tests/growth-unit.mjs 및 QA_REPORT의 node tests/browser.mjs 시나리오 통과. 다음 확인은 본인 기록에서 비교 가능한 표본 확보입니다.
+
+### 2026-12-23 조작법 목록
+목록의 숙련 태그를 기본 조작키로 교체. 숙련도 기록과 필터 유지. 파일 삭제·이동 없음.

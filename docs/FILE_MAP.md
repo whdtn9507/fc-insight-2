@@ -160,3 +160,6 @@ web/js/tactics.js의 targetSlot은 포인터 좌표를 5열·7행 칸으로 바�
 ## Phase 10 · 실전 검증과 성장 리포트
 
 web/growth.html, web/css/growth.css, web/js/growth-view.js는 필터·표·상황 입력과 재조회 화면입니다. web/js/growth.js의 report, compare, timeline, validExtra가 통계와 검증을 담당합니다. web/review.html과 web/js/review.js는 경기 조건을 입력하고 web/js/storage.js와 web/js/backup.js는 v8과 /6을 관리합니다. web/analysis.html, web/coach.html, web/js/navigation.js, server.mjs, pages.mjs는 진입 경로입니다. tests/growth-unit.mjs는 계산, tests/growth.mjs는 Chrome 저장 흐름, tests/browser.mjs, tests/contracts.mjs, tests/check.mjs는 실행과 호환 검사입니다.
+
+### 2026-12-23 조작법 목록
+web/skills.html, web/css/skills.css, web/js/skills.js — 기술명 옆에 장치별 기본 키 표시. tests/skills.mjs에서 전환 검사.

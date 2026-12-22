@@ -7,6 +7,10 @@ export async function skills({visit,ev,check}){
   await check("document.getElementById('saved').textContent.includes('저장 완료')");
   await visit('skills.html',390);
   await check("document.querySelectorAll('#catalog button').length===26&&document.getElementById('profileInfo').textContent.includes('#1')");
+  await check("document.querySelectorAll('#catalog kbd').length===26&&!document.querySelector('#catalog input')&&!document.querySelector('#catalog').textContent.includes('미확인')&&document.querySelector('#catalog kbd').textContent==='S'");
+  await ev("document.querySelector('[data-device=gamepad]').click()");
+  await check("document.querySelector('#catalog kbd').textContent==='A'");
+  await ev("document.querySelector('[data-device=keyboard]').click()");
   await ev(`window.put=(k,v)=>{const o=document.getElementById(k);o.value=v;o.dispatchEvent(new Event('input',{bubbles:true}))};
     put('search','빅 페인트');put('attempts','3');put('successes','4');document.getElementById('save').click()`);
   await check("!document.getElementById('successes').validity.valid&&document.getElementById('keys').textContent.includes('Shift')&&document.getElementById('condition').textContent.includes('트릭스터')");
