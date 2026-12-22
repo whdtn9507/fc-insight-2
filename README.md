@@ -10,7 +10,7 @@ FC 온라인 경기를 복기하고 전술 버전별 결과를 비교하는 개�
 Node.js 24에서 node pages.mjs 새출력폴더 명령을 사용합니다. FC_PAGES_DIR에 해당 경로를 지정한 뒤 Windows에서 node tests/browser.mjs --pages로 검사합니다. gh-pages 브랜치 루트에 출력 폴더의 내용만 게시합니다. main 변경은 자동 배포되지 않습니다.
 
 ## 실행
-Windows에서 Node.js 24 이상을 설치한 후 실행.bat을 연다. 또는 이 폴더에서 node server.mjs 실행 후 http://127.0.0.1:5210/ 로 접속한다. Ctrl+C로 종료한다. 서버를 종료한 뒤 node tests/check.mjs 로 검사한다. npm 설치·빌드·로그인·환경변수는 필요 없다. HTML 파일 직접 열기는 지원하지 않는다.
+Windows에서 Node.js 24 이상을 설치한 후 실행.bat을 연다. 또는 이 폴더에서 node server.mjs 실행 후 http://127.0.0.1:5210/ 로 접속한다. Ctrl+C로 종료한다. 서버를 종료한 뒤 node tests/check.mjs 로 검사한다. 공통 메뉴와 공유 정보는 node tests/head.mjs 로 검사한다. npm 설치·빌드·로그인·환경변수는 필요 없다. HTML 파일 직접 열기는 지원하지 않는다.
 
 ## 확정한 기술
 HTML5, CSS3, ES 모듈, Video, Canvas, File API, IndexedDB를 사용한다. 현재는 첨부 시안의 한 화면을 유지하고 별도 페이지가 필요할 때 독립 HTML로 추가한다. Node는 정적 파일 제공과 개발 검사 전용이다. 1.x의 jQuery, 관리자 Flask 및 Supabase, 비공개 수집기는 각 프로젝트에 그대로 둔다. 이 프로젝트에서 의존하거나 접속하지 않는다.

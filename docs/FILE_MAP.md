@@ -186,3 +186,6 @@ web/skills.html, web/js/skills.js, web/css/skills.css — 키보드 개인기 �
 
 ### 2026-12-23 추천 fit-2와 표시 오류 수정
 web/js/recommend.js — 산식별 비중(algorithms)과 지원 패치(releases). web/js/knowledge.js의 catalog는 저장 당시 자료판을 반환합니다. web/css/profile.css — 진단 제목 색. web/css/demo.css — hidden 공통 규칙.
+
+### 2026-12-23 글꼴·공유 정보·공통 메뉴 정리
+web/css/fonts.css, web/fonts/pretendard-0~91.woff2 — Pretendard v1.3.9 공식 분할 글꼴. web/fonts/PretendardVariable.woff2를 대체합니다. web/icon.svg — 탭 아이콘. 9개 HTML의 header에 닫힌 상위 메뉴를 직접 적고 web/js/navigation.js가 하위 항목을 채웁니다. tests/head.mjs — 메뉴 이름, 설명, 공유 정보, 아이콘, 글꼴 파일 일치 검사.

@@ -1,4 +1,5 @@
-// navigation.js | 전체 화면의 메뉴와 대시보드 진입. 기존 자료 메뉴·백업 링크를 보존한다.
+// navigation.js | 전체 화면의 메뉴와 대시보드 진입. HTML의 닫힌 메뉴에 하위 항목을 채운다.
+// 상위 메뉴 이름을 바꾸면 9개 HTML의 header도 함께 고친다. tests/head.mjs가 일치 여부를 검사한다.
 const header=document.querySelector('header'),nav=header.querySelector('nav');
 const groups=[
  ['서비스 소개',[['서비스 소개','index.html#intro'],['이용 방법','index.html#how'],['간편 진단','index.html#try'],['주요 기능','index.html#features'],['자주 묻는 질문','index.html#faq']]],
@@ -12,16 +13,7 @@ function link(text,url){
   if(url===page)a.setAttribute('aria-current','page');
   return a;
 }
-for(const logo of document.querySelectorAll('.brand')){
-  logo.replaceChildren(element('b',''),document.createTextNode('FC INSIGHT'));
-  logo.href='index.html';
-}
-header.classList.add('global');
-const dash=link('대시보드','dashboard.html');dash.className='dashLink';
-const trigger=element('button');trigger.id='hamburger';trigger.append(element('span'));
-trigger.setAttribute('aria-label','전체 메뉴 열기');trigger.setAttribute('aria-expanded','false');
-trigger.setAttribute('aria-controls','mobileMenu');trigger.setAttribute('aria-haspopup','dialog');
-header.append(dash,trigger);
+const dash=header.querySelector('.dashLink'),trigger=header.querySelector('#hamburger');
 const dialog=element('dialog'),close=element('button','닫기　×'),mobile=element('nav');
 dialog.id='mobileMenu';dialog.setAttribute('aria-label','전체 메뉴');close.autofocus=true;
 dialog.append(close,mobile,dash.cloneNode(true));document.body.append(dialog);

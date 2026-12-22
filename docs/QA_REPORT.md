@@ -143,3 +143,6 @@ node tests/check.mjs 33건과 격리 Chrome --skills 통과. S 및 Z+S, 방향 �
 ### 2026-12-23 추천 fit-2와 표시 오류 수정
 프로젝트 복사본과 임시 포트에서 실행. node tests/check.mjs 33건과 assessment, knowledge, recommend, formations, rules, stats, growth-unit 통과. 격리 Chrome --v2 --final --analysis --region --ocr, --profile, --growth, --skills, --coach, --contracts 0·3·7 통과. 로컬 Pages 빌드 9화면 390·1440 및 320~1920 통과.
 수정 전 코드로 만든 추천 1,995건이 새 검증을 통과하고, 가상의 새 패치를 추가한 뒤에도 유효함을 확인했습니다. 진단 제목과 빈 과제 버튼은 390·1440 화면으로 확인했습니다. 실제 캡처가 필요한 --matches, --details, --batch, --combined, --captures와 실기기, 원격 게시는 미검증입니다.
+
+### 2026-12-23 글꼴·공유 정보·공통 메뉴 정리
+글꼴 92개는 GitHub 원본 해시와 일치합니다. 화면별 글꼴 전송량은 2,009KB에서 203~431KB로 줄었습니다(390·1440px, 기록 없는 상태). 글꼴 교체 전 9화면 390·850·1000·1440px와 모바일 메뉴 45장이 수정 전과 픽셀 단위로 같았습니다. node tests/check.mjs 37건, head와 단위 검사 7종, 격리 Chrome --v2 --final --analysis --region --ocr, --growth, --skills, --profile, --contracts 0·7, 로컬 --pages 통과. 실기기는 미검증입니다.
