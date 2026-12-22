@@ -1,4 +1,4 @@
-// studio.js | index.html에 저장된 최신 전술·과제와 분석을 표시한다. 예시 스쿼드는 실제 기록에 넣지 않는다.
+// studio.js | dashboard.html에 저장된 최신 전술·과제와 분석을 표시한다. 예시 스쿼드는 실제 기록에 넣지 않는다.
 import {transfer} from './backup.js';
 import {squad} from './demo.js';
 import {performanceChart} from './performance.js';

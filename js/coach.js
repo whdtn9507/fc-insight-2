@@ -33,9 +33,9 @@ function generate(){
   reset();$('retry').hidden=true;
   base=data.versions.find(v=>v.id===$('baseline').value);
   // 전체 후보는 저장 근거 재검증에 사용하고 화면에서는 상위 세 개만 비교한다.
-  choices=rank(profile,assessment,data.skillProgress??[],base,$('patch').value).slice(0,3);
+  choices=rank(profile,assessment,base,$('patch').value).slice(0,3);
   if(!choices.length){
-    $('status').textContent=$('patch').value?'추천 보류 · 성향 태그, 진단 문항 또는 조작 숙련도를 추가해 주세요. 자유 서술만으로 성향을 추정하지 않습니다.':'추천 보류 · 선택한 패치의 조작 근거가 없습니다.';
+    $('status').textContent=$('patch').value?'추천 보류 · 성향 태그나 진단 응답을 추가해 주세요. 자유 서술만으로 성향을 추정하지 않습니다.':'추천 보류 · 선택한 패치의 조작 근거가 없습니다.';
     return;
   }
   $('status').textContent='';
@@ -124,7 +124,7 @@ function choose(c){
     $('weights').append(row);
   });
   $('coverage').textContent='사용한 가중치 '+c.coverage+' / 100 · 효과 검증 경기 없음';
-  $('command').textContent=device(profile)+' 기본 조작 · '+c.cmd.name+' '+c.cmd[profile.device]+(c.skill?.custom?' / 내 설정 '+c.skill.custom:'');
+  $('command').textContent=device(profile)+' 기본 조작 · '+c.cmd.name+' '+c.cmd[profile.device];
   $('sources').replaceChildren();
   for(const id of c.sourceIds){
     const s=sources.find(x=>x.id===id),a=link(s.title+' · '+s.location+' ↗',s.url);

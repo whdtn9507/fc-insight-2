@@ -1,33 +1,125 @@
 /* skills.css | skills.html의 조작 목록, 기술 시트와 패치 탐색. studio.css 색상과 모바일 메뉴를 유지한다. */
 main{padding-bottom:70px}
+.keyIntro{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;padding:18px 0}
+.keyIntro h1,.keyIntro p{margin:0}
+@media(max-width:640px){.keyIntro{gap:6px}.keyIntro p{font-size:15px}}
 .skillTop,#devices,#catalog button{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.skillTop{padding:18px 0;border-bottom:1px solid var(--line)}
+.skillTop{padding:10px 0;border-bottom:1px solid var(--line)}
 #devices{border-radius:12px;padding:4px;background:var(--panel);gap:4px}
 #devices button{padding:8px 18px;border-radius:9px;text-decoration:none}
 #devices button[aria-pressed=true]{background:var(--mint);color:var(--bg)}
-.work{display:grid;grid-template-columns:minmax(290px,2fr) minmax(0,3fr);gap:5%;align-items:start;margin:24px 0}
-.library{position:sticky;top:14px}
-.library>label{margin:0}
-#catalog{max-height:54vh;overflow:auto;overscroll-behavior:contain;padding:4px}
-#catalog button{width:100%;text-decoration:none;color:var(--fg);padding:14px 12px;border-bottom:1px solid var(--line);text-align:left}
-#catalog kbd{font-family:inherit;font-size:14px;font-weight:600;line-height:1.5;color:var(--mint);overflow-wrap:anywhere;max-width:100%}
-#source small,#change small,main p{color:var(--dim);line-height:1.65}
+.work{margin:10px auto}
+#keyGuide{background:#131d19;border:1px solid var(--line);border-radius:15px;padding:clamp(10px,1vw,16px);scroll-margin-top:12px}
+#keyboard:not([hidden]){display:grid;grid-template-columns:15fr 3fr 4fr;gap:1.5%;margin:0 auto 8px;max-width:1050px;font:600 clamp(12px,1.15vw,16px)/1 Pretendard,sans-serif}
+#keyboard>div{display:grid;grid-template-rows:repeat(6,1fr);gap:4px;min-width:0}
+#keyboard .letters{aspect-ratio:2.9}
+#keyboard>div>div{display:flex;margin:0}
+#keyboard span{display:grid;place-items:center;min-width:0;margin:0 2px}
+#keyboard [data-key],.combo kbd{border:1px solid #54645c;border-bottom-width:3px;background:#202b26;color:#c4d1ca;border-radius:5px}
+#keyboard .legend{font-size:.74em}
+#keyboard .available{color:#a5edd0;border-color:#619682;background:#233e34}
+#keyboard .lit{background:var(--mint);color:#0e271c;border-color:#65cfa1;border-bottom-color:#318164;font-weight:850}
+#keyboard .numpad :is([data-key="+"],[data-key="Enter"]){height:calc(200% + 4px)}
+.bindingRow,.bindingRow>div,.skillFilters{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bindingRow{justify-content:space-between;padding:6px 1%}
+.bindingRow strong{font-size:20px}
+#binding{font:700 17px/1.5 Pretendard,sans-serif;color:var(--mint);overflow-wrap:anywhere}
+/* 검색과 분류는 짧은 값에 맞추고 남는 너비는 목록 건수에 배정한다. */
+.skillFilters{margin:18px 0 12px;gap:10px}
+.skillFilters label{margin:0;flex:0 1 142px;min-width:0}
+.skillFilters .skillSearch{position:relative;flex:0 1 288px}
+.skillSearch svg{position:absolute;left:13px;top:13px;color:var(--dim);pointer-events:none}
+.skillFilters :is(input,select),#updates .patchSelect select{margin:0;min-height:44px;padding:8px 12px;border-radius:8px;font-size:15px;font-weight:500}
+.skillFilters #search{padding-left:40px}
+.skillFilters label:has(#category){position:relative;margin-inline-start:2px}
+.skillFilters #category{appearance:none;margin:0;padding:10px 38px 10px 14px;line-height:22px}
+.skillFilters label:has(#category)::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+@media(forced-colors:active){.skillFilters #category{appearance:auto;padding-right:6px}.skillFilters label:has(#category)::after{display:none}}
+.skillFilters #count{margin:0 0 0 auto;font-size:14px;color:var(--dim)}
+#updates .patchSelect select{max-width:340px;margin-top:6px}
+@media(max-width:680px){
+ .skillFilters{gap:8px}
+ .skillFilters #category{padding-inline:12px 32px}
+ .skillFilters label:has(#category)::after{right:13px}
+ .skillFilters .skillSearch{flex:1 1 min(52%,240px);max-width:288px}
+ .skillFilters label{flex:0 1 112px}
+ .skillFilters :is(input,select),#updates .patchSelect select{font-size:16px;padding-inline:8px}
+ .skillFilters #count{margin-left:0}
+}
+#catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 22px}
+#catalog button{width:100%;text-decoration:none;color:var(--fg);padding:10px 12px;border-radius:6px;text-align:left;min-height:52px}
+.combo{display:flex;align-items:center;flex-wrap:wrap;gap:5px;max-width:100%;font-size:13px;color:var(--dim)}
+.combo kbd{padding:4px 8px;min-width:30px;text-align:center;font:600 14px/1.25 Pretendard,sans-serif;overflow-wrap:anywhere}
+#catalog button[aria-pressed=true] kbd{color:var(--mint);border-color:#73bc98}
+@media(max-width:1050px){#catalog{grid-template-columns:repeat(2,minmax(0,1fr))}#keyboard:not([hidden]){grid-template-columns:15fr 3fr}#keyboard .numpad{display:none}}
+@media(max-width:800px){#keyboard .legend{font-size:.65em}#keyboard span{margin:0 1px}}
+@media(max-width:640px){
+ #catalog{grid-template-columns:1fr}
+ #keyboard:not([hidden]){display:flex;flex-direction:column;gap:10px}
+ #keyboard .letters{aspect-ratio:2}
+ #keyboard .letters>div:first-child,#keyboard .arrows>div:nth-child(-n+4){display:none}
+ #keyboard .letters{grid-template-rows:repeat(5,1fr)}
+ #keyboard .arrows{grid-template-rows:repeat(2,25px);width:96px;align-self:end}
+ #keyboard [data-key]{border-radius:3px;border-bottom-width:2px}
+ #keyboard .legend{font-size:clamp(6px,1.9vw,10px)}
+ #keyboard .letters>div:last-child span:not([data-key="Space"]){font-size:0}
+ .bindingRow,.bindingRow>div{gap:6px}
+ .bindingRow>div{flex-direction:column;align-items:start;max-width:100%}
+ .bindingRow strong{font-size:17px}
+ #binding{font-size:15px}
+}
+#change small,main p{color:var(--dim);line-height:1.65}
 #catalog button[aria-pressed=true]{background:var(--lift);color:var(--mint);box-shadow:inset 3px 0 var(--mint)}
 #catalog button:hover{background:var(--panel)}
-.command{background:var(--panel);border-radius:16px;padding:clamp(16px,3vw,32px)}
-#type,#saved{color:var(--mint)}
-#skill{margin:10px 0 22px}
-#keys{display:inline-block;background:var(--mint);color:var(--bg);font-weight:750;font-size:clamp(18px,2vw,26px);border-radius:8px;padding:10px 16px;overflow-wrap:anywhere}
-#source a,#source small,#change a,#change small,#related a{display:block;margin-top:6px}
-#source,#related:not(:empty){border-top:1px solid var(--line);padding-top:10px}
+#change a,#change small{display:block;margin-top:6px}
 main p:empty{display:none}
 main :is(p,h2,small,summary,button,select){overflow-wrap:anywhere;min-width:0;max-width:100%}
 main select{text-overflow:ellipsis}
-.task,#updates{margin:26px 0;padding:4px 0 16px;border-bottom:1px solid var(--line)}
-.task p{margin:6px 0}
-#save{width:100%}
-#history details{border-bottom:1px solid var(--line)}
+#updates{margin:26px 0;padding:4px 0 16px;border-bottom:1px solid var(--line)}
 summary{cursor:pointer}
-#updates{max-width:760px;scroll-margin-top:18px}
-@media(max-width:800px){.work{display:block}.library{position:static}#catalog{max-height:240px;overscroll-behavior:auto}#detail{margin-top:22px;scroll-margin-top:12px}.skillTop{gap:16px}}
-@media(max-width:480px){#devices{width:100%}#devices button{flex:1;padding-inline:4px}.pair{gap:8px}.pair select{padding-inline:6px}}
+#updates{scroll-margin-top:26px;padding:30px 0}
+.patchGrid,.patchHeading{display:grid;gap:26px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.patchHeading{grid-template-columns:1fr auto;align-items:baseline}
+.patchHeading p,#updates>p{font-size:14px}
+.patchGrid{grid-template-columns:minmax(230px,30%) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#patchList{padding:10px}
+#patchList button{display:grid;width:100%;text-align:left;text-decoration:none;color:var(--fg);gap:6px;padding:14px 16px;border-radius:9px}
+#patchList button:hover{background:var(--panel)}
+#patchList button[aria-pressed=true]{background:var(--lift);color:var(--mint);box-shadow:inset 3px 0 var(--mint)}
+#patchList button:focus-visible{outline-offset:-3px}
+#updates .patchSelect{display:none}
+#change{padding:clamp(20px,3vw,40px);background:var(--panel)}
+#change>small{color:var(--mint);font-weight:650}
+#change h3{font-size:clamp(22px,2.4vw,30px);margin:10px 0}
+#change>p{font-size:17px;color:var(--fg);line-height:1.8;margin:14px 0 24px}
+#change>div{border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:800px){
+ .patchGrid,.patchHeading{grid-template-columns:100%;gap:0}
+ #patchList{display:none}
+ #updates .patchSelect{display:block;margin:14px}
+ #updates h2{margin-bottom:0}
+ .patchHeading p{margin-top:6px}
+}
+@media(max-width:800px){.skillTop{gap:16px}}
+@media(max-width:480px){#devices{width:100%}#devices button{flex:1;padding-inline:4px}}
+
+/* 키보드에서만 노출하는 조작 종류 선택 */
+#keyGroups:not([hidden]){display:flex;gap:24px;margin:0 0 14px}
+#keyGroups button{padding:0 4px;border-bottom:3px solid transparent;color:var(--dim);font-size:17px;text-decoration:none}
+#keyGroups button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+#keyGroups button:hover{color:var(--fg)}
+.skillFilters label[hidden]{display:none}
+
+/* 키보드 개인기 등급 필터와 등급별 목록 */
+#starGuide{margin:22px 0 14px}
+.starHeading,#starLevels,.starLabel{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.starHeading{justify-content:space-between}
+.starHeading a,#starGuide p{font-size:14px}
+#starLevels{margin-top:12px}
+#starLevels button{min-width:54px;padding:8px 14px;color:var(--dim);background:var(--panel);border:1px solid var(--line);border-radius:8px;text-decoration:none}
+#starLevels button:is(:hover,[aria-pressed=true]){border-color:var(--mint);color:var(--mint)}
+#starLevels button[aria-pressed=true]{background:var(--lift)}
+#catalog .starLabel{grid-column:1/-1;font-size:16px;margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
+.starLabel span{color:#e8c375;font-size:14px;letter-spacing:2px}
+#catalog button small{display:block;color:var(--dim);margin-top:4px;font-size:13px}
+@media(max-width:540px){#starLevels{display:grid;grid-template-columns:repeat(3,1fr)}#starLevels button:first-child{grid-column:1/-1}}

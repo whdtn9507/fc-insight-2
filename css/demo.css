@@ -1,6 +1,8 @@
-/* demo.css | 2.1 시안의 랜딩·영상·탭. index.html 전용, 기존 서비스와 분리 */
+/* demo.css | 2.1 시안의 랜딩·영상·탭. dashboard.html 전용, 기존 서비스와 분리 */
 
 *{box-sizing:border-box}
+/* .pill 등의 display 지정이 hidden 속성을 덮어쓰지 못하게 한다. */
+[hidden]{display:none!important}
 body{margin:0;background:#fafaf8;color:#171719;font:16px/1.6 Arial,"Noto Sans KR",sans-serif;letter-spacing:-.035em;word-break:keep-all}
 button,a,input{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;text-decoration:none;border:0;background:none}
 button:focus-visible,a:focus-visible{outline:3px solid #174fd1}

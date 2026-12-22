@@ -2,7 +2,7 @@
 <!-- review.html | 개인 경기 입력·장면·기록 목록. review.js와 ocr.js 사용. 캡처 판독은 로컬에서만 처리한다. -->
 <html lang="ko"><head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>내 경기 복기 — FC Insight</title>
-<link rel="stylesheet" href="css/demo.css"><link rel="stylesheet" href="css/review.css"><link rel="stylesheet" href="css/ocr.css"><link rel="stylesheet" href="css/studio.css"></head>
+<link rel="stylesheet" href="css/demo.css"><link rel="stylesheet" href="css/review.css"><link rel="stylesheet" href="css/ocr.css"><link rel="stylesheet" href="css/studio.css"><link rel="stylesheet" href="css/nav.css"></head>
 <body>
 <div class="sky"><header><a class="brand" href="index.html"><i></i>FC INSIGHT</a><nav><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 10L12 3 21 10V21H14V14H10V21H3Z"/></svg>홈</a><a aria-current="page" href="review.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM10 9L15 12 10 15Z"/></svg>경기 복기</a><a href="tactics.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5H22V19H2ZM12 5V19M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>내 전술</a><a href="analysis.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 3V21H22M8 16V10M13 16V5M18 16V8"/></svg>경기 분석</a><a href="review.html#history"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 3H20V21H4ZM8 8H16M8 12H16M8 16H12"/></svg>내 기록</a><a href="profile.html">플레이 진단</a><a href="skills.html">조작 훈련</a></nav><a class="pill" href="#history">내 기록 보기 ↓</a></header><p style="padding:6px 5%;font-size:13px;line-height:1.6;margin:0;color:var(--dim)">웹 미리보기 · 기록은 이 브라우저에 저장됩니다. 영상 예시와 Windows OCR은 로컬 전용입니다.</p>
 <div class="intro"><strong>개인 기록　 /　 이 브라우저에만 저장</strong><h1>한 경기 돌아보기</h1>
@@ -92,7 +92,7 @@
 </div></div></form>
 <section id="history"><h2>내 경기 기록</h2><a href="analysis.html">전술별 누적 분석 보기 →</a><p id="historyStatus" tabindex="-1" role="status"></p><div id="matches"></div>
 <details id="backup"><summary>개인 기록 백업 및 복구</summary>
-<p>저장한 경기와 전술만 담습니다. 원본 영상·캡처와 예시 과제는 제외됩니다. 메모가 포함된 평문 파일이므로 개인 기기에 보관하세요.</p>
+<p>저장한 경기와 전술, 플레이 진단, 연습 기록, 추천 적용, 상황 기록과 비교 조건을 담습니다. 진단에 적은 티어·구단가치·보유 선수·조작 설정도 포함됩니다. 원본 영상·캡처와 예시 과제는 제외됩니다. 암호화되지 않은 파일이므로 개인 기기에 보관하세요.</p>
 <button type="button" id="export">JSON 백업 내려받기</button>
 <label>내 백업에서 없는 기록만 복구<input id="backupFile" type="file" accept=".json,application/json"></label>
 <p id="backupStatus" role="status"></p></details></section>
