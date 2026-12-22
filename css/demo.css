@@ -6,30 +6,13 @@
 body{margin:0;background:#fafaf8;color:#171719;font:16px/1.6 Arial,"Noto Sans KR",sans-serif;letter-spacing:-.035em;word-break:keep-all}
 button,a,input{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;text-decoration:none;border:0;background:none}
 button:focus-visible,a:focus-visible{outline:3px solid #174fd1}
-header,section,.stage{width:min(90%,1320px);margin:auto}
+header,section{width:min(90%,1320px);margin:auto}
 header,nav,.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:18px}
 header{height:86px;position:relative;z-index:3}
 nav{gap:34px;font-size:15px;font-weight:bold}
-.brand{font:bold 25px Arial;letter-spacing:-1.7px}
-.brand i{display:inline-block;width:28px;height:22px;background:repeating-linear-gradient(90deg,#161618 0 7px,transparent 7px 10px);transform:skew(-24deg);margin-right:7px}
 .pill{background:#171719;color:white;border-radius:80px;padding:13px 24px;font-weight:bold;font-size:15px;display:inline-block}
 .pill:hover{background:#174fd1}
 .sky{background:linear-gradient(#76bff3,#cde8fa 55%,#f9eadc 94%,#fafaf8);overflow:hidden}
-.stage{position:relative;min-height:715px;height:calc(100svh - 86px);max-height:960px;display:grid;place-items:center;padding-bottom:5%}
-.ring{position:absolute;width:min(64vw,77vh);aspect-ratio:1;border-radius:50%;border:1px solid #ffffffac;top:45%;left:50%;transform:translate(-50%,-50%)}
-.ring:before,.ring:after{content:'';position:absolute;background:#ffffffab;top:50%;width:200vw;height:1px;left:calc(50% - 100vw)}
-.ring:after{width:12px;height:12px;border-radius:50%;left:-6px;top:calc(50% - 6px);background:#174fd1}
-.lead{position:absolute;top:3%;right:0;max-width:345px;font-size:17px;z-index:1}
-.lead strong{font-size:25px;letter-spacing:-.06em}
-.lead p{margin:6px 0}
-.reel{padding:0;position:relative;width:min(56%,720px);height:clamp(210px,32vh,350px);border-radius:18px;overflow:hidden;box-shadow:0 22px 65px #214d6829;background:#326033}
-.reel video{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82)}
-.play{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);padding:14px 23px;background:white;border-radius:36px;font-size:14px;font-weight:bold;white-space:nowrap}
-.reel:hover .play{background:#171719;color:white}
-h1{position:absolute;bottom:5%;left:0;font:500 clamp(80px,8vw,130px)/.86 Arial;letter-spacing:-.095em;margin:0;pointer-events:none}
-h1 span{display:block;font-size:.57em;letter-spacing:-.07em;margin-bottom:9px}
-.foot{position:absolute;right:0;bottom:6%;font-size:14px}
-.foot a{border-bottom:1px solid;padding-bottom:6px}
 section{padding:80px 0;border-bottom:1px solid #ddd}
 h2{font-size:clamp(30px,4vw,55px);line-height:1.15;letter-spacing:-.07em;margin:10px 0 32px}
 small,.muted{color:#575e69;font-size:14px}
@@ -60,20 +43,10 @@ footer{padding:48px 5%;font-size:14px}
 summary{cursor:pointer}
 #status{margin-top:10px}
 
-@media(max-width:800px){nav>a{display:none}
+@media(max-width:800px){
 nav{gap:0}
 header{gap:4px;height:70px}
-.brand{font-size:18px}
-.brand i{width:18px;height:16px}
 .pill{font-size:13px;padding:12px 15px}
-.stage{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:660px;height:auto;gap:28px;padding:42px 0 55px}
-.lead,h1,.foot{position:relative;inset:auto}
-.lead{order:1;font-size:15px}
-.lead strong{font-size:21px}
-h1{font-size:15vw;order:0}
-.reel{width:100%;order:2;height:auto;aspect-ratio:1.94}
-.foot{order:3}
-.ring{width:95vw}
 .grid,.table{grid-template-columns:1fr;gap:0}
 .copy{margin-top:22px}
 section{padding:50px 0}
@@ -81,7 +54,6 @@ section{padding:50px 0}
 #menu small{font-size:12px}
 .line{font-size:14px;grid-template-columns:45px 1fr auto}
 .tabs button{font-size:13px;padding:11px 13px}
-.play{font-size:12px;padding:10px 16px}
 }
 
 #preview>*{max-height:none}
@@ -93,9 +65,6 @@ canvas{width:100%;background:#162f23;border-radius:10px}
 .range{display:flex;gap:14px;align-items:center;margin-top:8px;font-size:14px}
 .range output{min-width:40px}
 .film{display:block}
-.reel{height:auto;aspect-ratio:960/342}
-.reel video{object-fit:contain}
-.play{inset:auto 0 0 auto;transform:none;border-radius:12px 0 0 0;padding:8px 14px;font-size:12px}
 dialog{max-height:90svh}
 #preview strong{font-size:15px}
 #preview img{max-height:250px}
@@ -116,4 +85,4 @@ dialog{max-height:90svh}
   .transport span{white-space:nowrap;font-size:12px}
   #files{padding:10px}
 }
-@media(max-width:360px){header .brand i{display:none}.pill{padding-inline:10px}}
+@media(max-width:360px){.pill{padding-inline:10px}}
