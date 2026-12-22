@@ -1,0 +1,32 @@
+/* nav.css | navigation.js 전용. 기존 페이지별 도구와 모바일 대화상자를 유지한다. */
+.landing .sky:has(.global){position:sticky;top:0;z-index:30;overflow:visible}
+header.global{display:flex;align-items:center;justify-content:space-between;height:76px;gap:18px;flex-wrap:nowrap;padding:0;width:min(92%,1296px);margin:auto;overflow:visible}
+.global .brand,.landing footer .brand{display:inline-flex;align-items:center;gap:10px;font:italic 900 21px/1 Pretendard,sans-serif;letter-spacing:-1px;white-space:nowrap;color:var(--fg)}
+.brand b{display:inline-block;width:34px;height:28px;background:var(--mint);clip-path:polygon(23% 0,73% 0,68% 22%,38% 22%,34% 39%,60% 39%,55% 61%,29% 61%,20% 100%,0 100%,23% 0,81% 0,100% 0,77% 100%,57% 100%,81% 0)}
+.global nav{display:flex;align-items:center;gap:clamp(22px,3vw,46px);width:auto;order:0}
+.navGroup{position:relative}
+.global .navGroup>button,.global .dashLink,#mobileMenu .navGroup>button{display:flex;justify-content:space-between;align-items:center;gap:9px;font:600 16px Pretendard,sans-serif;color:var(--fg);min-height:46px;padding:0;background:none;border:0;cursor:pointer}
+.navGroup>button:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .18s}
+.navGroup>button[aria-expanded=true]:after{transform:rotate(225deg)}
+.global .navPanel{position:absolute;top:100%;left:-18px;width:218px;background:var(--panel);padding:10px;border:1px solid var(--line);border-radius:12px;z-index:50}
+.navPanel[hidden]{display:none!important}
+.global nav .navPanel a,#mobileMenu nav .navPanel a{display:flex;align-items:center;min-height:46px;font-size:16px;padding:0 12px;box-shadow:none;border:0;border-radius:6px;color:var(--dim)}
+.global .navGroup:is(.current,:hover)>button,.global .navGroup>button[aria-expanded=true],.global nav .navPanel a:is(:hover,[aria-current]),#mobileMenu nav .navPanel a:is(:hover,[aria-current]){color:var(--mint)}
+.global .navPanel a:hover{background:var(--lift)}
+.dashLink:after{content:'↗';display:inline-block;color:var(--mint);font-size:19px;transition:transform .18s}
+.dashLink:hover:after{transform:translate(3px,-3px)}
+.global .dashLink:before{content:'';height:20px;border-left:1px solid var(--line);margin-right:16px}
+.global>.pill{display:none}
+.global #hamburger{display:none}
+#mobileMenu .navGroup>button{width:100%;min-height:56px;font-size:19px}
+#mobileMenu .dashLink{gap:12px}
+html:has(.landing){scroll-padding-top:90px}
+.global{position:relative;z-index:25}
+:is(.global,#mobileMenu,.landing) :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+@media(max-width:900px){
+ header.global{height:64px}
+ header.global nav,header.global .dashLink,header.global #toggle{display:none}
+ .global #hamburger{display:grid;width:48px;height:48px;place-items:center}
+ .global #hamburger span{width:23px;height:2px;background:var(--fg);box-shadow:0 7px var(--fg),0 -7px var(--fg)}
+}
+@media(prefers-reduced-motion:reduce){.dashLink:after,.navGroup>button:after{transition:none}}

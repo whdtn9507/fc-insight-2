@@ -14,7 +14,8 @@ main{padding-bottom:72px}
 #notice:empty,#goal:empty{display:none}
 main select,main input{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
 #tags fieldset,#questions fieldset{border:none;margin:18px 0;padding:0;min-width:0}
-#tags legend,#questions legend{padding:0;font-weight:750;margin-bottom:8px}
+/* 공통 legend의 민트 배경을 해제해 제목 글자가 배경에 묻히지 않게 한다. */
+#tags legend,#questions legend{background:none;color:var(--fg);border-radius:0;padding:0;font-weight:750;margin-bottom:8px}
 #tags label{display:inline-flex;position:relative;margin:2px 4px 2px 0}
 #tags input{position:absolute;opacity:0;inset:0;cursor:pointer;min-height:0;height:100%;margin:0}
 #tags span{display:inline-flex;align-items:center;padding:8px 14px;border:1px solid #70877c;min-height:44px;border-radius:24px;font-size:15px}

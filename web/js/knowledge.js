@@ -70,6 +70,7 @@ export const controls=[
 // 새 판은 별도 모듈로 추가한 뒤 검수된 판만 활성화한다. 기존 판의 ID와 조건은 고정한다.
 export const catalogVersion=edition;
 const archive=new Map([[edition,{controls,patches,sources}]]);
+export const catalog=version=>archive.get(version);
 export function reference(row){
   const book=archive.get(row?.catalogVersion);
   const skill=book?.controls.find(item=>item.id===row.controlId);

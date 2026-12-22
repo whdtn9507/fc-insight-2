@@ -123,3 +123,23 @@ Chrome 터치 에뮬레이션 320·390·768px에서 카드 위 스크롤, 길게
 ## Phase 10 · 실전 검증과 성장 리포트
 
 격리 Chrome에서 --growth, --contracts 0~7, --profile, --skills, --coach, --v2 --final --analysis --region --ocr 및 로컬 --pages 통과. 성장 페이지 390·1440px와 저장 후 320px 확인. 동일 백업 재병합, 기존 버전 보존 확인. 개인 DB와 원격 Pages는 미검증.
+
+## Phase 10A · 2026-12-23
+node tests/check.mjs 33건, node tests/browser.mjs --v2 --final --analysis --region --ocr 통과. node pages.mjs 새 경로와 node tests/browser.mjs --pages로 로컬 정적 빌드 9화면, 390/1440 홈 상호작용, 320~1920 가로 넘침, 320/390/768 터치 회귀 확인. 격리 Chrome만 사용했으며 실기기·원격 게시 미검증.
+
+### 2026-12-23 홈 체험 개선
+임시 Chrome에서 320·390·1440px 이용 방법/진단/FAQ 너비 검사, 390·1440px 진단 결과 및 초기화, FAQ 열기 확인.
+
+### 간편 진단 팝업
+320·390·1440px에서 전용 섹션 부재, 모달 표시, #try 재진입, Escape 종료와 시작 버튼 포커스 복귀를 확인했습니다.
+
+### 2026-12-23 조작키 배치도
+node tests/check.mjs 33건과 격리 Chrome --skills 통과. S 및 Z+S, 방향 없이 E, 패드 전환과 기록 보존 검사. 로컬 Pages 빌드 390·1440 화면 확인.
+
+### 2026-12-23 조작법 분류와 패치 안내
+33개 기본 검사, --skills, --growth 통과. 일반 조작 17건, 개인기 9건, 패치 연결, 과거 연습 기록 백업 및 추천 회귀 검증. 로컬 Pages 390/1440px 화면 확인.
+
+
+### 2026-12-23 추천 fit-2와 표시 오류 수정
+프로젝트 복사본과 임시 포트에서 실행. node tests/check.mjs 33건과 assessment, knowledge, recommend, formations, rules, stats, growth-unit 통과. 격리 Chrome --v2 --final --analysis --region --ocr, --profile, --growth, --skills, --coach, --contracts 0·3·7 통과. 로컬 Pages 빌드 9화면 390·1440 및 320~1920 통과.
+수정 전 코드로 만든 추천 1,995건이 새 검증을 통과하고, 가상의 새 패치를 추가한 뒤에도 유효함을 확인했습니다. 진단 제목과 빈 과제 버튼은 390·1440 화면으로 확인했습니다. 실제 캡처가 필요한 --matches, --details, --batch, --combined, --captures와 실기기, 원격 게시는 미검증입니다.

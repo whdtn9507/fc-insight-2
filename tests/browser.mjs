@@ -56,12 +56,72 @@ try{
      if(m.method==='Runtime.exceptionThrown'||m.method==='Network.responseReceived'&&m.params.response.status>=400&&!m.params.response.url.endsWith('favicon.ico'))errors.push(m.method+' '+(m.params.exceptionDetails?.exception?.description||m.params.response?.url));
    });
    await call('Runtime.enable');await call('Network.enable');
-   for(const width of [390,1440])for(const [name,selector] of Object.entries({index:'#analysis h3',growth:'#totals',coach:'#diagnosis',skills:'#catalog button',profile:'#questions select',review:'#performance details',tactics:'#versions',analysis:'#versionTotals'})){
+   if(process.argv.includes('--sections')){
+     const {writeFile}=await import('node:fs/promises');
+     for(const width of [320,390,1440]){
+       await visit('index.html',width);
+       await check("document.querySelector('#caseTitle').textContent.length>0");
+       for(const part of ['how','try','faq']){
+         await ev("document.querySelector('#"+(part==='try'?'intro':part)+"').scrollIntoView({behavior:'instant'})");
+         if(part==='try')await ev("document.querySelector('[data-quiz]').click()");
+         if(part==='faq')await ev("document.querySelector('#faq summary').click()");
+         if(part==='try')await check("!document.getElementById('try')&&document.querySelector('#quickPanel:modal')&&document.querySelector('#quickPanel').getBoundingClientRect().bottom<=innerHeight");
+         await pause(250);
+         await check("document.documentElement.scrollWidth<=innerWidth&&(!document.querySelector('dialog[open]')||document.querySelector('dialog[open]').scrollWidth<=document.querySelector('dialog[open]').clientWidth)");
+         const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90,clip:{x:0,y:await ev('scrollY'),width,height:900,scale:width===1440?.5:.8}});
+         await writeFile(join(process.env.FC_SHOTS,part+width+'.jpg'),Buffer.from(shot.data,'base64'));
+         if(part==='try'){
+           await ev("document.querySelector('#dismiss').click();location.hash='try'");
+           await check("document.querySelector('#quickPanel:modal')&&location.hash===''");
+           for(const type of ['keyDown','keyUp'])await call('Input.dispatchKeyEvent',{type,key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+           await check("!document.querySelector('#quickPanel[open]')&&document.activeElement.matches('[data-quiz]')");
+         }
+       }
+       console.log('PASS sections',width);
+     }
+
+   }
+   for(const width of [390,1440])for(const [name,selector] of Object.entries({index:'#field span',dashboard:'#analysis h3',growth:'#totals',coach:'#diagnosis',skills:'#catalog button',profile:'#questions select',review:'#performance details',tactics:'#versions',analysis:'#versionTotals'})){
      await visit(name+'.html',width);
      if(errors.length)throw Error(errors.join(' / '));
      await check("!!document.querySelector('"+selector+"')");
      await check("!document.querySelector('#ocr:not([hidden]),#merge:not([hidden])')");
-     if(name==='index'){await ev("document.querySelector('[data-action=goal]').click()");await check("document.querySelector('#analysis').textContent.includes('크로스')")}
+     if(name==='dashboard')await check("document.getElementById('remove').offsetHeight===0");
+     if(name==='profile')await check("[...document.querySelectorAll('#questions legend,#tags legend')].every(l=>l.offsetHeight>0&&getComputedStyle(l).backgroundColor==='rgba(0, 0, 0, 0)')");
+     if(name==='dashboard'){await ev("document.querySelector('[data-action=goal]').click()");await check("document.querySelector('#analysis').textContent.includes('크로스')")}
+     if(name==='skills'){
+       await check("document.querySelector('#search').offsetWidth<=288&&document.querySelector('#category').offsetWidth<=142&&getComputedStyle(document.querySelector('#category')).paddingRight===(innerWidth<=680?'32px':'38px')&&!document.querySelector('#detail,#moreSkill')&&document.querySelector('#search').offsetHeight>=44");
+       await check("document.querySelector('#keyboard .lit')&&document.querySelectorAll('#catalog button').length===17");
+       if(process.env.FC_SHOTS){
+         await pause(480);
+         const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90,clip:{x:0,y:0,width,height:900,scale:width===1440?.5:.8}});
+         const {writeFile}=await import('node:fs/promises');
+         await writeFile(join(process.env.FC_SHOTS,'keys'+width+'.jpg'),Buffer.from(shot.data,'base64'));
+         await ev("document.querySelector('#updates').scrollIntoView({behavior:'instant'})");
+         await pause(200);
+         const patchShot=await call('Page.captureScreenshot',{format:'jpeg',quality:90,clip:{x:0,y:await ev('scrollY'),width,height:900,scale:width===1440?.5:.8}});
+         await writeFile(join(process.env.FC_SHOTS,'patch'+width+'.jpg'),Buffer.from(patchShot.data,'base64'));
+       }
+     }
+     if(name==='index'){
+       if(process.env.FC_SHOTS){
+         await pause(550);
+         const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90,clip:{x:0,y:0,width,height:900,scale:width===1440?.5:.8}});
+         const {writeFile}=await import('node:fs/promises');
+         await writeFile(join(process.env.FC_SHOTS,'hero'+width+'.jpg'),Buffer.from(shot.data,'base64'));
+       }
+       await check("document.querySelectorAll('#field span').length===11&&document.documentElement.scrollWidth<=innerWidth");
+       await ev("document.querySelector('#presets button:nth-child(2)').click();document.querySelectorAll('.choices button')[1].click();document.querySelector('[data-quiz]').click();for(let i=0;i<3;i++)document.querySelector('#quiz button').click()");
+       await check("document.querySelector('#field span').textContent==='LW'&&document.querySelector('#quiz a').getAttribute('href')==='profile.html'&&document.querySelector('#quickPanel:modal')&&document.querySelector('#caseTitle').textContent.includes('잃은')");
+       await ev("document.querySelector('#quiz button').click()");
+       await check("document.querySelector('#quiz h3').textContent.includes('1 / 3')");
+       await ev("document.querySelector('#dismiss').click();document.querySelector('#faq summary').click()");
+       await check("!document.querySelector('#quickPanel:modal')&&document.querySelector('#faq details').open&&document.querySelectorAll('.tools a').length===4&&!document.querySelector('.tools').textContent.includes('↗')");
+       if(width===390)await ev("document.querySelector('#hamburger').click()");
+       const scope=width===390?'#mobileMenu':'header';
+       await ev("document.querySelector('"+scope+" nav button').click()");
+       await check("document.querySelector('"+scope+" nav a').offsetWidth>0&&document.querySelector('"+scope+" .dashLink').getAttribute('href')==='dashboard.html'");
+     }
      console.log('PASS Pages',name,width);
    }
    // 실제 터치 이벤트로 스크롤, 길게 눌러 이동, 교환, 취소를 검증한다.
@@ -101,7 +161,7 @@ try{
    }
    await call('Emulation.setTouchEmulationEnabled',{enabled:false});
    await (await import('./details.mjs')).storedCharts({visit,ev,check});
-   await visit('index.html',390);
+   await visit('dashboard.html',390);
    await check("document.querySelectorAll('#formation>span').length===11&&document.querySelector('#myForm .donut')");
    await check("document.querySelector('#myForm').textContent.includes('1승 1무 3패')");
    await check("getComputedStyle(document.querySelector('.desk section')).animationName==='none'");
@@ -109,12 +169,12 @@ try{
    await check("!!document.querySelector('.matchReport[open]')");
    await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
    for(const width of [320,390,768,1024,1440,1920]){
-     for(const page of ['index','review','tactics','analysis','profile','skills','coach','growth']){
+     for(const page of ['index','dashboard','review','tactics','analysis','profile','skills','coach','growth']){
        await visit(page+'.html',width);
        if(width<=800){
          await check("document.querySelector('header nav').offsetWidth===0&&document.getElementById('hamburger').offsetWidth>=44");
          await ev("document.getElementById('hamburger').click()");
-         await check("document.querySelector('#mobileMenu').open&&document.querySelectorAll('#mobileMenu nav a').length===7&&document.querySelector('#mobileMenu').scrollWidth<=innerWidth");
+         await check("document.querySelector('#mobileMenu').open&&document.querySelectorAll('#mobileMenu nav a').length===14&&document.querySelector('#mobileMenu').scrollWidth<=innerWidth");
          await ev("document.querySelector('#mobileMenu>button').click()");
        }
        if(page==='tactics'){
@@ -129,7 +189,7 @@ try{
          await check("!!document.querySelector('.matchReport')");
          await ev("document.querySelector('.matchReport').open=true;document.querySelector('.matchReport').scrollIntoView()");
        }
-       if(page==='index')await check("getComputedStyle(document.querySelector('.desk section')).animationName==='enter'");
+       if(page==='dashboard')await check("getComputedStyle(document.querySelector('.desk section')).animationName==='enter'");
        await check("document.documentElement.scrollWidth<=innerWidth");
        if([390,1440].includes(width)&&process.env.FC_SHOTS){
          await pause(650);
@@ -167,7 +227,7 @@ try{
    };
    req.onsuccess=()=>{req.result.close();resolve(true)};
  })`,true),true);
- await visit('',390);
+ await visit('dashboard.html',390);
  await check('document.querySelector("#task").textContent==="기존 과제"');
  if(process.argv.includes('--v2')){
    assert.equal(await ev(`(async()=>{const {reviews}=await import('./js/storage.js');const [row]=await reviews('list');if(row?.task!=='과거 기록'||row.versionId)return false;await reviews('delete',row);return true})()`,true),true);
@@ -207,11 +267,11 @@ try{
  await check('document.querySelectorAll(".entry").length===1');
  await visit('review.html',390);
  await check('document.querySelectorAll(".entry").length===1&&document.querySelector(".entry p").textContent==="과제2"');
- await visit('',390);
+ await visit('dashboard.html',390);
  await check('document.querySelector("#film").duration===10');
  await ev('document.querySelector("[data-save]").click()');
  await check('document.querySelector("#notice").textContent.includes("저장했습니다")');
- await visit('',1440);
+ await visit('dashboard.html',1440);
  await check('!document.querySelector("#remove").hidden');
  await visit('tactics.html',390);
  await check('document.querySelectorAll("#pitch button").length===11');

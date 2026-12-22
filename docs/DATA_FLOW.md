@@ -123,3 +123,12 @@ DB v7은 recommendations(id, appliedVersionId 고유 인덱스)를 추가한다.
 ## Phase 10 · 실전 검증과 성장 리포트
 
 reviews.context는 선택 사항입니다. observations에 상황·행동·반복 결과를 저장하고 experiments에 추천 링크·가설·비교 조건을 저장합니다. recommendations의 적용 버전과 부모를 조합하며 결과는 재계산합니다. profiles와 assessments, skillProgress는 장치별로 구분합니다. IndexedDB v8, 성장 데이터 포함 시 백업 /6이며 이전 형식도 읽습니다.
+
+## Phase 10A · 2026-12-23
+간편 진단은 현재 페이지 메모리에만 답을 보유하며 정식 프로필로 넘기지 않습니다. 홈의 예시 배치는 formation.js의 프리셋입니다. 기존 저장소와 같은 출처의 dashboard.html에서만 기존 홈의 데이터 조회를 실행합니다. 백업 형식과 DB 버전 변경 없음.
+
+### 2026-12-23 조작법 분류와 패치 안내
+조작법은 기존 skillProgress만 읽어 숙련도 필터에 사용합니다. 추가·수정·삭제하지 않습니다. 새 연습 기록은 작성할 수 없습니다.
+
+### 2026-12-23 추천 fit-2와 표시 오류 수정
+추천 저장 형식과 DB 버전은 그대로입니다. 백업 검증은 각 추천에 기록된 algorithmVersion, catalogVersion, patchId로 재계산합니다. 새 추천의 skillId는 null입니다. 새 패치는 recommend.js의 releases 끝에 추가하고 이전 항목은 유지합니다. 자료판을 바꿀 때는 이전 판을 knowledge.js의 archive에 남깁니다.

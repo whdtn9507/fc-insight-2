@@ -10,10 +10,7 @@ export async function coach({visit,ev,check}){
     for(const q of document.querySelectorAll('#questions select'))q.value='2';
     document.getElementById('save').click()`);
   await check("document.getElementById('saved').textContent.includes('저장 완료')");
-  await visit('skills.html',390);
-  await check("!document.getElementById('save').disabled");
-  await ev("document.getElementById('state').value='실전 적용';document.getElementById('save').click()");
-  await check("document.getElementById('saved').textContent.includes('저장')");
+  await (await import('./skills.mjs')).seedPractice(ev,[['keyboard','short']]);
   await visit('coach.html',1440);
   await check("document.querySelectorAll('#choices button').length===3&&document.getElementById('apply').disabled");
   assert.deepEqual(await ev("[...document.querySelectorAll('#choices button')].map(b=>b.dataset.plan)"),['link','narrow','cover']);

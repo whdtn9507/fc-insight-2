@@ -1,14 +1,23 @@
 // recommend.js | coach.js의 로컬 적합도·배치 가설과 backup.js 연결 검증. 근거 없는 게임 설정은 만들지 않는다.
-import {controls,patches,sources,states,catalogVersion} from './knowledge.js';
+import {catalog,states,catalogVersion} from './knowledge.js';
 import {axes,goal} from './assessment.js';
 import {arrange,formations} from './formation.js';
 import {validateSnapshot} from './rules.js';
 
-export const algorithm='fit-1';
-export const patchId='kr-20261210';
-export const weights=[35,25,20,15,5];
-export const factors=['성향','숙련','과제','배치','실전 검증'];
+// 저장된 추천은 당시 산식·패치·자료판으로 재검증한다. 기존 항목은 수정·삭제하지 말고 새 항목만 추가한다.
+// fit-1은 연습 기록 입력이 있던 시기의 산식이다. fit-2부터 숙련도를 사용하지 않는다.
+const algorithms={
+  'fit-1':{weights:[35,25,20,15,5],factors:['성향','숙련','과제','배치','실전 검증'],skill:true},
+  'fit-2':{weights:[45,30,20,5],factors:['성향','과제','배치','실전 검증'],skill:false}
+};
+export const algorithm='fit-2';
+export const {weights,factors}=algorithms[algorithm];
+// 새 패치는 근거를 검수한 뒤 배열 끝에 추가한다. 마지막 항목만 새 추천에 사용한다.
+const releases=['kr-20261210'];
+export const patchId=releases.at(-1);
+const current={algorithmVersion:algorithm,catalogVersion,patchId};
 // 공식 근거는 입력 방법과 변경점까지다. 다음 전술은 편집기에서 비교할 자체 실험안이다.
+// tags·pain·axes·formation·control을 바꾸면 저장된 추천을 재검증할 수 없으므로 새 ID로 추가한다.
 export const plans=[
   {id:'link',name:'중앙에서 한 번 더 연결',formation:'4-2-3-1',control:'short',
     tags:['짧은 패스','점유','압박','공간 차단'],pain:['압박 탈출','리드 지키기'],axes:[2,5],
@@ -36,7 +45,7 @@ export const plans=[
     defense:'측면 전환 직후 패스트 자키로 상대와 나란히 이동하며 복귀 시간을 버세요.',
     role:'윙백의 복귀와 중앙 수비수의 커버',risk:'중앙 미드필더 둘이 고립될 수 있습니다.',task:'공을 잃은 직후 측면 돌파를 늦췄는지 확인하세요.'}
 ];
-export function weighted(values){
+export function weighted(values,weights=algorithms[algorithm].weights){
   let sum=0,coverage=0;
   values.forEach((v,i)=>{
     if(v==null)return;
@@ -45,7 +54,7 @@ export function weighted(values){
   });
   return {score:coverage?sum/coverage:null,coverage};
 }
-export function latestSkills(rows,device){
+function latestSkills(rows,device,catalogVersion){
   const latest=new Map();
   for(const r of rows.filter(r=>r.device===device&&r.catalogVersion===catalogVersion)
     .sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)||a.id.localeCompare(b.id))){
@@ -53,11 +62,19 @@ export function latestSkills(rows,device){
   }
   return latest;
 }
-export function rank(profile,assessment,logs,base,patch){
-  const release=patches.find(p=>p.id===patch&&p.id===patchId&&p.status==='document-checked');
+export function rank(profile,assessment,base,patch){
+  return patch===patchId?evaluate(profile,assessment,base,current,[]):[];
+}
+// logs는 fit-1로 저장한 추천을 재검증할 때만 전달한다.
+function evaluate(profile,assessment,base,edition,logs){
+  const {patchId:patch,catalogVersion,algorithmVersion}=edition;
+  const book=catalog(catalogVersion);
+  if(!book||!releases.includes(patch)||!Object.hasOwn(algorithms,algorithmVersion))return [];
+  const {controls,patches,sources}=book,rule=algorithms[algorithmVersion];
+  const release=patches.find(p=>p.id===patch&&p.status==='document-checked');
   if(!release||!profile||!['keyboard','gamepad'].includes(profile.device)||assessment?.profileId!==profile.id)return [];
   const chosen=[...profile.attackTags,...profile.defenseTags];
-  const skills=latestSkills(logs,profile.device),out=[];
+  const skills=rule.skill?latestSkills(logs,profile.device,catalogVersion):new Map(),out=[];
   for(const plan of plans){
     const cmd=controls.find(c=>c.id===plan.control);
     if(!cmd?.[profile.device]||cmd.status!=='document-checked'||cmd.patchId&&cmd.patchId!==patch||!formations[plan.formation])continue;
@@ -76,7 +93,7 @@ export function rank(profile,assessment,logs,base,patch){
     if(base&&!players)continue;
     const retained=players?.filter((p,i)=>p.position===base.players[i].position).length;
     const values=[chosen.length?hit.length/Math.min(chosen.length,plan.tags.length):null,
-      level>0?(level-1)/3:null,tasks.length?tasks.reduce((a,b)=>a+b)/tasks.length:null,
+      ...(rule.skill?[level>0?(level-1)/3:null]:[]),tasks.length?tasks.reduce((a,b)=>a+b)/tasks.length:null,
       players?retained/11:null,null];
     if(!hit.length&&!pain.length&&(axis==null||assessment.dimensions[axis]===100)&&level<=0)continue;
     const reasons=[];
@@ -85,10 +102,10 @@ export function rank(profile,assessment,logs,base,patch){
     if(axis!=null)reasons.push(axes[axis][0]+' 자기평가 '+assessment.dimensions[axis].toFixed(1)+'점');
     if(level>0)reasons.push(cmd.name+' · '+skill.state);
     if(players)reasons.push('포지션 유지 '+retained+'/11명');
-    const mode=assessment.grade===null||level<2||['D','C'].includes(assessment.grade)?'연습장에서 동작부터 확인':
+    const mode=assessment.grade===null||rule.skill&&level<2||['D','C'].includes(assessment.grade)?'연습장에서 동작부터 확인':
       ['B','A'].includes(assessment.grade)?'한 경기에서 먼저 시도':'상대 압박 방식에 따라 비교';
     const next=goal(profile.currentTier,profile.targetTier)==='승급'?plan.task:'기존 방식과 비교해 보세요. '+plan.task;
-    out.push({plan,cmd,players,values,reasons,mode,next,skill,sourceIds,...weighted(values),date:release.date});
+    out.push({plan,cmd,players,values,reasons,mode,next,skill,sourceIds,edition,...weighted(values,rule.weights),date:release.date});
   }
   // 모든 후보는 동일한 공식 조작 근거 / 미검증 전술 가설 등급이다.
   return out.sort((a,b)=>b.score-a.score||b.date.localeCompare(a.date)||a.plan.id.localeCompare(b.plan.id));
@@ -109,7 +126,7 @@ export function checkDraft(s){
 }
 export function receipt(candidate,profile,assessment,id=crypto.randomUUID(),createdAt=new Date().toISOString()){
   return {id,schemaVersion:1,profileId:profile.id,assessmentId:assessment.id,
-    algorithmVersion:algorithm,catalogVersion,patchId,templateId:candidate.plan.id,
+    ...candidate.edition,templateId:candidate.plan.id,
     skillId:candidate.skill?.id??null,sourceIds:candidate.sourceIds,score:candidate.score,coverage:candidate.coverage,
     reasons:candidate.reasons,createdAt};
 }
@@ -123,7 +140,8 @@ export function validLinks(data,byId){
     const v=byId.get(link.appliedVersionId),p=profiles.get(link.profileId),a=results.get(link.assessmentId);
     if(!v||!p||!a||ids.has(link.id)||used.has(v.id)||link.skillId!==null&&!logs.has(link.skillId))return false;
     const base=byId.get(v.parentId);
-    const c=rank(p,a,link.skillId?[logs.get(link.skillId)]:[],base,link.patchId).find(x=>x.plan.id===link.templateId);
+    const edition={algorithmVersion:link.algorithmVersion,catalogVersion:link.catalogVersion,patchId:link.patchId};
+    const c=evaluate(p,a,base,edition,link.skillId?[logs.get(link.skillId)]:[]).find(x=>x.plan.id===link.templateId);
     if(!c||typeof link.id!=='string'||!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(link.id)||
       !Number.isFinite(Date.parse(link.createdAt))||new Date(link.createdAt).toISOString()!==link.createdAt)return false;
     const expected={...receipt(c,p,a,link.id,link.createdAt),appliedVersionId:v.id};

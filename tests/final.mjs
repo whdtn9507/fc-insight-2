@@ -35,17 +35,17 @@ export async function finalQA({visit,check,call,ev,pause}){
   await check('document.querySelector(".entry a").href.includes("tactics.html?id=")');
   console.log('PASS empty profile file restore: 2 versions + linked match');
   for(const width of [320,390,720,768,1024,1440,1920]){
-    for(const page of ['','review.html','tactics.html']){
+    for(const page of ['','dashboard.html','review.html','tactics.html']){
       await visit(page,width);
       assert.equal(await ev(`[...document.querySelectorAll('input:not([type=hidden]),textarea,select')].every(n=>n.labels.length||n.getAttribute('aria-label'))`),true,page+' labels');
       assert.equal(await ev('matchMedia("(prefers-reduced-motion: reduce)").matches'),true);
       if(page==='review.html')await ev('document.querySelector("#backup").open=true');
-      if(!page)await ev('document.querySelector("#toggle").click()');
+      if(page==='dashboard.html')await ev('document.querySelector("#toggle").click()');
       assert.equal(await ev('document.documentElement.scrollWidth<=innerWidth'),true,page+' expanded '+width);
     }
     console.log('PASS width',width);
   }
-  await visit('',390);
+  await visit('dashboard.html',390);
   const key=async(key,code)=>{
     for(const type of ['keyDown','keyUp'])await call('Input.dispatchKeyEvent',{type,key,code:key,windowsVirtualKeyCode:code,text:key==='Enter'&&type==='keyDown'?'\r':''});
   };
@@ -54,14 +54,14 @@ export async function finalQA({visit,check,call,ev,pause}){
   await key('Tab',9);
   await check('document.activeElement.id==="hamburger"');
   await key('Enter',13);
-  await check('document.querySelector("#mobileMenu").open&&document.querySelectorAll("#mobileMenu nav a").length===7');
+  await check('document.querySelector("#mobileMenu").open&&document.querySelectorAll("#mobileMenu nav a").length===14');
   await key('Escape',27);
   await check('document.activeElement.id==="hamburger"&&!document.querySelector("#mobileMenu").open');
-  await visit('',1440);
+  await visit('dashboard.html',1440);
   await key('Tab',9);
-  for(let i=0;i<7;i++){
+  for(let i=0;i<3;i++){
     await key('Tab',9);
-    await check('document.activeElement===document.querySelectorAll("header nav a")['+i+']');
+    await check('document.activeElement===document.querySelectorAll("header nav button")['+i+']');
   }
   await key('Tab',9);
   await check('document.activeElement.id==="toggle"');

@@ -1,7 +1,7 @@
 # 파일 지도
 - README.md, AGENTS.md — 실행 방법과 변경 범위
 - 실행.bat → server.mjs — Node 버전 확인, 브라우저 열기, 루프백 GET/HEAD 및 영상 Range 처리
-- web/index.html → web/css/demo.css — 시안 구조, 반응형, 포커스
+- web/dashboard.html → web/css/demo.css — 시안 구조, 반응형, 포커스
 - web/js/demo.js — go, switchTab, transport, draw, save로 고정 사례와 로컬 미리보기 제어
 - web/js/storage.js — demoTask로 예시 과제 조회·저장·삭제, 트랜잭션 완료 확인
 - web/media/sample-1.jpg, sample-2.jpg — 메뉴와 대표 포스터
@@ -12,7 +12,7 @@
 
 
 ## Phase 1
-- web/index.html → web/review.html, web/css/review.css — 홈 진입점과 개인 복기 폼, 장면 템플릿, 기록 목록. server.mjs의 허용 경로와 함께 관리한다.
+- web/dashboard.html → web/review.html, web/css/review.css — 홈 진입점과 개인 복기 폼, 장면 템플릿, 기록 목록. server.mjs의 허용 경로와 함께 관리한다.
 - web/js/review.js — show, addScene, validRange, refresh로 입력과 조회·삭제 제어
 - web/js/media.js — createPlayer의 attach, play, release로 영상 재연결, 구간 재생, URL 해제
 - web/js/storage.js — connect, demoTask, reviews로 기존 예시 보존과 경기 단위 트랜잭션 관리
@@ -20,7 +20,7 @@
 
 
 ## Phase 2
-- web/index.html, server.mjs — 내 전술 메뉴와 정적 경로, 전술 UUID 주소 허용
+- web/dashboard.html, server.mjs — 내 전술 메뉴와 정적 경로, 전술 UUID 주소 허용
 - web/tactics.html, web/css/tactics.css — 스쿼드와 캡처, 5열 7행 전술판 및 입력 화면. demo.css·review.css 사용
 - web/js/tactics.js — paint, select, load, change와 제출 처리로 선수 편집·검증 및 버전 추가
 - web/js/storage.js — connect로 v4 이전, versions로 버전 목록·추가, versionName으로 표시, reviews로 연결 검증
@@ -33,7 +33,7 @@
 - web/js/training.js — trainingEditor로 tactics.html의 항목과 한도, 합계, 미확인 표시 관리
 - web/tactics.html, web/css/tactics.css, web/js/tactics.js — 규칙 선택과 선수별 편집, 저장 전 전체 검증
 - web/js/storage.js, server.mjs — 버전 추가 직전 재검사와 정적 모듈 허용
-- web/index.html, web/js/demo.js — 고정 사례의 추천·기본값 오인 방지
+- web/dashboard.html, web/js/demo.js — 고정 사례의 추천·기본값 오인 방지
 - tests/rules.mjs, tests/browser.mjs — 경계값과 가상 코드표, Chrome 저장·재조회
 - docs/GAME_RULES.md — 출처 및 검증 보류 조건
 
@@ -41,7 +41,7 @@
 ## Phase 4
 - web/js/backup.js — validateBackup, transfer, setupBackup으로 개인 JSON 검사·내보내기·복구. web/js/storage.js의 connect 사용
 - web/review.html, web/css/review.css, web/js/review.js — 백업 영역, 반복 버튼 이름, 저장 및 삭제 실패 시 포커스·목록 갱신
-- web/index.html, web/css/demo.css, web/js/demo.js — 메뉴 이동·미리보기 대화창·작은 화면과 재생 오류 안내
+- web/dashboard.html, web/css/demo.css, web/js/demo.js — 메뉴 이동·미리보기 대화창·작은 화면과 재생 오류 안내
 - web/js/tactics.js — 저장 후 포커스 및 버전 전환 시 이전 캡처 정리
 - server.mjs — backup.js 정적 경로 허용
 - tests/browser.mjs → tests/final.mjs — 임시 프로필에서 --final 종합 검사. docs/QA_REPORT.md에 범위와 미검증 조건 기록
@@ -51,7 +51,7 @@
 - web/analysis.html, web/css/analysis.css, web/js/analysis.js — 누적 분석 화면, 반응형 비교표, load와 renderSummary·renderComparison. backup.js의 transfer 읽기 사용
 - web/js/stats.js — summarize, difference, validTrial로 유효 점수·과제 판정·변화량 검사
 - web/js/trial.js — loadTrial, updateChoices, readTrial로 과제 선택과 기록 당시 문구 유지
-- web/review.html, web/js/review.js, web/index.html — 과제 결과 입력과 분석 이동
+- web/review.html, web/js/review.js, web/dashboard.html — 과제 결과 입력과 분석 이동
 - web/js/storage.js, web/js/backup.js, server.mjs — 과제 검증·백업 호환과 정적 경로
 - tests/stats.mjs, tests/analysis.mjs, tests/browser.mjs — 산식과 격리 Chrome 종합 검사
 
@@ -151,7 +151,7 @@ web/js/tactics.js의 targetSlot은 포인터 좌표를 5열·7행 칸으로 바�
 - tests/knowledge.mjs, tests/skills.mjs — 근거 연결 및 임시 프로필 검증. tests/{contracts,browser,check,final}.mjs는 이전 경로·화면·경로 허용·키보드 메뉴 회귀 검사.
 
 ## Phase 9B
-- web/coach.html, web/css/coach.css — 입력 선택·근거·5×7 비교·검수 폼. web/index.html, profile.html, skills.html과 web/js/navigation.js는 진입 링크를 제공한다.
+- web/coach.html, web/css/coach.css — 입력 선택·근거·5×7 비교·검수 폼. web/dashboard.html, profile.html, skills.html과 web/js/navigation.js는 진입 링크를 제공한다.
 - web/js/recommend.js — rank, weighted, draft, checkDraft, receipt, validLinks. knowledge.js와 assessment.js의 근거, formation.js의 배치, rules.js 검증을 사용한다. 산식 변경 시 이전 백업의 검증 방식도 보존한다.
 - web/js/coach.js — generate에서 상위 3개만 노출하고 choose, roster, instructions로 변경점을 표시한다. 검수 후 storage.js의 versions로 저장한다.
 - web/js/storage.js, backup.js — DB v7, 추천 적용과 전술 동시 추가, /5 백업 연결 검증. server.mjs 및 pages.mjs는 로컬 허용 경로와 정적 페이지를 등록한다.
@@ -163,3 +163,26 @@ web/growth.html, web/css/growth.css, web/js/growth-view.js는 필터·표·상�
 
 ### 2026-12-23 조작법 목록
 web/skills.html, web/css/skills.css, web/js/skills.js — 기술명 옆에 장치별 기본 키 표시. tests/skills.mjs에서 전환 검사.
+
+## Phase 10A · 2026-12-23
+web/index.html, web/css/landing.css, web/js/landing.js — 브랜드 홈. formation.js의 11명 배치, 고민별 예시, 3문항 체험과 FAQ를 제공합니다. web/dashboard.html은 이전 홈입니다. web/js/navigation.js와 web/css/nav.css는 9개 화면의 공통 드롭다운·모바일 대화상자·브랜드 링크를 담당합니다. 페이지 추가 시 server.mjs, pages.mjs, tests/check.mjs, tests/browser.mjs, tests/final.mjs도 확인합니다.
+
+### 2026-12-23 홈 체험 개선
+web/index.html, web/css/landing.css, web/js/landing.js — 고민별 전술 도식과 3문항 모달, FAQ. tests/browser.mjs --pages --sections는 FC_SHOTS에 섹션별 화면 저장.
+
+### 2026-12-23 조작키 배치도
+web/js/keymap.js의 renderKeys는 knowledge.js의 기본 입력을 배치도에 표시합니다. web/skills.html, web/css/skills.css, web/js/skills.js와 server.mjs 경로 허용 목록에 연결했습니다.
+
+### 2026-12-23 조작법 분류와 패치 안내
+web/skills.html, web/css/skills.css, web/js/skills.js — syncGroups, list, patch에서 분류와 패치별 탐색을 담당합니다. web/js/keymap.js는 표시 그룹에 맞게 강조합니다. tests/skills.mjs, tests/coach.mjs는 이전 기록 표본을 격리된 브라우저에서 검증합니다.
+
+### 조작법 상세 간소화
+web/skills.html, web/css/skills.css, web/js/skills.js — 검색·분류 입력칸 크기와 단일 조작 설명 영역. tests/skills.mjs 및 tests/browser.mjs에서 표시와 크기 검사.
+
+조작법 상세 카드와 사용법 보기 링크를 제거했습니다. web/skills.html, web/css/skills.css, web/js/skills.js, web/js/keymap.js 및 tests/skills.mjs, tests/browser.mjs를 갱신했습니다. 키 강조와 별도 패치 목록은 유지합니다.
+
+### 2026-12-23 키보드 개인기 등급
+web/skills.html, web/js/skills.js, web/css/skills.css — 키보드 개인기 전용 등급 필터와 정렬. 이전 지식 판본·패드·저장 데이터는 유지합니다.
+
+### 2026-12-23 추천 fit-2와 표시 오류 수정
+web/js/recommend.js — 산식별 비중(algorithms)과 지원 패치(releases). web/js/knowledge.js의 catalog는 저장 당시 자료판을 반환합니다. web/css/profile.css — 진단 제목 색. web/css/demo.css — hidden 공통 규칙.
