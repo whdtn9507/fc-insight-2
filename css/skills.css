@@ -10,7 +10,8 @@ main{padding-bottom:70px}
 .library>label{margin:0}
 #catalog{max-height:54vh;overflow:auto;overscroll-behavior:contain;padding:4px}
 #catalog button{width:100%;text-decoration:none;color:var(--fg);padding:14px 12px;border-bottom:1px solid var(--line);text-align:left}
-#catalog small,#source small,#change small,main p{color:var(--dim);line-height:1.65}
+#catalog kbd{font-family:inherit;font-size:14px;font-weight:600;line-height:1.5;color:var(--mint);overflow-wrap:anywhere;max-width:100%}
+#source small,#change small,main p{color:var(--dim);line-height:1.65}
 #catalog button[aria-pressed=true]{background:var(--lift);color:var(--mint);box-shadow:inset 3px 0 var(--mint)}
 #catalog button:hover{background:var(--panel)}
 .command{background:var(--panel);border-radius:16px;padding:clamp(16px,3vw,32px)}

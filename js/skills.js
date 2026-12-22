@@ -106,7 +106,7 @@ function list(){
     visible.push(c);
     const b=el('button','');
     b.dataset.id=c.id;
-    b.append(el('span',c.name),el('small',state));
+    b.append(el('span',c.name),el('kbd',c[device]));
     b.onclick=()=>show(c,true);
     catalog.append(b);
   }
