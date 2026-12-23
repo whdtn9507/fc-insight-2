@@ -165,3 +165,13 @@ node tests/check.mjs 38건, head, knowledge, browser.mjs --skills 통과. 390px�
 ### 2026-12-23 조작법 화면 간소화
 
 패치 선택기 제거 후 check 38건, head, knowledge, 격리 Chrome --skills(390·1440px) 통과. 공식 조작표 링크, 기존 숙련도 백업 및 장치별 개인기 확인.
+
+
+### 2026-12-23 일반 조작과 개인기 배치 통일
+
+격리 Chrome --skills, check 38건, knowledge 및 head 통과. 390·1440px 키보드 탭 전환 시 조작도·검색·선택 상자·첫 기술의 좌표와 폭 일치. 390px 패드의 조작도·검색·첫 기술 상단 위치 일치.
+
+
+### 2026-12-23 FC INSIGHT 패드 조작도
+
+check 38건, knowledge, head, Chrome --skills 통과. 320·390·1440px에서 볼 저글링 LT·RB 표시를 캡처하고 문서 폭 초과 없음 확인. 물리 패드 입력 검사는 제외.

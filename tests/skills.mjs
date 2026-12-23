@@ -17,6 +17,12 @@ export async function skills({visit,ev,check}){
   await ev("document.querySelector('#catalog button').click();document.querySelector('[data-device=gamepad]').click()");
   await check("document.querySelector('#keyboard').hidden");
   await check("document.querySelector('#catalog kbd').textContent==='A'");
+  const padLayout=()=>ev("['#keyGuide','#search','#catalog button'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().top+scrollY))");
+  await check("document.querySelectorAll('#pad [data-pad] .press').length===10&&document.querySelector('#pad [data-pad=A].lit')&&getComputedStyle(document.querySelector('#pad .lit .press')).fill!==getComputedStyle(document.querySelector('#pad [data-pad=B] .press')).fill");
+  const initialPad=await padLayout();
+  await ev("document.querySelector('[data-group=tricks]').click()");
+  assert.deepEqual(await padLayout(),initialPad);
+  await ev("document.querySelector('[data-group=basic]').click()");
   await ev("document.querySelector('[data-device=keyboard]').click()");
   await check("!document.querySelector('#catalog [data-id=big]')&&document.querySelector('#catalog button').dataset.id==='short'");
   await ev("document.querySelector('[data-group=tricks]').click()");

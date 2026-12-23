@@ -90,7 +90,12 @@ try{
      if(name==='profile')await check("[...document.querySelectorAll('#questions legend,#tags legend')].every(l=>l.offsetHeight>0&&getComputedStyle(l).backgroundColor==='rgba(0, 0, 0, 0)')");
      if(name==='dashboard'){await ev("document.querySelector('[data-action=goal]').click()");await check("document.querySelector('#analysis').textContent.includes('크로스')")}
      if(name==='skills'){
+       // 같은 장치에서 탭을 전환해도 조작도·검색·선택 상자·첫 기술의 위치가 유지되어야 한다.
+       const layout=()=>ev("['#keyGuide','#search','#category,#starLevels','#catalog button'].map(s=>{const r=Array.from(document.querySelectorAll(s)).find(n=>n.offsetWidth).getBoundingClientRect();return [r.x,r.y+scrollY,r.width].map(Math.round)})");
+       const basicLayout=await layout();
        await ev("document.querySelector('[data-group=tricks]').click()");
+       assert.deepEqual(await layout(),basicLayout);
+       await check("document.querySelectorAll('#catalog .combo').length===4");
        await check("document.querySelectorAll('#catalog button').length===4&&document.querySelector('#starLevels').options.length===6&&document.documentElement.scrollWidth<=innerWidth");
        await ev("document.querySelector('[data-device=gamepad]').click()");
        await check("document.querySelectorAll('#pad .lit').length===2&&document.documentElement.scrollWidth<=innerWidth");

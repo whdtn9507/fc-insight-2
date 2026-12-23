@@ -203,3 +203,13 @@ web/skills.html에 패드 SVG와 #starLevels 선택 상자를 둔다. web/css/sk
 ### 2026-12-23 조작법 화면 간소화
 
 web/skills.html, web/css/skills.css, web/js/skills.js에서 패치 영역과 관련 렌더링·스타일을 제거했다. tests/skills.mjs와 tests/browser.mjs는 해당 영역이 없는 화면을 검사한다.
+
+
+### 2026-12-23 일반 조작과 개인기 배치 통일
+
+web/skills.html의 검색 옆 선택 상자 위치를 web/css/skills.css에서 공유하며 web/js/skills.js가 분류와 등급을 전환한다. tests/skills.mjs와 tests/browser.mjs로 위치를 비교한다.
+
+
+### 2026-12-23 FC INSIGHT 패드 조작도
+
+web/skills.html의 인라인 SVG가 본체·스틱·버튼·FI 심벌을 그린다. web/css/skills.css는 .press와 .lit으로 기본색과 선택색을 구분한다. tests/skills.mjs는 버튼 10곳과 활성 색을 검사한다.
