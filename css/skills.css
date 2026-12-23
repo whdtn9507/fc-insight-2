@@ -31,15 +31,15 @@ main{padding-bottom:70px}
 .skillSearch svg{position:absolute;left:13px;top:13px;color:var(--dim);pointer-events:none}
 .skillFilters :is(input,select){margin:0;min-height:44px;padding:8px 12px;border-radius:8px;font-size:15px;font-weight:500}
 .skillFilters #search{padding-left:40px}
-.skillFilters label:has(#category){position:relative;margin-inline-start:2px}
-.skillFilters #category{appearance:none;margin:0;padding:10px 38px 10px 14px;line-height:22px}
-.skillFilters label:has(#category)::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
-@media(forced-colors:active){.skillFilters #category{appearance:auto;padding-right:6px}.skillFilters label:has(#category)::after{display:none}}
+.skillFilters label:has(:is(#category,#starLevels)){position:relative;margin-inline-start:2px}
+.skillFilters :is(#category,#starLevels){appearance:none;margin:0;padding:10px 38px 10px 14px;line-height:22px}
+.skillFilters label:has(:is(#category,#starLevels))::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+@media(forced-colors:active){.skillFilters :is(#category,#starLevels){appearance:auto;padding-right:6px}.skillFilters label:has(:is(#category,#starLevels))::after{display:none}}
 .skillFilters #count{margin:0 0 0 auto;font-size:14px;color:var(--dim)}
 @media(max-width:680px){
  .skillFilters{gap:8px}
- .skillFilters #category{padding-inline:12px 32px}
- .skillFilters label:has(#category)::after{right:13px}
+ .skillFilters :is(#category,#starLevels){padding-inline:12px 32px}
+ .skillFilters label:has(:is(#category,#starLevels))::after{right:13px}
  .skillFilters .skillSearch{flex:1 1 min(52%,240px);max-width:288px}
  .skillFilters label{flex:0 1 112px}
  .skillFilters :is(input,select){font-size:16px;padding-inline:8px}
@@ -86,15 +86,22 @@ summary{cursor:pointer}
 
 
 /* 장치별 조작도와 한 등급씩 탐색하는 개인기 목록 */
-#starGuide:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:0 0 14px;font-size:14px;color:var(--dim)}
-#starLevels{width:158px;min-height:44px;padding:8px 12px;margin-left:6px;color:#f0cf83;border:1px solid #778e83;border-radius:8px;background:var(--panel);font-size:16px}
+#starGuide:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:18px 0 0;font-size:14px;color:var(--dim)}
+#starLevels{color:#f0cf83}
 #starGuide a{margin-left:auto}
 #pad{text-align:center;color:var(--dim);font-size:14px}
-#pad svg{width:min(100%,480px);display:block;margin:auto}
-#pad g{fill:#12211b;stroke:#819d90;stroke-width:2}
-#pad text{fill:#dceae3;stroke:none;text-anchor:middle;font:800 17px system-ui}
-#pad .lit{fill:var(--mint);stroke:#b9ffdf;stroke-width:3}
-#pad .lit text{fill:#102a20}
+/* 장치의 기본 버튼 색과 선택 동작의 민트색 면·테두리를 구분한다. */
+#pad svg{width:min(100%,470px);display:block;margin:auto}
+#pad .press{fill:url(#cap);stroke:#85948e;stroke-width:1.6}
+#pad .thumb{fill:url(#thumb)}
+#pad text{fill:#e0eae6;text-anchor:middle;font:800 23px system-ui}
+#pad [data-pad="Y"] text{fill:#ffd470}
+#pad [data-pad="X"] text{fill:#83c8ff}
+#pad [data-pad="B"] text{fill:#ff958b}
+#pad [data-pad="A"] text{fill:#ace381}
+#pad [data-pad].lit .press{fill:var(--mint);stroke:#ccffe7;stroke-width:3.5}
+#pad [data-pad].lit text{fill:#102a20}
+@media(forced-colors:active){#pad .press{fill:Canvas;stroke:CanvasText}#pad text{fill:CanvasText!important}#pad [data-pad].lit .press{fill:Highlight}#pad [data-pad].lit text{fill:HighlightText!important}}
 #pad p{margin:8px 0}
 .diagram:has(#pad:not([hidden])) .bindingRow{justify-content:center}
 .bindingRow{border-top:1px solid var(--line);padding-top:14px;margin-top:12px}
@@ -102,7 +109,7 @@ summary{cursor:pointer}
 #situation{color:var(--dim);font-size:14px}
 #situation:empty{display:none}
 #binding{font-size:clamp(16px,1.5vw,21px);white-space:normal}
-#catalog .starLabel{grid-column:1/-1;font-size:16px;margin:6px 0}
+.combo kbd{max-width:100%;white-space:normal}
 .starLabel span{color:#e8c375;font-size:14px;letter-spacing:2px;margin-left:10px}
 #catalog button small{display:block;color:var(--dim);margin-top:4px;font-size:13px}
 #catalog button:focus-visible,#starLevels:focus-visible{outline:2px solid var(--mint);outline-offset:2px}

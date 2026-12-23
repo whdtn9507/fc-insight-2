@@ -17,7 +17,7 @@ let group='basic',level=1;
 const tricksActive=()=>group==='tricks';
 const inGroup=c=>c.category!=='개인기';
 const availableControls=()=>tricksActive()?trickList.filter(c=>c.stars===level):controls.filter(inGroup);
-for(let n=1;n<=6;n++)$('starLevels').add(new Option(n+'성  '+'★'.repeat(n),n));
+for(let n=1;n<=6;n++)$('starLevels').add(new Option(n+'성 ★',n));
 $('starLevels').onchange=()=>{
   level=Number($('starLevels').value);
   $('search').value='';
@@ -26,7 +26,7 @@ $('starLevels').onchange=()=>{
 function syncGroups(){
   const keyboard=device==='keyboard';
   $('keyGuide').classList.toggle('tricks',tricksActive());
-  $('starGuide').hidden=!tricksActive();
+  $('starGuide').hidden=$('starLevels').parentElement.hidden=!tricksActive();
   for(const button of $('keyGroups').children)button.setAttribute('aria-pressed',String(button.dataset.group===group));
   const category=$('category');
   const old=category.value;
@@ -70,7 +70,7 @@ function list(){
     if(tricksActive()&&c.stars!==lastStars){
       lastStars=c.stars;
       const heading=el('h3',lastStars+'성');
-      heading.className='starLabel';
+      heading.className='actionLabel starLabel';
       const stars=el('span','★'.repeat(lastStars));
       stars.setAttribute('aria-hidden','true');
       heading.append(stars);
@@ -98,7 +98,7 @@ function list(){
     const title=el('span',c.name);
     if(tricksActive()&&c.condition&&c.condition!=='개인기 조작표 기준')title.append(el('small',c.condition));
     b.append(title);
-    if(!tricksActive())b.append(keys);
+    b.append(keys);
     b.onclick=()=>show(c,true);
     catalog.append(b);
   }
