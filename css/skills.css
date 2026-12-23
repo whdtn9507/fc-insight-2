@@ -1,4 +1,4 @@
-/* skills.css | skills.html의 조작 목록, 기술 시트와 패치 탐색. studio.css 색상과 모바일 메뉴를 유지한다. */
+/* skills.css | skills.html의 조작 목록, 장치별 입력 표시. studio.css 색상과 모바일 메뉴를 유지한다. */
 main{padding-bottom:70px}
 .keyIntro{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;padding:18px 0}
 .keyIntro h1,.keyIntro p{margin:0}
@@ -29,21 +29,20 @@ main{padding-bottom:70px}
 .skillFilters label{margin:0;flex:0 1 142px;min-width:0}
 .skillFilters .skillSearch{position:relative;flex:0 1 288px}
 .skillSearch svg{position:absolute;left:13px;top:13px;color:var(--dim);pointer-events:none}
-.skillFilters :is(input,select),#updates .patchSelect select{margin:0;min-height:44px;padding:8px 12px;border-radius:8px;font-size:15px;font-weight:500}
+.skillFilters :is(input,select){margin:0;min-height:44px;padding:8px 12px;border-radius:8px;font-size:15px;font-weight:500}
 .skillFilters #search{padding-left:40px}
 .skillFilters label:has(#category){position:relative;margin-inline-start:2px}
 .skillFilters #category{appearance:none;margin:0;padding:10px 38px 10px 14px;line-height:22px}
 .skillFilters label:has(#category)::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 @media(forced-colors:active){.skillFilters #category{appearance:auto;padding-right:6px}.skillFilters label:has(#category)::after{display:none}}
 .skillFilters #count{margin:0 0 0 auto;font-size:14px;color:var(--dim)}
-#updates .patchSelect select{max-width:340px;margin-top:6px}
 @media(max-width:680px){
  .skillFilters{gap:8px}
  .skillFilters #category{padding-inline:12px 32px}
  .skillFilters label:has(#category)::after{right:13px}
  .skillFilters .skillSearch{flex:1 1 min(52%,240px);max-width:288px}
  .skillFilters label{flex:0 1 112px}
- .skillFilters :is(input,select),#updates .patchSelect select{font-size:16px;padding-inline:8px}
+ .skillFilters :is(input,select){font-size:16px;padding-inline:8px}
  .skillFilters #count{margin-left:0}
 }
 #catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 22px}
@@ -68,38 +67,13 @@ main{padding-bottom:70px}
  .bindingRow strong{font-size:17px}
  #binding{font-size:15px}
 }
-#change small,main p{color:var(--dim);line-height:1.65}
+main p{color:var(--dim);line-height:1.65}
 #catalog button[aria-pressed=true]{background:var(--lift);color:var(--mint);box-shadow:inset 3px 0 var(--mint)}
 #catalog button:hover{background:var(--panel)}
-#change a,#change small{display:block;margin-top:6px}
 main p:empty{display:none}
 main :is(p,h2,small,summary,button,select){overflow-wrap:anywhere;min-width:0;max-width:100%}
 main select{text-overflow:ellipsis}
-#updates{margin:26px 0;padding:4px 0 16px;border-bottom:1px solid var(--line)}
 summary{cursor:pointer}
-#updates{scroll-margin-top:26px;padding:30px 0}
-.patchGrid,.patchHeading{display:grid;gap:26px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.patchHeading{grid-template-columns:1fr auto;align-items:baseline}
-.patchHeading p,#updates>p{font-size:14px}
-.patchGrid{grid-template-columns:minmax(230px,30%) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-#patchList{padding:10px}
-#patchList button{display:grid;width:100%;text-align:left;text-decoration:none;color:var(--fg);gap:6px;padding:14px 16px;border-radius:9px}
-#patchList button:hover{background:var(--panel)}
-#patchList button[aria-pressed=true]{background:var(--lift);color:var(--mint);box-shadow:inset 3px 0 var(--mint)}
-#patchList button:focus-visible{outline-offset:-3px}
-#updates .patchSelect{display:none}
-#change{padding:clamp(20px,3vw,40px);background:var(--panel)}
-#change>small{color:var(--mint);font-weight:650}
-#change h3{font-size:clamp(22px,2.4vw,30px);margin:10px 0}
-#change>p{font-size:17px;color:var(--fg);line-height:1.8;margin:14px 0 24px}
-#change>div{border-top:1px solid var(--line);padding-top:12px}
-@media(max-width:800px){
- .patchGrid,.patchHeading{grid-template-columns:100%;gap:0}
- #patchList{display:none}
- #updates .patchSelect{display:block;margin:14px}
- #updates h2{margin-bottom:0}
- .patchHeading p{margin-top:6px}
-}
 @media(max-width:800px){.skillTop{gap:16px}}
 @media(max-width:480px){#devices{width:100%}#devices button{flex:1;padding-inline:4px}}
 
@@ -110,16 +84,34 @@ summary{cursor:pointer}
 #keyGroups button:hover{color:var(--fg)}
 .skillFilters label[hidden]{display:none}
 
-/* 키보드 개인기 등급 필터와 등급별 목록 */
-#starGuide{margin:22px 0 14px}
-.starHeading,#starLevels,.starLabel{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.starHeading{justify-content:space-between}
-.starHeading a,#starGuide p{font-size:14px}
-#starLevels{margin-top:12px}
-#starLevels button{min-width:54px;padding:8px 14px;color:var(--dim);background:var(--panel);border:1px solid var(--line);border-radius:8px;text-decoration:none}
-#starLevels button:is(:hover,[aria-pressed=true]){border-color:var(--mint);color:var(--mint)}
-#starLevels button[aria-pressed=true]{background:var(--lift)}
-#catalog .starLabel{grid-column:1/-1;font-size:16px;margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
-.starLabel span{color:#e8c375;font-size:14px;letter-spacing:2px}
+
+/* 장치별 조작도와 한 등급씩 탐색하는 개인기 목록 */
+#starGuide:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:0 0 14px;font-size:14px;color:var(--dim)}
+#starLevels{width:158px;min-height:44px;padding:8px 12px;margin-left:6px;color:#f0cf83;border:1px solid #778e83;border-radius:8px;background:var(--panel);font-size:16px}
+#starGuide a{margin-left:auto}
+#pad{text-align:center;color:var(--dim);font-size:14px}
+#pad svg{width:min(100%,480px);display:block;margin:auto}
+#pad g{fill:#12211b;stroke:#819d90;stroke-width:2}
+#pad text{fill:#dceae3;stroke:none;text-anchor:middle;font:800 17px system-ui}
+#pad .lit{fill:var(--mint);stroke:#b9ffdf;stroke-width:3}
+#pad .lit text{fill:#102a20}
+#pad p{margin:8px 0}
+.diagram:has(#pad:not([hidden])) .bindingRow{justify-content:center}
+.bindingRow{border-top:1px solid var(--line);padding-top:14px;margin-top:12px}
+.bindingRow>div{min-width:0}
+#situation{color:var(--dim);font-size:14px}
+#situation:empty{display:none}
+#binding{font-size:clamp(16px,1.5vw,21px);white-space:normal}
+#catalog .starLabel{grid-column:1/-1;font-size:16px;margin:6px 0}
+.starLabel span{color:#e8c375;font-size:14px;letter-spacing:2px;margin-left:10px}
 #catalog button small{display:block;color:var(--dim);margin-top:4px;font-size:13px}
-@media(max-width:540px){#starLevels{display:grid;grid-template-columns:repeat(3,1fr)}#starLevels button:first-child{grid-column:1/-1}}
+#catalog button:focus-visible,#starLevels:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+@media(min-width:800px){
+ .diagram:has(#pad:not([hidden])){display:grid;grid-template-columns:55% 1fr;align-items:center}
+ .diagram:has(#pad:not([hidden])) .bindingRow{border:0;border-left:1px solid var(--line);padding:24px;margin:0;justify-content:start}
+ .diagram:has(#pad:not([hidden])) .bindingRow>div{flex-direction:column;align-items:start}
+}
+
+#catalog .actionLabel{grid-column:1/-1;font-size:16px;color:var(--mint);margin:14px 0 0;padding:0 12px}
+#catalog .actionLabel[data-section="수비"]{color:#efd085}
+#catalog .actionLabel[data-section="이동"]{color:var(--dim)}

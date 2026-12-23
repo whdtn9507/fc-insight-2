@@ -1,4 +1,4 @@
-// keymap.js | skills.js에서 선택한 기본 조작의 키 위치 표시. 순서·유지 조건은 원문을 그대로 읽는다.
+// keymap.js | skills.js에서 선택한 일반 조작·개인기의 키와 패드 버튼 위치 표시. 순서·유지 조건은 원문을 그대로 읽는다.
 // 조작 종류를 바꾸면 해당 목록에 포함된 키만 강조한다.
 const rows=[
  'Esc _:1 F1 F2 F3 F4 _:.5 F5 F6 F7 F8 _:.5 F9 F10 F11 F12',
@@ -33,6 +33,7 @@ for(const [i,layout] of [rows,nav,pad].entries()){
 }
 function keysFor(command){
   const keys=new Set(command.match(/\b(?:Shift|[A-Z])\b/g)||[]);
+  if(command.includes('`'))keys.add('`');
   const any=/방향(?! 없이)/.test(command);
   for(const [key,re] of [['↑',/[↑↖↗]/],['↓',/[↓↙↘]/],['←',/[←↖↙]/],['→',/[→↗↘]/]]){
     if(any||re.test(command))keys.add(key);
@@ -46,6 +47,11 @@ export function renderKeys(control,device,controls){
   for(const cap of caps)cap.classList.toggle('available',available.has(cap.dataset.key));
   const command=control?.[device]||'';
   root.hidden=device!=='keyboard';
+  const pad=document.querySelector('#pad');
+  pad.hidden=device!=='gamepad';
+  const buttons=new Set(command.match(/\b(?:L[STB]|R[STB]|[ABXY])\b/g)||[]);
+  if(command.includes('방향')&&!command.includes('방향 없이')&&!buttons.has('RS'))buttons.add('LS');
+  for(const button of pad.querySelectorAll('[data-pad]'))button.classList.toggle('lit',buttons.has(button.dataset.pad));
   document.querySelector('#activeSkill').textContent=control?.name||'기술을 선택하세요';
   document.querySelector('#binding').textContent=command;
   const keys=keysFor(command);
