@@ -1,5 +1,7 @@
 # FC INSIGHT 2.0 · Phase 10
 
+다른 작업자가 이어받을 때는 [docs/HANDOFF.md](docs/HANDOFF.md)를 먼저 읽는다.
+
 누적 분석에서 집계 범위를 고르면 승무패 구성과 최근 수정한 20경기의 지표를 볼 수 있습니다. 전술 변경 전후에서는 같은 스쿼드의 이전·이후 버전과 비교할 지표를 고르세요. 설정 차이를 펼치면 변경된 팀 지시와 선수별 설정을 확인할 수 있습니다. 경기 수가 적거나 상대가 달라지면 해석에 주의하세요.
 
 [웹 미리보기](https://whdtn9507.github.io/fc-insight-2/) · [경기 복기](https://whdtn9507.github.io/fc-insight-2/review.html) · [전술](https://whdtn9507.github.io/fc-insight-2/tactics.html) · [누적 분석](https://whdtn9507.github.io/fc-insight-2/analysis.html)

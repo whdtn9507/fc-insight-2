@@ -190,6 +190,10 @@ web/js/recommend.js — 산식별 비중(algorithms)과 지원 패치(releases).
 ### 2026-12-23 글꼴·공유 정보·공통 메뉴 정리
 web/css/fonts.css, web/fonts/pretendard-0~91.woff2 — Pretendard v1.3.9 공식 분할 글꼴. web/fonts/PretendardVariable.woff2를 대체합니다. web/icon.svg — 탭 아이콘. 9개 HTML의 header에 닫힌 상위 메뉴를 직접 적고 web/js/navigation.js가 하위 항목을 채웁니다. tests/head.mjs — 메뉴 이름, 설명, 공유 정보, 아이콘, 글꼴 파일 일치 검사.
 
+### 2026-12-23 인수인계 문서
+docs/HANDOFF.md — 현재 상태, 작업 이력, 변경 규칙, 검사와 게시 방법, 남은 일.
+
+
 ### 2026-12-23 키보드 개인기 95개 검증
 
 web/js/keyboard-tricks.js의 guideTricks는 공식표 순서의 91행이며 trickList는 knowledge.js의 특성 전용 4건을 더한 화면용 목록이다. web/skills.html과 web/js/skills.js에서 등급·검색·선택을 처리하고 web/js/keymap.js가 키를 강조한다. server.mjs에서 모듈을 허용한다. tests/check.mjs는 정적 경로, tests/knowledge.mjs는 ID·출처·분포, tests/skills.mjs는 클릭·등급·백업, tests/browser.mjs는 공개 빌드의 95건과 화면 폭을 검사한다.
