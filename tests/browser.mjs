@@ -90,6 +90,11 @@ try{
      if(name==='profile')await check("[...document.querySelectorAll('#questions legend,#tags legend')].every(l=>l.offsetHeight>0&&getComputedStyle(l).backgroundColor==='rgba(0, 0, 0, 0)')");
      if(name==='dashboard'){await ev("document.querySelector('[data-action=goal]').click()");await check("document.querySelector('#analysis').textContent.includes('크로스')")}
      if(name==='skills'){
+       await ev("document.querySelector('[data-group=tricks]').click()");
+       await check("document.querySelectorAll('#catalog button').length===4&&document.querySelector('#starLevels').options.length===6&&document.documentElement.scrollWidth<=innerWidth");
+       await ev("document.querySelector('[data-device=gamepad]').click()");
+       await check("document.querySelectorAll('#pad .lit').length===2&&document.documentElement.scrollWidth<=innerWidth");
+       await ev("document.querySelector('[data-device=keyboard]').click();document.querySelector('[data-group=basic]').click()");
        await check("document.querySelector('#search').offsetWidth<=288&&document.querySelector('#category').offsetWidth<=142&&getComputedStyle(document.querySelector('#category')).paddingRight===(innerWidth<=680?'32px':'38px')&&!document.querySelector('#detail,#moreSkill')&&document.querySelector('#search').offsetHeight>=44");
        await check("document.querySelector('#keyboard .lit')&&document.querySelectorAll('#catalog button').length===17");
        if(process.env.FC_SHOTS){
@@ -97,10 +102,7 @@ try{
          const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90,clip:{x:0,y:0,width,height:900,scale:width===1440?.5:.8}});
          const {writeFile}=await import('node:fs/promises');
          await writeFile(join(process.env.FC_SHOTS,'keys'+width+'.jpg'),Buffer.from(shot.data,'base64'));
-         await ev("document.querySelector('#updates').scrollIntoView({behavior:'instant'})");
-         await pause(200);
-         const patchShot=await call('Page.captureScreenshot',{format:'jpeg',quality:90,clip:{x:0,y:await ev('scrollY'),width,height:900,scale:width===1440?.5:.8}});
-         await writeFile(join(process.env.FC_SHOTS,'patch'+width+'.jpg'),Buffer.from(patchShot.data,'base64'));
+         await check("!document.querySelector('#updates,#patchList,#patch')");
        }
      }
      if(name==='index'){

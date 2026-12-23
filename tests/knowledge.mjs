@@ -13,3 +13,13 @@ for(const c of controls){
 }
 assert.equal(controls.filter(c=>c.condition.includes('트릭스터')).length,4);
 console.log('PASS',controls.length,'controls',patches.length,'patches',sources.length,'source references');
+
+import {guideTricks,trickList} from '../web/js/keyboard-tricks.js';
+assert.equal(guideTricks.length,91);
+assert.equal(trickList.length,95);
+assert.equal(new Set(trickList.map(t=>t.id)).size,95);
+assert.deepEqual([1,2,3,4,5,6].map(n=>trickList.filter(t=>t.stars===n).length),[4,17,22,18,33,1]);
+assert.ok(trickList.every(t=>t.name.trim()&&t.keyboard.trim()&&t.gamepad.trim()&&t.sourceIds.every(id=>sources.some(s=>s.id===id))));
+assert.equal(trickList.find(c=>c.id==='juggle').gamepad,'LT 유지 + RB 짧게');
+assert.equal(trickList.find(c=>c.id==='guide160-45').gamepad,'RS ← 튕기기 이후 → 유지 이후 → 튕기기');
+console.log('95 keyboard and gamepad tricks verified');

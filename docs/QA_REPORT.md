@@ -146,3 +146,22 @@ node tests/check.mjs 33건과 격리 Chrome --skills 통과. S 및 Z+S, 방향 �
 
 ### 2026-12-23 글꼴·공유 정보·공통 메뉴 정리
 글꼴 92개는 GitHub 원본 해시와 일치합니다. 화면별 글꼴 전송량은 2,009KB에서 203~431KB로 줄었습니다(390·1440px, 기록 없는 상태). 글꼴 교체 전 9화면 390·850·1000·1440px와 모바일 메뉴 45장이 수정 전과 픽셀 단위로 같았습니다. node tests/check.mjs 37건, head와 단위 검사 7종, 격리 Chrome --v2 --final --analysis --region --ocr, --growth, --skills, --profile, --contracts 0·7, 로컬 --pages 통과. 실기기는 미검증입니다.
+
+
+### 2026-12-23 키보드 개인기 95개 검증
+
+Node 검사 12종 통과(check 38건, head, knowledge, assessment, recommend, formations, rules, stats, growth-unit, lineup, sections, stability). 공식표 91행의 등급과 정규화한 키·화살표 순서 대조에서 차이 없음. 유지 시간과 방향 설명 자체는 자동 비교 대상에서 제외했다. 95개 ID 중복 없음. Chrome 390px에서 전 항목 선택·표시 및 1~6성 4·17·22·18·33·1건 확인. 1440px 목록, 일반 조작 17개, 게임패드 전환, 백업 호환 통과.
+
+격리된 로컬 복사본의 테스트 포트만 5297로 변경했다. tests/browser.mjs 기본, --v2 --final --analysis --region --ocr, --profile, --skills, --coach, --growth, --contracts 0~7 각각 통과. 합성 OCR과 영상 오인식 방지 포함. 원본 10장 중 9장 부재로 --captures, --combined, --matches, --details, --batch 미실행. 사용자 DB에 연결하지 않았다.
+
+원본에서 node pages.mjs pages-dist/qa-1798005015957/public 실행. --pages에서 9페이지 × 390·1440px, 터치 320·390·768px, 리포트 320~1920px 통과. --sections의 홈·진단·FAQ도 320·390·1440px 통과. 공개 폴더 165개 파일(HTML 9, CSS 13, JS 47, SVG 2, 글꼴 92, 라이선스 1, .nojekyll 1). 개인기 모듈 해시 동일. 영상·서버 코드·환경 파일 없음. JS·HTML의 로컬 주소, 미디어 경로, 주요 비밀 키 표식 검색 결과 없음. 원격 게시 미실행.
+
+
+### 2026-12-23 장치별 조작도와 개인기 등급 선택
+
+node tests/check.mjs 38건, head, knowledge, browser.mjs --skills 통과. 390px에서 두 장치 각 95개를 순회해 선택·입력 문구 존재·조작도 강조 존재·가로 넘침 검사. 1440px에서 2성 및 패치 탐색 확인. 로컬 공개 빌드에서 9페이지 390·1440px 통과. 각 장치의 95개 입력을 게임에서 직접 수행하는 검증은 미실행.
+
+
+### 2026-12-23 조작법 화면 간소화
+
+패치 선택기 제거 후 check 38건, head, knowledge, 격리 Chrome --skills(390·1440px) 통과. 공식 조작표 링크, 기존 숙련도 백업 및 장치별 개인기 확인.

@@ -1,5 +1,6 @@
 // skills.js | skills.html의 공식 조작 탐색과 기존 숙련도 읽기 전용 필터. knowledge.js의 기본 키와 개인 입력을 합치지 않는다.
-import {controls,patches,sources,states,checkedOn} from './knowledge.js';
+import {controls,states} from './knowledge.js';
+import {trickList} from './keyboard-tricks.js';
 import {renderKeys} from './keymap.js';
 import {connect} from './storage.js';
 const $=id=>document.getElementById(id);
@@ -11,57 +12,20 @@ function el(tag,text){
   node.textContent=text;
   return node;
 }
-function refs(target,ids){
-  target.replaceChildren();
-  for(const id of ids){
-    const s=sources.find(x=>x.id===id);
-    const a=el('a',s.title+' ↗');
-    a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';
-    target.append(a,el('small',s.publishedAt+' 발행 · '+s.location+' · 원문 확인 '+s.retrievedAt));
-  }
-}
-function patch(){
-  const p=patches.find(p=>p.id===$('patch').value);
-  const links=el('div','');
-  refs(links,p.sourceIds);
-  $('change').replaceChildren(el('small',p.date+' 적용'),el('h3',p.title),el('p',p.changes),links);
-  for(const b of $('patchList').children)b.setAttribute('aria-pressed',String(b.dataset.id===p.id));
-}
-for(const p of patches){
-  $('patch').add(new Option(p.date+' · '+p.title,p.id));
-  const b=el('button','');
-  b.dataset.id=p.id;
-  b.append(el('small',p.date),el('span',p.title));
-  b.onclick=()=>{$('patch').value=p.id;patch()};
-  $('patchList').append(b);
-}
-$('patch').onchange=patch;
-$('checked').textContent='자료 확인 '+checkedOn+' · 선별한 공지의 적용일 기준';
-patch();
-// 개인기는 지식 목록의 분류만 사용한다. 연습 기록은 장치와 기술 ID를 그대로 유지한다.
-let group='basic',level=0;
-// 넥슨 게임 조작법 160번 개인기 표 (2026-12-23 확인). 키보드 도감 전용으로 이전 숙련도 판본은 유지한다.
-const trickList=[...controls.filter(c=>c.category==='개인기'),
-  {id:'drag-back',category:'개인기',name:'드래그 백',alias:'드로그백 드래그백',keyboard:'Z + ←',stars:2},
-  {id:'neymar-rainbow',category:'개인기',name:'네이마르 레인보우',keyboard:'Shift + ← + → + →',stars:6}
-].sort((a,b)=>a.stars-b.stars);
-const tricksActive=()=>device==='keyboard'&&group==='tricks';
-const availableControls=()=>tricksActive()?trickList.filter(c=>!level||c.stars===level):controls.filter(inGroup);
-for(let n=0;n<=6;n++){
-  const button=el('button',n?'★ '+n:'전체');
-  button.setAttribute('aria-label',n?n+'성':'전체 등급');
-  button.setAttribute('aria-pressed',String(n===0));
-  button.onclick=()=>{
-    level=n;
-    for(const b of $('starLevels').children)b.setAttribute('aria-pressed',String(b===button));
-    list();
-  };
-  $('starLevels').append(button);
-}
-const inGroup=c=>device==='gamepad'||(c.category==='개인기')===(group==='tricks');
+// 장치를 바꿔도 같은 등급과 동작을 유지한다. 저장용 지식 판본은 변경하지 않는다.
+let group='basic',level=1;
+const tricksActive=()=>group==='tricks';
+const inGroup=c=>c.category!=='개인기';
+const availableControls=()=>tricksActive()?trickList.filter(c=>c.stars===level):controls.filter(inGroup);
+for(let n=1;n<=6;n++)$('starLevels').add(new Option(n+'성  '+'★'.repeat(n),n));
+$('starLevels').onchange=()=>{
+  level=Number($('starLevels').value);
+  $('search').value='';
+  list();
+};
 function syncGroups(){
   const keyboard=device==='keyboard';
-  $('keyGroups').hidden=!keyboard;
+  $('keyGuide').classList.toggle('tricks',tricksActive());
   $('starGuide').hidden=!tricksActive();
   for(const button of $('keyGroups').children)button.setAttribute('aria-pressed',String(button.dataset.group===group));
   const category=$('category');
@@ -69,7 +33,7 @@ function syncGroups(){
   category.replaceChildren(new Option('전체 기술',''));
   for(const name of new Set(controls.filter(inGroup).map(c=>c.category)))category.add(new Option(name,name));
   if([...category.options].some(o=>o.value===old))category.value=old;
-  category.parentElement.hidden=keyboard&&group==='tricks';
+  category.parentElement.hidden=tricksActive();
   $('search').placeholder=keyboard?(group==='tricks'?'개인기 이름, 키, 특성':'기술명 또는 키'):'기술명, 조작 키, 특성';
 }
 $('keyGroups').onclick=e=>{
@@ -85,6 +49,7 @@ for(const s of states)$('filter').add(new Option(s,s));
 function show(c,focus=false){
   current=c;
   renderKeys(c,device,availableControls());
+  $('situation').textContent=c?.condition||'';
   if(!c)return;
   for(const b of $('catalog').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.id===c.id));
   if(focus&&$('keyGuide').getBoundingClientRect().top<0){
@@ -92,15 +57,16 @@ function show(c,focus=false){
   }
 }
 function list(){
-  const query=$('search').value.trim().toLowerCase();
+  const normalize=s=>s.toLowerCase().replace(/\s/g,'');
+  const query=normalize($('search').value);
   const catalog=$('catalog');
   catalog.replaceChildren();
   const visible=[];
-  let lastStars=0;
+  let lastStars=0,lastSection='';
   for(const c of availableControls()){
     const state=records(c)[0]?.state??states[0];
     if($('category').value&&$('category').value!==c.category||$('filter').value&&$('filter').value!==state)continue;
-    if(![c.name,c.alias,c.condition,c[device],c.stars&&c.stars+'성'].filter(Boolean).join(' ').toLowerCase().includes(query))continue;
+    if(!normalize([c.name,c.alias,c.condition,c[device],c.stars&&c.stars+'성'].filter(Boolean).join(' ')).includes(query))continue;
     if(tricksActive()&&c.stars!==lastStars){
       lastStars=c.stars;
       const heading=el('h3',lastStars+'성');
@@ -109,6 +75,16 @@ function list(){
       stars.setAttribute('aria-hidden','true');
       heading.append(stars);
       catalog.append(heading);
+    }
+    if(!tricksActive()){
+      const section=['패스','슈팅'].includes(c.category)?'공격':c.category;
+      if(lastSection!==section){
+        const label=el('h3',section);
+        label.className='actionLabel';
+        label.dataset.section=section;
+        catalog.append(label);
+        lastSection=section;
+      }
     }
     visible.push(c);
     const b=el('button','');
@@ -121,7 +97,8 @@ function list(){
     }
     const title=el('span',c.name);
     if(tricksActive()&&c.condition&&c.condition!=='개인기 조작표 기준')title.append(el('small',c.condition));
-    b.append(title,keys);
+    b.append(title);
+    if(!tricksActive())b.append(keys);
     b.onclick=()=>show(c,true);
     catalog.append(b);
   }
@@ -132,7 +109,7 @@ for(const id of ['search','category','filter'])$(id).oninput=list;
 $('devices').onclick=e=>{
   if(!e.target.dataset.device)return;
   device=e.target.dataset.device;
-  if(device==='keyboard'&&current&&!inGroup(current))group=current.category==='개인기'?'tricks':'basic';
+  if(current&&$('search').value&&!current.name.includes($('search').value)&&!current.alias?.includes($('search').value))$('search').value='';
   syncGroups();
   for(const b of $('devices').children)b.setAttribute('aria-pressed',String(b.dataset.device===device));
   list();

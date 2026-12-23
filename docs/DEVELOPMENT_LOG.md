@@ -156,3 +156,17 @@ pages.mjs에서 공개본 헤더 아래에 넣던 웹 미리보기 안내 줄을
 
 ### 2026-12-23 글꼴·공유 정보·공통 메뉴 정리
 글꼴은 화면에 쓰인 글자가 든 파일만 받습니다. 모든 화면에 설명과 공유 정보, 아이콘을 추가하고 공개본에는 pages.mjs가 대표 주소를 넣습니다. 스크립트 실행 전에 보이던 옛 메뉴를 현재 메뉴로 바꿨습니다. demo.css와 studio.css에서 쓰지 않는 이전 홈·로고·메뉴 아이콘 규칙을 제거했습니다. 이 중 .play 규칙 때문에 경기 복기의 구간 재생 버튼이 제자리에 보이지 않던 문제도 해결됐습니다. 추가: web/css/fonts.css, web/icon.svg, 분할 글꼴 92개, tests/head.mjs. 삭제: web/fonts/PretendardVariable.woff2, git 제외 폴더 pages-dist의 옛 산출물.
+
+### 2026-12-23 키보드 개인기 95개 검증
+
+신규 web/js/keyboard-tricks.js로 도감 확장. server.mjs, web/skills.html, web/js/skills.js, web/js/keymap.js에 모듈 경로와 탐색·키 표시 반영. tests/skills.mjs, tests/check.mjs, tests/knowledge.mjs, tests/browser.mjs로 회귀 검사 확대. README.md와 docs의 FILE_MAP, DATA_FLOW, GAME_RULES, QA_REPORT, DEVELOPMENT_LOG 갱신. 기존 소스 삭제·이동 없음. Node 12종 및 로컬 Chrome·Pages 검사 통과. 세부 명령과 미실행 원본 OCR 5종은 QA_REPORT.md 참고. 사용자 확인 전 커밋·푸시·게시 보류.
+
+
+### 2026-12-23 장치별 조작도와 개인기 등급 선택
+
+web/skills.html, web/css/skills.css, web/js/{skills,keymap,keyboard-tricks}.js 변경. 패드 조작도와 두 장치의 등급 선택 도입. tests/{skills,knowledge,browser}.mjs와 README, 파일 지도·흐름·게임 규칙·검증 기록 갱신. 기존 저장 계약 및 추천 판본 변경 없음. 소스 삭제·이동 없음. 원격 작업 없음.
+
+
+### 2026-12-23 조작법 화면 간소화
+
+조작법 하단 패치별 변경점과 그 안의 이동 링크를 제거했다. 개인기 공식 조작표 링크는 유지했다. README와 화면 검사도 갱신했다. 파일 삭제·이동 및 게시 없음.

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- skills.html | 조작법과 패치 원문 탐색. skills.js가 사용자 기록과 공식 근거를 구분한다. -->
+<!-- skills.html | 장치별 조작법과 개인기 탐색. skills.js가 사용자 기록과 공식 근거를 구분한다. -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>조작법 — FC Insight</title>
 <meta name="description" content="FC 온라인 키보드와 게임패드 조작법, 개인기 등급별 입력을 찾아보세요."><meta name="theme-color" content="#101715"><meta property="og:type" content="website"><meta property="og:site_name" content="FC INSIGHT"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="조작법 — FC Insight"><meta property="og:description" content="FC 온라인 키보드와 게임패드 조작법, 개인기 등급별 입력을 찾아보세요."><link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -12,18 +12,31 @@
 </div>
 <p id="notice" role="status"></p><button type="button" id="retry" hidden>저장소 다시 열기</button>
 <div class="work"><div class="library">
-<div id="keyGroups" role="group" aria-label="키보드 조작 종류">
+<div id="keyGroups" role="group" aria-label="조작 종류">
 <button data-group="basic" aria-pressed="true">일반 조작</button>
 <button data-group="tricks" aria-pressed="false">개인기</button>
 </div>
-<div id="keyGuide">
-<div id="keyboard" aria-hidden="true"></div>
-<div class="bindingRow"><div aria-live="polite"><strong id="activeSkill"></strong><kbd id="binding"></kbd></div></div>
-</div>
 <div id="starGuide" hidden>
-<div class="starHeading"><strong>필요 개인기 등급</strong><a href="https://fconline.nexon.com/news/guide/view?n4ArticleSN=160" target="_blank" rel="noopener noreferrer">공식 조작표 ↗</a></div>
-<div id="starLevels" role="group" aria-label="필요 개인기 등급 선택"></div>
-<p>별은 선수에게 필요한 개인기 등급입니다. 방향은 왼쪽에서 오른쪽으로 공격할 때 기준입니다.</p>
+<label>필요 개인기 등급 <select id="starLevels"></select></label>
+<span>오른쪽으로 공격할 때 기준</span><a href="https://fconline.nexon.com/news/guide/view?n4ArticleSN=160" target="_blank" rel="noopener noreferrer">공식 조작표 ↗</a></div>
+<div id="keyGuide"><div class="diagram">
+<div id="keyboard" aria-hidden="true"></div>
+<div id="pad" hidden>
+<svg viewBox="0 0 520 260" aria-hidden="true">
+<path fill="#25352f" stroke="#62796f" stroke-width="2" d="M96 58 Q139 30 186 58 H334 Q381 30 424 58 C466 95 505 239 454 249 Q429 257 365 189 H155 Q91 257 66 249 C15 239 54 95 96 58Z"/>
+<path d="M103 149h14v-14h14v14h14v14h-14v14h-14v-14h-14Z" fill="#101b17"/>
+<path d="M226 104h15m38 0h15" stroke="#91a89e" stroke-width="7" stroke-linecap="round"/>
+<g data-pad="LT" transform="translate(128 16)"><rect x="-34" y="-13" width="68" height="26" rx="9"/><text y="6">LT</text></g>
+<g data-pad="RT" transform="translate(392 16)"><rect x="-34" y="-13" width="68" height="26" rx="9"/><text y="6">RT</text></g>
+<g data-pad="LB" transform="translate(128 49)"><rect x="-34" y="-13" width="68" height="26" rx="9"/><text y="6">LB</text></g>
+<g data-pad="RB" transform="translate(392 49)"><rect x="-34" y="-13" width="68" height="26" rx="9"/><text y="6">RB</text></g>
+<g data-pad="LS" transform="translate(128 101)"><circle r="31"/><text y="6">LS</text></g>
+<g data-pad="RS" transform="translate(318 157)"><circle r="31"/><text y="6">RS</text></g>
+<g data-pad="Y" transform="translate(392 82)"><circle r="18"/><text y="6">Y</text></g>
+<g data-pad="X" transform="translate(362 111)"><circle r="18"/><text y="6">X</text></g>
+<g data-pad="B" transform="translate(422 111)"><circle r="18"/><text y="6">B</text></g>
+<g data-pad="A" transform="translate(392 140)"><circle r="18"/><text y="6">A</text></g>
+</svg><p>LS 왼쪽 스틱　 RS 오른쪽 스틱</p></div><div class="bindingRow"><div aria-live="polite"><strong id="activeSkill"></strong><small id="situation"></small><kbd id="binding"></kbd></div></div></div>
 </div>
 <div class="skillFilters">
 <label class="skillSearch"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="기술 검색" placeholder="기술명, 조작 키, 특성"></label>
@@ -31,10 +44,4 @@
 <label><select id="filter" aria-label="숙련도"><option value="">전체 단계</option></select></label>
 <p id="count" role="status"></p></div><div id="catalog" role="group" aria-label="기술 목록"></div></div>
 </div>
-<div id="updates"><div class="patchHeading"><h2>패치별 변경점</h2><p id="checked"></p></div>
-<div class="patchGrid"><div id="patchList" role="group" aria-label="패치 선택"></div>
-<label class="patchSelect">적용 시점<select id="patch"></select></label>
-<div id="change" aria-live="polite"></div></div>
-<p>한국 FC 온라인 공식 자료에서 확인한 항목만 수록했습니다. 과거 공지와 현재 설정이 다를 수 있습니다. 패드는 공식 표의 버튼 표기를 사용하며 다른 기종으로 임의 변환하지 않습니다.</p>
-<a href="#devices">조작 목록으로 ↑</a></div>
 </main><script type="module" src="js/navigation.js"></script><script type="module" src="js/skills.js"></script></body></html>

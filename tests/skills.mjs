@@ -7,7 +7,7 @@ export async function skills({visit,ev,check}){
   await check("document.getElementById('saved').textContent.includes('저장 완료')");
   await seedPractice(ev,[['keyboard','big'],['gamepad','big']]);
   await visit('skills.html',390);
-  await check("document.querySelectorAll('#catalog button').length===17&&!document.querySelector('#practice,#history,.skillTop a,.task,#when,#avoid,#success,#detail,#moreSkill')&&document.querySelector('#change a')");
+  await check("document.querySelectorAll('#catalog button').length===17&&!document.querySelector('#practice,#history,.skillTop a,.task,#when,#avoid,#success,#detail,#moreSkill')&&!document.querySelector('#updates,#patchList,#patch,#change')");
   await check("document.querySelectorAll('#catalog .combo').length===17&&!document.querySelector('#catalog input')&&!document.querySelector('#catalog').textContent.includes('미확인')&&document.querySelector('#catalog kbd').textContent==='S'");
   await check("document.querySelector('#keyboard .lit').textContent==='S'");
   await ev("document.querySelectorAll('#catalog button')[2].click()");
@@ -20,30 +20,30 @@ export async function skills({visit,ev,check}){
   await ev("document.querySelector('[data-device=keyboard]').click()");
   await check("!document.querySelector('#catalog [data-id=big]')&&document.querySelector('#catalog button').dataset.id==='short'");
   await ev("document.querySelector('[data-group=tricks]').click()");
-  await check("document.querySelectorAll('#catalog button').length===11&&document.querySelector('#category').parentElement.hidden&&!document.querySelector('#catalog [data-id=short]')");
-  await check("document.querySelectorAll('.starLabel').length===6");
-  for(let n=1;n<=6;n++){
-    await ev("document.querySelector('#starLevels').children["+n+"].click()");
-    await check("document.querySelectorAll('.starLabel').length===1&&document.querySelector('.starLabel').textContent.startsWith('"+n+"성')&&document.documentElement.scrollWidth<=innerWidth");
+  await check("document.querySelector('#starLevels').options.length===6&&document.querySelectorAll('#catalog button').length===4&&document.querySelector('#category').parentElement.hidden");
+  const change=n=>ev("document.querySelector('#starLevels').value="+n+";document.querySelector('#starLevels').dispatchEvent(new Event('change'))");
+  for(const device of ['gamepad','keyboard']){
+    await ev("document.querySelector('[data-device="+device+"]').click()");
+    for(const n of [1,2,3,4,5,6]){
+      await change(n);
+      await check("document.querySelectorAll('#catalog button').length==="+[0,4,17,22,18,33,1][n]);
+      await check("Array.from(document.querySelectorAll('#catalog button')).every(b=>{b.click();return b.getAttribute('aria-pressed')==='true'&&document.querySelector('#binding').textContent&&document.querySelector('"+(device==='keyboard'?'#keyboard':'#pad')+" .lit')&&document.documentElement.scrollWidth<=innerWidth})");
+    }
   }
   await check("document.querySelector('#binding').textContent==='Shift + ← + → + →'");
-  await ev("document.querySelector('#starLevels button').click()");
+  await change(2);
   await ev("const alias=document.querySelector('#search');alias.value='드로그백';alias.dispatchEvent(new Event('input'))");
   await check("document.querySelector('#binding').textContent==='Z + ←'&&document.querySelector('.starLabel').textContent.startsWith('2성')");
   await ev("const field=document.querySelector('#search');field.value='빅 페인트';field.dispatchEvent(new Event('input'));");
   await check("document.querySelectorAll('#catalog button').length===1&&document.querySelector('#binding').textContent.includes('Shift')");
   await ev("document.querySelector('[data-device=gamepad]').click()");
-  await check("document.querySelector('#binding').textContent.includes('LT')&&document.querySelector('#keyGroups').hidden");
-  await ev("document.querySelector('#patch').selectedIndex=1;document.querySelector('#patch').dispatchEvent(new Event('change'))");
-  await check("document.querySelector('#change h3').textContent==='트릭스터 연속 사용'");
+  await check("document.querySelector('#binding').textContent.includes('LT')&&document.querySelector('#pad [data-pad=LT].lit')&&document.querySelector('#catalog [data-id=big][aria-pressed=true]')");
   await visit('skills.html',1440);
   await check("document.querySelectorAll('#catalog button').length===17");
   await ev("document.querySelector('[data-group=tricks]').click()");
-  await check("document.querySelector('#catalog [data-id=big]')");
-  await ev("document.querySelector('#catalog [data-id=big]').click();document.querySelector('#patchList [data-id=kr-20260625]').click()");
-  await check("document.getElementById('patch').value==='kr-20260625'&&document.querySelector('#change a').href.startsWith('https://')");
-  await ev("document.querySelector('#patchList button').click()");
-  await check("document.querySelector('#change h3').textContent==='패스 선택과 자키'");
+  await change(2);
+  await check("document.querySelector('#catalog [data-id=big]')&&document.querySelectorAll('#catalog button').length===17&&document.documentElement.scrollWidth<=innerWidth");
+  await check("!document.querySelector('#updates,#patchList,#patch,#change')&&document.querySelector('#starGuide a').href.startsWith('https://fconline.nexon.com/')");
   assert.equal(await ev(`(async()=>{
     const {transfer,validateBackup}=await import('./js/backup.js');
     const file=validateBackup(JSON.parse(JSON.stringify(await transfer())));
@@ -60,7 +60,7 @@ export async function skills({visit,ev,check}){
     if(await transfer(extra)!==1)return 'merge';
     return 'pass';
   })().catch(e=>e.message)`,true),'pass');
-  console.log('PASS skills, linked profile, device filters, categories, legacy validation, patch links, backup');
+  console.log('PASS skills, linked profile, device filters, categories, legacy validation, guide link, backup');
 }
 
 // 기존 연습 기록 호환성 검사용. 격리된 테스트 브라우저에만 백업 표본을 만든다.
