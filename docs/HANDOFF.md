@@ -10,7 +10,7 @@ Claude와 Codex가 진행한 점검, 수정, 게시 작업을 정리했다. 그 
 | 저장소 | https://github.com/whdtn9507/fc-insight-2 |
 | 공개 사이트 | https://whdtn9507.github.io/fc-insight-2/ |
 | 소스 | `main`의 마지막 코드 변경은 `efd5b18`. 이 문서를 추가한 커밋이 그 뒤에 있다 |
-| 공개본 | `gh-pages` = `3c24659` (`498cb09`에서 빌드). **`efd5b18`은 아직 게시하지 않았다** |
+| 공개본 | `gh-pages` = `161506c`. `efd5b18`의 코드까지 게시됨 |
 | 남은 브랜치 | `feat/landing-and-fit2` = `2074f1d`. `main`에 이미 포함됨. 로컬과 원격에 남아 있음 |
 
 최신 상태는 `git status -sb`와 `git log`로 확인한다.
@@ -131,7 +131,6 @@ $env:FC_PAGES_DIR='pages-dist/release-efd5b18'; node tests/browser.mjs --pages
 
 ## 7. 확인하지 못한 것과 남은 일
 
-- `efd5b18`의 게시. 사용자 확인이 필요하다.
 - 실제 휴대폰 미확인. 메뉴, 전술판 선수 이동, 경기 복기의 "구간 재생"을 눌러 봐야 한다.
 - 실제 게임패드와 게임 안에서의 개인기 입력 미확인.
 - 실제 캡처가 필요한 판독 검사 5종 미실행.
