@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- tactics.html | 선수 빠른 편집과 접이식 세부 설정. tactics.js와 ocr.js 사용. 검수 전 후보와 원본을 저장하지 않는다. -->
+<!-- tactics.html | 전술판에서 여는 선수 편집창(#playerPanel)과 팀 전술·버전 저장. tactics.js와 ocr.js 사용. 검수 전 후보와 원본을 저장하지 않는다. -->
 <html lang="ko"><head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>내 전술 — FC Insight</title><meta name="description" content="선수 11명을 직접 배치하고 전술을 버전별로 저장하세요."><meta name="theme-color" content="#101715"><meta property="og:type" content="website"><meta property="og:site_name" content="FC INSIGHT"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="내 전술 — FC Insight"><meta property="og:description" content="선수 11명을 직접 배치하고 전술을 버전별로 저장하세요."><link rel="canonical" href="https://whdtn9507.github.io/fc-insight-2/tactics.html"><meta property="og:url" content="https://whdtn9507.github.io/fc-insight-2/tactics.html"><meta property="og:image" content="https://whdtn9507.github.io/fc-insight-2/share.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="FC INSIGHT 로고와 4-2-3-1 예시 전술판"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/demo.css"><link rel="stylesheet" href="css/review.css"><link rel="stylesheet" href="css/tactics.css"><link rel="stylesheet" href="css/ocr.css"><link rel="stylesheet" href="css/studio.css"><link rel="stylesheet" href="css/nav.css"></head>
@@ -20,13 +20,43 @@
 <form id="editor" autocomplete="off">
 <div class="workspace">
 <div class="viewer">
-<div class="row"><h2>선발 배치</h2><strong id="count"></strong></div>
+<div class="row"><h2>스쿼드</h2><strong id="count"></strong></div>
 <div class="formationTools">
 <label>포메이션<select id="formationSelect"><option value="" disabled>직접 배치</option></select></label>
 <button type="button" id="applyFormation" disabled>배치 적용</button></div>
 <p id="formationInfo" class="hint" role="status"></p>
-<div id="pitch" role="group" aria-label="선발 선수 선택"></div>
-<p class="hint" id="moveHelp">공격 방향 ↑　모바일에서는 선수를 길게 눌러 테두리가 나타나면 끌어 놓으세요. 바로 쓸면 화면이 스크롤됩니다. 마우스와 방향키로도 옮길 수 있습니다. 빈칸에는 표시된 포지션이 적용되고, 다른 선수 위에 놓으면 두 선수의 위치와 포지션이 함께 바뀝니다.</p>
+<div class="board"><div id="pitch" role="group" aria-label="스쿼드 선수 선택"></div>
+<dialog id="playerPanel" aria-labelledby="playerHeading">
+<div class="playerBar"><h2 id="playerHeading" tabindex="-1">선수 편집</h2>
+<button type="button" id="closePlayer" aria-label="선수 편집 닫기">✕</button></div>
+<p id="playerError" role="alert"></p>
+<div class="pair identity"><label>선수 이름<input id="name" maxlength="48" placeholder="필수"></label>
+<input type="hidden" id="season" maxlength="32">
+<label>포지션<select id="position"></select></label></div>
+
+<details><summary>참여도와 개인 지시</summary>
+<div class="pair"><label>공격 참여도<select id="attack"></select></label><label>수비 참여도<select id="defense"></select></label></div>
+<label>공식 개인전술 코드<select id="code" disabled></select></label>
+<p class="hint" id="codeState"></p>
+<label>개인 지시 메모 · 코드와 내용<textarea id="orders" maxlength="600" placeholder="현재 적용한 지시를 입력하세요."></textarea></label>
+</details>
+<details id="trainingPanel"><summary>강화 및 집중훈련</summary>
+<div class="pair"><label>강화 단계<input id="level" type="number" min="1" max="99"></label><label>전체 선발 규칙<select id="rule"></select></label>
+</div>
+<a id="official" hidden target="_blank" rel="noopener" href="#">집중훈련 적용 공지 ↗</a>
+<p class="hint">현재 적용된 증가량과 추가할 양을 나눠 적으세요. 기존 훈련이 없으면 0, 모르면 빈칸으로 둡니다. 능력치 이름은 직접 입력합니다.</p>
+<div id="trainingRows"></div>
+<p id="trainingState" tabindex="-1" role="status"></p>
+<button id="addTraining" type="button">＋ 능력치 추가</button>
+<label>훈련 메모 (선택)<textarea id="trainingMemo" maxlength="600" placeholder="아직 확인하지 못한 내용"></textarea></label>
+<template id="trainingTemplate"><fieldset><legend>능력치</legend>
+<label>능력치 이름<input data-field="name" maxlength="36" placeholder="예: 골 결정력"></label>
+<div class="pair"><label>기존 적용<input data-field="applied" type="number" min="0" step="1"></label><label>추가 계획<input data-field="extra" type="number" min="0" step="1"></label></div>
+<div class="row"><output></output><button type="button" class="discard">항목 제거</button></div></fieldset></template>
+</details>
+<button type="button" id="next">다음 선수 →</button>
+</dialog></div>
+<p class="hint" id="moveHelp">공격 방향 ↑　선수를 누르면 이름과 포지션을 바꿀 수 있습니다. 끌어서 옮기면 놓은 자리의 포지션이 적용되고, 다른 선수 위에 놓으면 서로 바뀝니다. 모바일에서는 길게 누른 뒤 끌어 주세요. 방향키도 사용할 수 있습니다.</p>
 <details id="ocr" hidden inert style="display:none"><summary>스쿼드·전술 캡처 판독</summary>
 <p class="hint">PNG·JPG·WebP 한 장을 선택하세요. 판독을 누르면 이 PC의 Windows OCR에서만 처리합니다. 이미지는 저장하지 않습니다.</p>
 <label>캡처 이미지<input id="capture" type="file" accept="image/png,image/jpeg,image/webp"></label>
@@ -68,33 +98,7 @@
 </div></details>
 </div>
 <div class="notes">
-<div class="playerBar"><h2 id="playerHeading">선수 편집</h2>
-<button type="button" id="next">다음 선수 →</button></div>
-<p id="playerError" role="alert"></p>
-<div class="pair identity"><label>선수 이름<input id="name" maxlength="48" placeholder="필수"></label>
-<input type="hidden" id="season" maxlength="32">
-<label>포지션<select id="position"></select></label></div>
-<div class="pair"><label>공격 참여도<select id="attack"></select></label><label>수비 참여도<select id="defense"></select></label></div>
-
-<details><summary>개인전술 및 메모</summary>
-<label>공식 개인전술 코드<select id="code" disabled></select></label>
-<p class="hint" id="codeState"></p>
-<label>개인 지시 메모 · 코드와 내용<textarea id="orders" maxlength="600" placeholder="현재 적용한 지시를 입력하세요."></textarea></label>
-</details>
-<details id="trainingPanel"><summary>강화 및 집중훈련</summary>
-<div class="pair"><label>강화 단계<input id="level" type="number" min="1" max="99"></label><label>전체 선발 규칙<select id="rule"></select></label>
-</div>
-<a id="official" hidden target="_blank" rel="noopener" href="#">집중훈련 적용 공지 ↗</a>
-<p class="hint">현재 적용된 증가량과 추가할 양을 나눠 적으세요. 기존 훈련이 없으면 0, 모르면 빈칸으로 둡니다. 능력치 이름은 직접 입력합니다.</p>
-<div id="trainingRows"></div>
-<p id="trainingState" tabindex="-1" role="status"></p>
-<button id="addTraining" type="button">＋ 능력치 추가</button>
-<label>훈련 메모 (선택)<textarea id="trainingMemo" maxlength="600" placeholder="아직 확인하지 못한 내용"></textarea></label>
-<template id="trainingTemplate"><fieldset><legend>능력치</legend>
-<label>능력치 이름<input data-field="name" maxlength="36" placeholder="예: 골 결정력"></label>
-<div class="pair"><label>기존 적용<input data-field="applied" type="number" min="0" step="1"></label><label>추가 계획<input data-field="extra" type="number" min="0" step="1"></label></div>
-<div class="row"><output></output><button type="button" class="discard">항목 제거</button></div></fieldset></template>
-</details>
+<h2>전술 저장</h2>
 <details><summary>팀 전술</summary>
 <label>수비 스타일·폭·깊이<textarea id="back" maxlength="600"></textarea></label>
 <label>공격 전개·기회 만들기<textarea id="front" maxlength="600"></textarea></label>

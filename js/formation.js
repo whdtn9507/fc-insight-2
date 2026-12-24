@@ -32,13 +32,15 @@ export function arrange(players,key){
 // 편집기의 5×7 칸에 적용하는 기본값이다. 공식 게임 좌표가 아니며 기존 배치의 역할을 우선한다.
 const zones=[
   'LW LS ST RS RW',
-  'LW LF CAM RF RW',
-  'LAM LCM CAM RCM RAM',
+  'LAM LF CAM RF RAM',
+  'LM LCM CM RCM RM',
   'LM LDM CDM RDM RM',
   'LWB LDM CDM RDM RWB',
   'LB LCB CB RCB RB',
   'LB LCB GK RCB RB'
 ].join(' ').split(' ');
+// 칸 이름에 없는 포지션을 직접 고를 때 사용하는 자리다.
+const homes={CF:7,SW:27};
 export function roleMap(players){
   const map=zones.slice();
   for(const p of players)map[p.slot]=p.position;
@@ -56,4 +58,22 @@ export function planMove(players,index,slot,map){
   if(source.position==='GK'&&slot<30)return null;
   const position=source.position==='GK'?'GK':map[slot]==='GK'?'CB':map[slot];
   return [{index,slot,position}];
+}
+
+// 선택한 포지션의 자리로 옮긴다. 이미 맡은 선수가 있거나 자리가 차 있으면 두 선수를 교환한다.
+export function planPosition(players,index,position,map){
+  const source=players[index];
+  if(!source||source.position===position)return null;
+  const gap=slot=>Math.abs(source.slot%5-slot%5)+Math.abs(Math.floor(source.slot/5)-Math.floor(slot/5));
+  const near=slots=>slots.sort((a,b)=>gap(a)-gap(b)||a-b)[0];
+  const holder=near(players.filter(p=>p.position===position).map(p=>p.slot));
+  if(holder!==undefined)return planMove(players,index,holder,map);
+  // 맡을 선수 없이 골키퍼 자리를 비울 수 없다.
+  if(source.position==='GK')return null;
+  const slots=zones.map((_,slot)=>slot).filter(slot=>zones[slot]===position||map[slot]===position||homes[position]===slot);
+  const free=near(slots.filter(slot=>slot===source.slot||!players.some(p=>p.slot===slot)));
+  if(free!==undefined)return [{index,slot:free,position}];
+  const slot=near(slots.filter(slot=>!players.some(p=>p.slot===slot&&p.position==='GK')));
+  if(slot===undefined)return null;
+  return [{index,slot,position},{index:players.findIndex(p=>p.slot===slot),slot:source.slot,position:source.position}];
 }
