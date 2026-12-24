@@ -1,6 +1,6 @@
 // formations.mjs | formation.js의 모든 프리셋 전환을 검증한다. 기존 선발 데이터 불변 확인.
 import assert from 'node:assert/strict';
-import {formations,arrange,identify,roleMap,planMove} from '../web/js/formation.js';
+import {formations,arrange,identify,roleMap,planMove,planPosition} from '../web/js/formation.js';
 import {positions} from '../web/js/lineup.js';
 for(const [from,layout] of Object.entries(formations)){
   const original=layout.map((p,i)=>({...p,name:'QA'+i,orders:'기존 지시'}));
@@ -38,3 +38,26 @@ for(const layout of Object.values(formations)){
   }
 }
 console.log('PASS',count,'drop targets');
+
+// 측면 선수를 한 줄씩 내리면 LAM·LM, RAM·RM 순서로 바뀐다.
+const wide=formations['4-2-2-2'],wideMap=roleMap(wide);
+for(const [from,slots,names] of [['LAM',[10,15],['LM','LM']],['RAM',[14,19],['RM','RM']]]){
+  const i=wide.findIndex(p=>p.position===from);
+  slots.forEach((slot,k)=>assert.equal(planMove(wide,i,slot,wideMap)[0].position,names[k]));
+}
+let picks=0;
+for(const layout of Object.values(formations)){
+  const map=roleMap(layout);
+  for(const [i,p] of layout.entries())for(const position of positions){
+    picks++;
+    const moves=planPosition(layout,i,position,map);
+    if(!moves){assert.ok(position===p.position||p.position==='GK');continue}
+    const next=structuredClone(layout);
+    for(const m of moves)Object.assign(next[m.index],{slot:m.slot,position:m.position});
+    assert.equal(next[i].position,position);
+    assert.equal(new Set(next.map(q=>q.slot)).size,11);
+    assert.equal(next.filter(q=>q.position==='GK').length,1);
+    assert.equal(new Set(next.map(q=>q.position)).size,11);
+  }
+}
+console.log('PASS',picks,'position picks');

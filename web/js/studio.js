@@ -6,7 +6,7 @@ const get=id=>document.getElementById(id);
 function formation(v){
   const slots=[1,3,5,9,16,18,25,26,28,29,32];
   const players=v?.players??squad.map(([position,name],i)=>({position,name,slot:slots[i]}));
-  get('squadTitle').textContent=v?v.squad+' · v'+v.number:'스페인 선발';
+  get('squadTitle').textContent=v?v.squad+' · v'+v.number:'스페인 스쿼드';
   get('squadMeta').textContent=v?'최근 저장 · '+v.label:'예시 전술 · 4–2–2–2';
   get('squadLink').href='tactics.html'+(v?'?id='+encodeURIComponent(v.id):'');
   get('formation').replaceChildren(...players.map(p=>{

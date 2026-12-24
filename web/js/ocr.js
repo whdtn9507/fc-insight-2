@@ -226,6 +226,7 @@ $('apply').onclick=()=>{
   }
   updateTarget();
   say('입력란에 반영했습니다. 내용을 확인한 뒤 직접 저장하세요.');
+  root.dispatchEvent(new CustomEvent('reveal-field',{detail:changes[0].node}));
   changes[0].node.focus();
 };
 $('dismiss').onclick=reset;

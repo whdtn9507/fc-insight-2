@@ -178,3 +178,6 @@ check 38건, knowledge, head, Chrome --skills 통과. 320·390·1440px에서 볼
 
 ### 2026-12-25 공유 이미지
 프로젝트 복사본과 임시 포트에서 실행. node tests/check.mjs, head와 단위 검사 7종, 격리 Chrome --v2 --final --analysis --region --ocr, --skills, --growth, --profile, --coach, --contracts 0·3·7, 로컬 --pages 통과. 공개본 9개 화면의 이미지 주소와 크기 1200×630을 확인했습니다. 카카오톡 등 실제 서비스의 미리보기는 미검증입니다.
+
+### 2026-12-25 스쿼드 편집창
+프로젝트 복사본과 임시 포트에서 실행. node tests/check.mjs, head, 단위 검사 7종(포지션 직접 선택 2,156건 포함), 격리 Chrome --v2 --final --analysis --region --ocr, --skills, --growth, --profile, --coach, --contracts 0·3·7, 로컬 --pages 통과. 320·390·820·1024·1440px에서 편집창이 선택한 선수를 가리지 않고 가로 넘침이 없음을 확인했습니다. 실제 휴대폰과 화면 자판은 미검증입니다.

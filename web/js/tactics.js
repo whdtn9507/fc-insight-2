@@ -6,7 +6,7 @@ import {versions,versionName} from './storage.js';
 import {trainingEditor} from './training.js';
 import {checkPlayer,ruleFor} from './rules.js';
 const $=id=>document.getElementById(id);
-import {formations,identify,arrange,roleMap,planMove} from './formation.js';
+import {formations,identify,arrange,roleMap,planMove,planPosition} from './formation.js';
 const preset=$('formationSelect');
 for(const key of Object.keys(formations))preset.add(new Option(key,key));
 function syncFormation(){
@@ -58,24 +58,80 @@ function paint(){
     const name=document.createElement('span');
     name.textContent=p.name||'선수 '+(i+1);
     button.append(name);
+    button.setAttribute('aria-haspopup','dialog');
     button.onclick=()=>select(i,true);
     $('pitch').append(button);
   });
   $('count').textContent=players.filter(p=>p.name.trim()).length+' / 11명';
+  if(panel.open)placePanel();
 }
+// 선수 편집창. 넓은 화면은 선택한 선수 옆, 좁은 화면은 CSS로 화면 아래에 놓는다.
+const panel=$('playerPanel'),narrow=matchMedia('(max-width:800px)');
+function placePanel(){
+  panel.style.left=panel.style.top='';
+  const chip=$('pitch').querySelectorAll('button')[selected],board=panel.parentElement;
+  if(narrow.matches){
+    // 화면 아래 편집창이 선택한 선수를 가리면 그만큼 올린다.
+    const hidden=chip.getBoundingClientRect().bottom+10-panel.getBoundingClientRect().top;
+    if(hidden>0)scrollBy({top:hidden,behavior:'instant'});
+    return;
+  }
+  const right=chip.offsetLeft+chip.offsetWidth+12,left=chip.offsetLeft-panel.offsetWidth-12;
+  const edge=document.documentElement.clientWidth-board.getBoundingClientRect().left-12;
+  panel.style.left=Math.max(0,right+panel.offsetWidth<=edge?right:left)+'px';
+  panel.style.top=Math.max(0,Math.min(chip.offsetTop-12,board.offsetHeight-panel.offsetHeight))+'px';
+}
+function openPanel(){
+  if(!panel.open)panel.show();
+  placePanel();
+}
+function closePanel(focus=false){
+  if(!panel.open)return;
+  panel.close();
+  if(focus)$('pitch').querySelectorAll('button')[selected].focus({preventScroll:true});
+}
+$('closePlayer').onclick=()=>closePanel(true);
+panel.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();closePanel(true)}
+  // 이름을 입력하고 Enter를 누르면 저장하지 않고 다음 선수로 넘어간다.
+  if(e.key==='Enter'&&e.target.tagName==='INPUT'){
+    e.preventDefault();
+    if(e.target.id==='name'&&!e.isComposing)$('next').click();
+  }
+});
+panel.addEventListener('toggle',()=>{if(panel.open)placePanel()},true);
+// 창 밖을 누르면 닫는다. 그때 누른 빈칸으로 선수가 옮겨가지 않게 dismissed로 구분한다.
+let dismissed=false;
+document.addEventListener('pointerdown',e=>{
+  dismissed=panel.open&&!panel.contains(e.target)&&!e.target.closest('#pitch button');
+  if(dismissed)closePanel();
+},true);
+addEventListener('resize',()=>{if(panel.open)placePanel()});
+// 휴대폰 자판이 화면 아래 편집창을 가리지 않게 한다.
+window.visualViewport?.addEventListener('resize',()=>{
+  const view=window.visualViewport;
+  panel.style.setProperty('--keyboard',Math.max(0,innerHeight-view.height-view.offsetTop)+'px');
+  if(panel.open)placePanel();
+});
 function select(i,focus=false){
   $('playerError').textContent='';
   selected=i;
   const p=players[i];
   for(const key of [...fields,'position'])$(key).value=p[key];
-  $('playerHeading').textContent='선수 편집 · '+(i+1)+' / 11';
+  const heading='선수 편집 · '+(i+1)+' / 11';
+  if($('playerHeading').textContent!==heading)$('playerHeading').textContent=heading;
   paint();
   training.render();
-  if(focus)$('name').focus();
+  if(focus){
+    openPanel();
+    // 이름이 있으면 휴대폰 자판을 바로 띄우지 않는다.
+    (p.name.trim()?$('playerHeading'):$('name')).focus({preventScroll:true});
+  }
 }
 let tracker;
 function load(v){
   tracker?.reset();
+  closePanel();
   base=v;
   $('rule').value=ruleFor(v?.ruleId).id;
   players=v?structuredClone(v.players):formations['4-2-2-2'].map(({position,slot})=>({
@@ -115,8 +171,12 @@ function movePlayer(index,slot){
     if(slot!=null&&slot!==players[index].slot)$('formationInfo').textContent='골키퍼는 마지막 줄로 이동하거나 다른 선수와 교환하세요.';
     return;
   }
+  if(commitMoves(index,moves))pitch.querySelectorAll('button')[index].focus({preventScroll:true});
+}
+// 끌어 옮기기와 포지션 직접 선택이 같은 규칙으로 반영되게 한다.
+function commitMoves(index,moves){
   const changed=moves.filter(m=>players[m.index].position!==m.position);
-  if(changed.some(m=>players[m.index].verifiedCode)&&!confirm('포지션이 변경되는 선수의 기존 공식 지시 코드를 해제할까요? 메모는 유지됩니다.'))return;
+  if(changed.some(m=>players[m.index].verifiedCode)&&!confirm('포지션이 변경되는 선수의 기존 공식 지시 코드를 해제할까요? 메모는 유지됩니다.'))return false;
   const note=changed.some(m=>players[m.index].orders?.trim());
   const summary=moves.map(({index,position})=>{
     const p=players[index];
@@ -130,8 +190,8 @@ function movePlayer(index,slot){
   }
   dirty=true;
   select(index);
-  pitch.querySelectorAll('button')[index].focus({preventScroll:true});
   $('formationInfo').textContent=summary.join(' / ')+(note?' · 기존 지시 메모는 유지했습니다. 호환성을 확인하세요.':'');
+  return true;
 }
 function targetSlot(x,y){
   const rect=pitch.getBoundingClientRect(),style=getComputedStyle(pitch);
@@ -191,6 +251,7 @@ pitch.addEventListener('pointermove',e=>{
   ignoreClick=true;
   const {button,marker}=drag;
   if(!marker.isConnected){
+    closePanel();
     pitch.append(marker);pitch.classList.add('dragging');button.classList.add('moving');
   }
   button.style.transform='translate('+dx+'px,'+dy+'px)';
@@ -218,7 +279,7 @@ pitch.addEventListener('pointerup',e=>{
 });
 pitch.addEventListener('click',e=>{
   if(ignoreClick&&e.detail){e.stopImmediatePropagation();e.preventDefault();return}
-  if(e.target===pitch&&e.detail)movePlayer(selected,targetSlot(e.clientX,e.clientY));
+  if(e.target===pitch&&e.detail&&!dismissed)movePlayer(selected,targetSlot(e.clientX,e.clientY));
 },true);
 pitch.addEventListener('keydown',e=>{
   if(e.key==='Escape'){cancelDrag();return}
@@ -234,19 +295,20 @@ for(const type of ['pointercancel','lostpointercapture'])pitch.addEventListener(
 window.addEventListener('blur',cancelDrag);
 
 $('position').onchange=()=>{
-  const p=players[selected];
-  if((p.orders.trim()||p.verifiedCode)&&!confirm('포지션이 바뀌면 기존 지시의 호환성을 알 수 없습니다. 지시를 지우고 변경할까요?')){
+  const p=players[selected],moves=planPosition(players,selected,$('position').value,roles);
+  $('playerError').textContent='';
+  if(!moves||!commitMoves(selected,moves)){
     $('position').value=p.position;
-    return;
+    if(!moves)$('playerError').textContent='골키퍼를 바꾸려면 새 골키퍼가 될 선수의 포지션을 GK로 선택하세요.';
   }
-  p.orders=$('orders').value='';
-  p.position=$('position').value;
-  roles[p.slot]=p.position;
-  p.verifiedCode='';
-  training.render();
-  dirty=true;
-  paint();
 };
+// 캡처에서 반영한 값이 편집창 안에 있으면 확인할 수 있게 연다.
+$('ocr').addEventListener('reveal-field',e=>{
+  if(!panel.contains(e.detail))return;
+  openPanel();
+  const section=e.detail.closest('details');
+  if(section)section.open=true;
+});
 for(const key of team)$(key).oninput=()=>{dirty=true};
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};
 function options(){
@@ -254,8 +316,9 @@ function options(){
   for(const v of rows)$('versions').add(new Option(versionName(v),v.id));
 }
 $('editor').addEventListener('invalid',e=>{
-  const panel=e.target.closest('details');
-  if(panel)panel.open=true;
+  if(panel.contains(e.target))openPanel();
+  const section=e.target.closest('details');
+  if(section)section.open=true;
 },true);
 $('editor').onsubmit=async e=>{
   e.preventDefault();
@@ -265,13 +328,13 @@ $('editor').onsubmit=async e=>{
   const missing=players.findIndex(p=>!p.name.trim());
   if(missing!==-1){select(missing,true);$('playerError').textContent='선발 11명의 이름을 입력하세요.';return}
   const invalid=players.findIndex(p=>p.level!==''&&(!Number.isInteger(+p.level)||+p.level<1||+p.level>99));
-  if(invalid!==-1){select(invalid);$('trainingPanel').open=true;$('level').focus();$('playerError').textContent='강화 단계를 확인하세요.';return}
+  if(invalid!==-1){select(invalid,true);$('trainingPanel').open=true;$('level').focus();$('playerError').textContent='강화 단계를 확인하세요.';return}
   if(players.filter(p=>p.position==='GK').length!==1){
     report('GK는 정확히 한 명이어야 합니다.');return;
   }
   const rule=ruleFor($('rule').value);
   const bad=players.findIndex(p=>checkPlayer(p,rule).error);
-  if(bad!==-1){select(bad);$('trainingPanel').open=true;$('trainingState').focus();return}
+  if(bad!==-1){select(bad,true);$('trainingPanel').open=true;$('trainingState').focus();return}
   const snapshot={ruleId:rule.id,players:structuredClone(players),squadId:base?.squadId??crypto.randomUUID(),parentId:base?.id??null};
   for(const key of team)snapshot[key]=$(key).value.trim();
   document.querySelector('main').inert=true;

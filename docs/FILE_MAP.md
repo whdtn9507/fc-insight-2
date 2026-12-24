@@ -220,3 +220,6 @@ web/skills.html의 인라인 SVG가 본체·스틱·버튼·FI 심벌을 그린�
 
 ### 2026-12-25 공유 이미지
 web/share.png — 링크 공유용 1200×630 이미지. docs/share/share.html과 share.css — 이미지 원본이며 배포하지 않습니다. pages.mjs가 이미지를 복사하고 공개본 9개 화면에 주소를 넣습니다.
+
+### 2026-12-25 스쿼드 편집창
+web/tactics.html의 #playerPanel — 전술판에서 여는 선수 편집창. web/js/tactics.js의 openPanel·placePanel·closePanel이 표시와 위치를, commitMoves가 이동 반영을 맡습니다. web/js/formation.js의 planPosition — 선택한 포지션의 자리 계산. web/css/tactics.css — 편집창 배치.

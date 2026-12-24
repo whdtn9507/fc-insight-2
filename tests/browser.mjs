@@ -282,9 +282,16 @@ try{
  await check('!document.querySelector("#remove").hidden');
  await visit('tactics.html',390);
  await check('document.querySelectorAll("#pitch button").length===11');
- await check('document.querySelectorAll(".notes details:not([open])").length===3&&document.querySelector("#name").offsetWidth>0');
- await ev('document.querySelector("#next").click()');
- await check('document.activeElement.id==="name"&&document.querySelector("#playerHeading").textContent.includes("2 / 11")');
+ await check('document.querySelectorAll("#playerPanel details:not([open])").length===2&&!document.querySelector("#playerPanel").open');
+ // 가장 아래 선수도 휴대폰 편집창에 가려지지 않아야 한다.
+ await ev('document.querySelectorAll("#pitch button")[10].click()');
+ await check('document.querySelectorAll("#pitch button")[10].getBoundingClientRect().bottom<=document.querySelector("#playerPanel").getBoundingClientRect().top');
+ await ev('document.querySelector("#pitch button").click();document.querySelector("#next").click()');
+ await check('document.querySelector("#playerPanel").open&&document.activeElement.id==="name"&&document.querySelector("#playerHeading").textContent.includes("2 / 11")');
+ await ev('document.querySelector("#name").dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true,cancelable:true}))');
+ await check('document.querySelector("#playerHeading").textContent.includes("3 / 11")&&!document.querySelector("#feedback").textContent');
+ await ev('document.querySelector("#name").dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}))');
+ await check('!document.querySelector("#playerPanel").open&&document.activeElement===document.querySelectorAll("#pitch button")[2]');
  await ev('document.querySelector("#pitch button").click()');
  await ev(`window.setField=(id,value)=>{const n=document.getElementById(id);n.value=value;n.dispatchEvent(new Event('input'));n.dispatchEvent(new Event('change'))};
  setField('squad','스페인');setField('label','기본');setField('front','측면');
@@ -292,9 +299,16 @@ try{
  await check('document.querySelector("#playerError").textContent.includes("11명")');
  await ev(`for(let i=0;i<11;i++){
  document.querySelectorAll('#pitch button')[i].click();setField('name',i===3?'니코':'선수'+i)}
- setField('position','CB');document.querySelector('#save').click()`);
- await check('document.querySelector("#feedback").textContent.includes("GK")');
- await ev(`setField('position','GK');document.querySelectorAll('#pitch button')[3].click();
+ setField('position','CB')`);
+ await check('document.querySelector("#playerError").textContent.includes("GK")&&document.querySelector("#position").value==="GK"');
+ // 포지션을 고르면 그 자리로 이동하고, 이미 맡은 선수가 있으면 서로 바뀐다.
+ await ev("document.querySelectorAll('#pitch button')[3].click();setField('position','RM')");
+ await check("document.querySelectorAll('#pitch button')[3].dataset.slot==='14'&&document.querySelectorAll('#pitch button')[3].textContent.startsWith('RM')");
+ await ev("setField('position','LAM')");
+ await check("document.querySelectorAll('#pitch button')[3].dataset.slot==='5'&&document.querySelectorAll('#pitch button')[2].textContent.startsWith('RM')");
+ await ev("setField('position','RM');setField('position','RAM')");
+ await check("document.querySelectorAll('#pitch button')[3].dataset.slot==='9'&&document.querySelectorAll('#pitch button')[2].dataset.slot==='5'&&document.getElementById('formationSelect').value==='4-2-2-2'");
+ await ev(`document.querySelector('#closePlayer').click();
  document.getElementById('pitch').scrollIntoView({block:'center'});`);
  const points=await ev(`[...document.querySelectorAll('#pitch button')].map(b=>{const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})`);
  async function dragTo(target){
@@ -339,7 +353,7 @@ try{
  await ev('document.querySelectorAll("#pitch button")[3].click()');
  await check('document.querySelectorAll("#pitch button")[3].dataset.slot==="5"&&document.querySelector("#orders").value==="SC2"');
  await ev('setTimeout(()=>{const p=document.querySelector("#position");p.value="RW";p.dispatchEvent(new Event("change"))},10)');
- await check('document.querySelector("#orders").value===""&&document.querySelector("#position").value==="RW"');
+ await check('document.querySelector("#orders").value==="SC2"&&document.querySelector("#position").value==="RW"&&document.querySelectorAll("#pitch button")[3].dataset.slot==="4"');
  await ev('document.querySelector("#front").value="중앙";document.querySelector("#save").click()');
  await check('document.querySelector("#feedback").textContent.includes("v2 저장")');
  await visit('review.html',1440);

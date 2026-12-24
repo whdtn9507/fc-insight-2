@@ -187,3 +187,6 @@ web/skills.html, web/css/skills.css, web/js/{skills,keymap,keyboard-tricks}.js �
 
 ### 2026-12-25 공유 이미지
 링크 공유 이미지를 추가했습니다. 홈의 로고, 문구, 4-2-3-1 예시 배치를 사용하며 경기 영상과 선수 정보는 넣지 않았습니다. .gitignore에 web/share.png 예외를 추가하고 pages.mjs와 tests/head.mjs를 수정했습니다. 파일 삭제·이동 없음.
+
+### 2026-12-25 스쿼드 편집창
+내 전술의 선발 배치를 스쿼드로 바꾸고 오른쪽 선수 편집 영역을 전술판 위 편집창으로 옮겼습니다. 참여도·지시·강화·훈련 입력은 편집창 안에 유지합니다. LCM·RCM 줄의 양 끝이 LAM·RAM으로 표시되던 문제를 LM·RM으로 고치고, 그 줄의 가운데는 CM, 위 줄의 양 끝은 LAM·RAM으로 맞췄습니다. 포지션을 직접 고르면 해당 자리로 이동하거나 맡은 선수와 교환하며, 개인 지시 메모는 지우지 않습니다. web/{tactics,dashboard,index}.html, web/js/{tactics,formation,ocr,studio}.js, web/css/tactics.css, tests/{formations,browser}.mjs 수정. 파일 삭제·이동 없음.

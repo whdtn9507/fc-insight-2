@@ -157,3 +157,6 @@ reviews.context는 선택 사항입니다. observations에 상황·행동·반�
 ### 2026-12-23 FC INSIGHT 패드 조작도
 
 기존 keymap.js의 data-pad와 lit 연결을 유지한다. 새 조작도는 표시 전용이며 별도 이미지 요청이나 데이터 저장은 없다.
+
+### 2026-12-25 스쿼드 편집창
+선수 누르기 → 편집창 → 이름은 바로 반영, 포지션은 planPosition → commitMoves → 전술판. 끌어 옮기기는 planMove → commitMoves로 같은 반영 경로를 씁니다. 저장 형식, DB와 백업 버전은 그대로이며 저장한 배치는 바뀌지 않습니다.
