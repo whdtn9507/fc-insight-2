@@ -190,3 +190,6 @@ web/skills.html, web/css/skills.css, web/js/{skills,keymap,keyboard-tricks}.js �
 
 ### 2026-12-25 스쿼드 편집창
 내 전술의 선발 배치를 스쿼드로 바꾸고 오른쪽 선수 편집 영역을 전술판 위 편집창으로 옮겼습니다. 참여도·지시·강화·훈련 입력은 편집창 안에 유지합니다. LCM·RCM 줄의 양 끝이 LAM·RAM으로 표시되던 문제를 LM·RM으로 고치고, 그 줄의 가운데는 CM, 위 줄의 양 끝은 LAM·RAM으로 맞췄습니다. 포지션을 직접 고르면 해당 자리로 이동하거나 맡은 선수와 교환하며, 개인 지시 메모는 지우지 않습니다. web/{tactics,dashboard,index}.html, web/js/{tactics,formation,ocr,studio}.js, web/css/tactics.css, tests/{formations,browser}.mjs 수정. 파일 삭제·이동 없음.
+
+### 2026-12-25 평면형 전술판
+내 전술의 전술판을 홈과 같은 디자인으로 바꿨습니다. 끌어 옮기기 정확도와 가독성을 위해 기울이지 않았습니다. 전술판에는 포지션만 표시하고 선수 이름은 편집창, 마우스 도움말, 화면 낭독용 이름으로 확인합니다. web/tactics.html, web/js/tactics.js, web/css/{tactics,studio}.css, tests/browser.mjs 수정. 저장 형식 변경과 파일 삭제·이동 없음.

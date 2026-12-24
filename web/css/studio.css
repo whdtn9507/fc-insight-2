@@ -27,7 +27,6 @@ legend,#merge legend,#merge button[aria-pressed=true]{background:var(--mint);col
 #merge .priority,#mergeStatus,#ocrMessage,td:last-child,#versionTotals td:before{color:var(--mint)}
 #merge .priority[data-level="1"]{color:var(--loss)}
 #trainingState.issue,main button.delete,main button.discard{color:#ff9b94}
-#pitch button[aria-pressed=true]{background:#b0f7cc;color:#10281e;box-shadow:0 0 0 3px #12261e}
 th,td,.entry,.line,section,#trials article{border-color:var(--line)}
 .transport input,.range input{accent-color:var(--mint)}
 .intro{padding:32px 0}.intro h1,.studioTitle h1{position:static;font:750 clamp(32px,3vw,46px)/1.2 Pretendard,sans-serif;letter-spacing:-.05em;margin:6px 0}

@@ -223,3 +223,6 @@ web/share.png — 링크 공유용 1200×630 이미지. docs/share/share.html과
 
 ### 2026-12-25 스쿼드 편집창
 web/tactics.html의 #playerPanel — 전술판에서 여는 선수 편집창. web/js/tactics.js의 openPanel·placePanel·closePanel이 표시와 위치를, commitMoves가 이동 반영을 맡습니다. web/js/formation.js의 planPosition — 선택한 포지션의 자리 계산. web/css/tactics.css — 편집창 배치.
+
+### 2026-12-25 평면형 전술판
+web/tactics.html의 .board SVG — 경기장 선. web/css/tactics.css — 홈과 같은 색의 원형 선수와 골키퍼·선택 표시. web/css/studio.css에 따로 있던 선택 색은 제거했습니다.

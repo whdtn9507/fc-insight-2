@@ -282,6 +282,8 @@ try{
  await check('!document.querySelector("#remove").hidden');
  await visit('tactics.html',390);
  await check('document.querySelectorAll("#pitch button").length===11');
+ // 전술판에는 포지션만 보이고 이름은 aria-label로 알린다.
+ await check('[...document.querySelectorAll("#pitch button")].every(b=>/^[A-Z]+$/.test(b.textContent)&&b.ariaLabel.startsWith(b.textContent+" · "))');
  await check('document.querySelectorAll("#playerPanel details:not([open])").length===2&&!document.querySelector("#playerPanel").open');
  // 가장 아래 선수도 휴대폰 편집창에 가려지지 않아야 한다.
  await ev('document.querySelectorAll("#pitch button")[10].click()');

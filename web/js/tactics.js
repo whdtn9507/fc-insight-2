@@ -50,14 +50,15 @@ function paint(){
     const button=document.createElement('button');
     button.type='button';
     button.dataset.index=i;button.dataset.slot=p.slot;
+    button.classList.toggle('gk',p.position==='GK');
     button.setAttribute('aria-describedby','moveHelp');
     button.style.gridRow=Math.floor(p.slot/5)+1;
     button.style.gridColumn=p.slot%5+1;
     button.setAttribute('aria-pressed',String(i===selected));
     button.textContent=p.position;
-    const name=document.createElement('span');
-    name.textContent=p.name||'선수 '+(i+1);
-    button.append(name);
+    // 이름은 화면에 쓰지 않고 화면 낭독과 마우스 도움말로만 알려 준다.
+    const label=p.position+' · '+(p.name.trim()||'이름 미입력');
+    button.setAttribute('aria-label',label);button.title=label;
     button.setAttribute('aria-haspopup','dialog');
     button.onclick=()=>select(i,true);
     $('pitch').append(button);
@@ -76,10 +77,11 @@ function placePanel(){
     if(hidden>0)scrollBy({top:hidden,behavior:'instant'});
     return;
   }
-  const right=chip.offsetLeft+chip.offsetWidth+12,left=chip.offsetLeft-panel.offsetWidth-12;
+  const x=pitch.offsetLeft+chip.offsetLeft,y=pitch.offsetTop+chip.offsetTop;
+  const right=x+chip.offsetWidth+16,left=x-panel.offsetWidth-16;
   const edge=document.documentElement.clientWidth-board.getBoundingClientRect().left-12;
   panel.style.left=Math.max(0,right+panel.offsetWidth<=edge?right:left)+'px';
-  panel.style.top=Math.max(0,Math.min(chip.offsetTop-12,board.offsetHeight-panel.offsetHeight))+'px';
+  panel.style.top=Math.max(0,Math.min(y-12,board.offsetHeight-panel.offsetHeight))+'px';
 }
 function openPanel(){
   if(!panel.open)panel.show();
