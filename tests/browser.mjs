@@ -282,7 +282,7 @@ try{
  await check('!document.querySelector("#remove").hidden');
  await visit('tactics.html',390);
  await check('document.querySelectorAll("#pitch button").length===11');
- // 전술판에는 포지션만 보이고 이름은 aria-label로 알린다.
+ // 이름을 넣기 전에는 포지션만 보인다.
  await check('[...document.querySelectorAll("#pitch button")].every(b=>/^[A-Z]+$/.test(b.textContent)&&b.ariaLabel.startsWith(b.textContent+" · "))');
  await check('document.querySelectorAll("#playerPanel details:not([open])").length===2&&!document.querySelector("#playerPanel").open');
  // 가장 아래 선수도 휴대폰 편집창에 가려지지 않아야 한다.
@@ -295,6 +295,11 @@ try{
  await ev('document.querySelector("#name").dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}))');
  await check('!document.querySelector("#playerPanel").open&&document.activeElement===document.querySelectorAll("#pitch button")[2]');
  await ev('document.querySelector("#pitch button").click()');
+ // 이름을 넣으면 해당 선수 아래에만 이름이 나오고 편집창에서 바로 확인된다. 지우면 사라진다.
+ await ev('{const n=document.getElementById("name");n.value="음바페";n.dispatchEvent(new Event("input"))}');
+ await check('document.querySelectorAll("#pitch button span").length===1&&document.querySelector("#pitch button span").textContent==="음바페"&&document.querySelector("#nameState").textContent.startsWith("✓ 음바페 추가됨 (1/11명)")');
+ await ev('{const n=document.getElementById("name");n.value="";n.dispatchEvent(new Event("input"))}');
+ await check('!document.querySelector("#pitch button span")&&!document.querySelector("#nameState").classList.contains("done")');
  await ev(`window.setField=(id,value)=>{const n=document.getElementById(id);n.value=value;n.dispatchEvent(new Event('input'));n.dispatchEvent(new Event('change'))};
  setField('squad','스페인');setField('label','기본');setField('front','측면');
  document.querySelector('#save').click()`);
@@ -354,6 +359,7 @@ try{
  await visit('tactics.html?id='+first,1440);
  await check('document.querySelector("#squad").value==="스페인"');
  await ev('document.querySelectorAll("#pitch button")[3].click()');
+ await check('document.querySelectorAll("#pitch button span").length===11&&document.querySelector("#nameState").textContent.includes("저장된 이름 (11/11명)")');
  await check('document.querySelectorAll("#pitch button")[3].dataset.slot==="5"&&document.querySelector("#orders").value==="SC2"');
  await ev('setTimeout(()=>{const p=document.querySelector("#position");p.value="RW";p.dispatchEvent(new Event("change"))},10)');
  await check('document.querySelector("#orders").value==="SC2"&&document.querySelector("#position").value==="RW"&&document.querySelectorAll("#pitch button")[3].dataset.slot==="4"');

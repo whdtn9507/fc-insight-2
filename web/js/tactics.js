@@ -60,14 +60,25 @@ function paint(){
     button.style.gridColumn=p.slot%5+1;
     button.setAttribute('aria-pressed',String(i===selected));
     button.textContent=p.position;
-    // 이름은 화면에 쓰지 않고 화면 낭독과 마우스 도움말로만 알려 준다.
+    // 입력한 이름만 원 아래에 보여 준다. 길면 줄이고 전체 이름은 도움말과 편집창에서 확인한다.
     const label=p.position+' · '+(p.name.trim()||'이름 미입력');
+    if(p.name.trim()){
+      const name=document.createElement('span');
+      name.textContent=p.name.trim();
+      button.append(name);
+    }
     button.setAttribute('aria-label',label);button.title=label;
     button.setAttribute('aria-haspopup','dialog');
     button.onclick=()=>select(i,true);
     $('pitch').append(button);
   });
-  $('count').textContent=players.filter(p=>p.name.trim()).length+' / 11명';
+  const filled=players.filter(p=>p.name.trim()).length,name=players[selected].name.trim();
+  $('count').textContent=filled+' / 11명';
+  // 편집본에 들어간 것과 저장한 것을 구분해 알린다.
+  const stored=name&&base?.players[selected].name.trim()===name;
+  $('nameState').classList.toggle('done',!!name);
+  $('nameState').textContent=!name?'이름을 입력하면 전술판의 선수 아래에 표시됩니다.':
+    '✓ '+name+(stored?' · 저장된 이름':' 추가됨')+' ('+filled+'/11명)'+(stored?'':' · 다 넣은 뒤 새 버전 저장을 눌러 주세요.');
   if(panel.open)placePanel();
 }
 // 선수 편집창. 넓은 화면은 선택한 선수 옆, 좁은 화면은 CSS로 화면 아래에 놓는다.
@@ -77,7 +88,7 @@ function placePanel(){
   const chip=$('pitch').querySelectorAll('button')[selected],board=panel.parentElement;
   if(narrow.matches){
     // 화면 아래 편집창이 선택한 선수를 가리면 그만큼 올린다.
-    const hidden=chip.getBoundingClientRect().bottom+10-panel.getBoundingClientRect().top;
+    const hidden=chip.getBoundingClientRect().bottom+40-panel.getBoundingClientRect().top;
     if(hidden>0)scrollBy({top:hidden,behavior:'instant'});
     return;
   }

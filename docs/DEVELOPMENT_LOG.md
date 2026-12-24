@@ -199,3 +199,9 @@ web/skills.html, web/css/skills.css, web/js/{skills,keymap,keyboard-tricks}.js �
 
 ### 2026-12-25 팀 전술 막대
 팀 전술 글 입력을 게임 화면과 같은 눈금 막대로 바꾸고 기존 글 칸은 「글로 직접 입력」 안에 유지했습니다. 수비 스타일·빌드업 플레이·기회 만들기는 선택 목록입니다. web/js/{team-tactics,tactics,combined}.js, web/tactics.html, web/css/tactics.css, server.mjs, tests/{team,browser,check}.mjs 수정·추가.
+
+### 2026-12-25 전술판 이름 표시
+이름을 입력해도 추가됐는지 알 수 없다는 의견에 따라, 입력한 선수 이름을 원 아래에 다시 표시하고 편집창에 「추가됨 (n/11명)」 또는 「저장된 이름」 안내를 넣었습니다. 이름이 없는 선수는 포지션만 보입니다. web/tactics.html, web/js/tactics.js, web/css/tactics.css, tests/browser.mjs 수정. 저장 형식 변경 없음.
+
+### 2026-12-25 포지션과 이름 간격
+원과 이름 사이를 PC 13px, 휴대폰 12px로 넓히고 이름에 안쪽 여백과 어두운 배경을 넣었습니다. 위아래 선수와 겹치지 않도록 전술판 높이를 PC 664~760px, 휴대폰 546px로 늘렸습니다. web/css/tactics.css, web/js/tactics.js 수정.
