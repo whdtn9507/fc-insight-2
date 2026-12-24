@@ -4,7 +4,7 @@ import {setupLineup} from './lineup-view.js';
 import {positions} from './lineup.js';
 import {versions,versionName} from './storage.js';
 import {trainingEditor} from './training.js';
-import {checkPlayer,ruleFor} from './rules.js';
+import {checkPlayer,ruleFor,isLevel,maxLevel} from './rules.js';
 const $=id=>document.getElementById(id);
 import {formations,identify,arrange,roleMap,planMove,planPosition} from './formation.js';
 const preset=$('formationSelect');
@@ -41,6 +41,8 @@ for(const role of positions){
 for(const key of ['attack','defense']){
   for(const n of ['','1','2','3'])$(key).add(new Option(n||'미확인',n));
 }
+$('level').add(new Option('미확인',''));
+for(let n=1;n<=maxLevel;n++)$('level').add(new Option('+'+n,n));
 const training=trainingEditor(()=>players[selected],()=>{dirty=true});
 function paint(){
   cancelDrag();
@@ -119,6 +121,13 @@ function select(i,focus=false){
   $('playerError').textContent='';
   selected=i;
   const p=players[i];
+  // 예전에 저장한 범위 밖 강화 값은 지우지 않고 표시한다.
+  $('level').querySelector('[data-old]')?.remove();
+  if(p.level!==''&&!isLevel(p.level)){
+    const old=new Option('+'+p.level+' · 다시 선택',p.level);
+    old.dataset.old='';
+    $('level').add(old);
+  }
   for(const key of [...fields,'position'])$(key).value=p[key];
   const heading='선수 편집 · '+(i+1)+' / 11';
   if($('playerHeading').textContent!==heading)$('playerHeading').textContent=heading;
@@ -329,8 +338,8 @@ $('editor').onsubmit=async e=>{
   }
   const missing=players.findIndex(p=>!p.name.trim());
   if(missing!==-1){select(missing,true);$('playerError').textContent='선발 11명의 이름을 입력하세요.';return}
-  const invalid=players.findIndex(p=>p.level!==''&&(!Number.isInteger(+p.level)||+p.level<1||+p.level>99));
-  if(invalid!==-1){select(invalid,true);$('trainingPanel').open=true;$('level').focus();$('playerError').textContent='강화 단계를 확인하세요.';return}
+  const invalid=players.findIndex(p=>p.level!==''&&!isLevel(p.level));
+  if(invalid!==-1){select(invalid,true);$('trainingPanel').open=true;$('level').focus();$('playerError').textContent='강화 단계를 +1~+'+maxLevel+'에서 선택하세요.';return}
   if(players.filter(p=>p.position==='GK').length!==1){
     report('GK는 정확히 한 명이어야 합니다.');return;
   }

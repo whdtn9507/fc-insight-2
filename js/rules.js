@@ -5,6 +5,10 @@ export const rules=[
   {id:'2025-08-28.1',label:'2025.08.28 개편 기준',source,threshold:11,low:5,high:6,max:2,positions:{}},
   {id:'before-2025-08-28.1',label:'2025.08.28 개편 직전 기준',source,low:5,high:5,max:2,positions:{}}
 ];
+// 강화 단계는 +1~+13이다(사용자가 제공한 게임 내 강화 성공 확률 안내표, 2026-12-25 확인).
+// 이전 버전에서 저장한 범위 밖 값은 backup.js에서 계속 읽는다.
+export const maxLevel=13;
+export const isLevel=value=>/^[1-9]\d?$/.test(value)&&+value<=maxLevel;
 export const ruleFor=id=>rules.find(r=>r.id===id)??rules[0];
 
 // 완전한 공식 표만 허용 목록으로 사용한다. 누락된 포지션은 금지 판정도 하지 않는다.
