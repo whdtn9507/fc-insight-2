@@ -184,3 +184,6 @@ check 38건, knowledge, head, Chrome --skills 통과. 320·390·1440px에서 볼
 
 ### 2026-12-25 평면형 전술판
 프로젝트 복사본과 임시 포트에서 실행. node tests/check.mjs, head, 단위 검사 7종, 격리 Chrome --v2 --final --analysis --region --ocr, --skills, --growth, --profile, --coach, --contracts 0·3·7, 로컬 --pages(터치 이동 포함) 통과. 320·390·820·1024·1440px에서 선수 겹침과 전술판 이탈 0건, 원 크기 44px 이상을 확인했습니다. 실제 휴대폰은 미검증입니다.
+
+### 2026-12-25 강화 단계와 편집창 여백
+프로젝트 복사본에서 check, head, 단위 검사 7종, 격리 Chrome --v2 --final --analysis --region --ocr, --skills, --growth, --profile, --coach, --contracts 0·3·7, 로컬 --pages 통과. 320·390·820·1024·1440px 편집창 화면과 예전 범위 밖 값(20)의 표시·저장 차단을 확인했습니다. 실제 휴대폰은 미검증입니다.

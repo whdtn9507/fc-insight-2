@@ -1,4 +1,5 @@
 // lineup.js | 전술표 한 줄을 후보로 분리하고 현재 선발 칸과 대조한다. 추측·유사도·행 순서 매칭 금지.
+import {isLevel,maxLevel} from './rules.js';
 export const positions='GK LB LWB LCB CB RCB RB RWB LDM CDM RDM LM LCM CM RCM RM LAM CAM RAM LW LF LS CF ST RS RF RW SW'.split(' ');
 export const normalize=s=>s.normalize('NFKC').replace(/\s/g,'').toLowerCase();
 const roles=new RegExp('^('+positions.join('|')+')(?:\\s+|$)','i');
@@ -45,7 +46,7 @@ export function parseLine(raw){
   if(values.position)values.position=values.position.toUpperCase();
   if(values.level)values.level=values.level.replace(/\s*강$/,'');
   if(values.orders&&!/^[A-Z]{1,4}\d+(?:[ ·,]+[A-Z]{1,4}\d+)*$/i.test(values.orders))issues.push('개인 지시 원문 확인');
-  if(values.level&&!/^[1-9]\d?$/.test(values.level))issues.push('강화 확인');
+  if(values.level&&!isLevel(values.level))issues.push('강화 확인');
   if([values.attack,values.defense].some(v=>v&&!/^[123]$/.test(v)))issues.push('참여도 확인');
   return {raw,values,issues};
 }
@@ -92,7 +93,7 @@ export function prepare(players,edits){
     const p=next[target];
     if(!Object.values(v).some(Boolean))throw Error('선택한 행에 입력할 값이 없습니다.');
     if(v.position&&!positions.includes(v.position))throw Error('포지션을 확인하세요.');
-    if(v.level&&!/^[1-9]\d?$/.test(v.level))throw Error('강화 단계를 확인하세요.');
+    if(v.level&&!isLevel(v.level))throw Error('강화 단계는 1~'+maxLevel+' 중에서 확인하세요.');
     if([v.attack,v.defense].some(x=>x&&!/^[123]$/.test(x)))throw Error('참여도는 1~3으로 입력하세요.');
     if((v.name?.length??0)>48||(v.season?.length??0)>32||(v.orders?.length??0)>600)throw Error('선수명·시즌·지시 길이를 확인하세요.');
     const replace=(v.name&&p.name&&normalize(p.name)!==normalize(v.name))||(v.season&&p.season&&normalize(p.season)!==normalize(v.season));

@@ -226,3 +226,6 @@ web/tactics.html의 #playerPanel — 전술판에서 여는 선수 편집창. we
 
 ### 2026-12-25 평면형 전술판
 web/tactics.html의 .board SVG — 경기장 선. web/css/tactics.css — 홈과 같은 색의 원형 선수와 골키퍼·선택 표시. web/css/studio.css에 따로 있던 선택 색은 제거했습니다.
+
+### 2026-12-25 강화 단계와 편집창 여백
+web/js/rules.js의 maxLevel·isLevel — 강화 단계 범위의 유일한 기준. tactics.js와 lineup.js가 함께 씁니다.

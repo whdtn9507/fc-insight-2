@@ -327,6 +327,7 @@ try{
  await check("document.querySelectorAll('#pitch button')[3].dataset.slot==='9'");
  await dragTo(points[2]);
  await check("document.querySelectorAll('#pitch button')[3].dataset.slot==='5'&&document.getElementById('position').value==='LAM'&&document.querySelectorAll('#pitch button')[2].textContent.startsWith('RAM')");
+ await check('[...document.querySelector("#level").options].map(o=>o.text).join()==="미확인,+1,+2,+3,+4,+5,+6,+7,+8,+9,+10,+11,+12,+13"');
  await ev(`setField('attack','3');setField('level','9');setField('orders','SC2');`);
  await check('document.querySelector("#code").disabled&&document.querySelector("#codeState").textContent.includes("LAM")');
  await ev(`setField('rule','2025-08-28.1');

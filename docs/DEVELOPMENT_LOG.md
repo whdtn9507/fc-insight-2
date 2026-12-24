@@ -193,3 +193,6 @@ web/skills.html, web/css/skills.css, web/js/{skills,keymap,keyboard-tricks}.js �
 
 ### 2026-12-25 평면형 전술판
 내 전술의 전술판을 홈과 같은 디자인으로 바꿨습니다. 끌어 옮기기 정확도와 가독성을 위해 기울이지 않았습니다. 전술판에는 포지션만 표시하고 선수 이름은 편집창, 마우스 도움말, 화면 낭독용 이름으로 확인합니다. web/tactics.html, web/js/tactics.js, web/css/{tactics,studio}.css, tests/browser.mjs 수정. 저장 형식 변경과 파일 삭제·이동 없음.
+
+### 2026-12-25 강화 단계와 편집창 여백
+강화 단계 숫자 입력을 미확인·+1~+13 선택으로 바꾸고 선수 편집창의 폭(340→420px), 안쪽 여백, 항목 간격을 넓혔습니다. web/tactics.html, web/js/{rules,lineup,tactics}.js, web/css/tactics.css, tests/{rules,browser}.mjs 수정.
