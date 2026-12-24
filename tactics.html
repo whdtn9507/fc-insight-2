@@ -31,9 +31,10 @@
 <div class="playerBar"><h2 id="playerHeading" tabindex="-1">선수 편집</h2>
 <button type="button" id="closePlayer" aria-label="선수 편집 닫기">✕</button></div>
 <p id="playerError" role="alert"></p>
-<div class="pair identity"><label>선수 이름<input id="name" maxlength="48" placeholder="필수"></label>
+<div class="pair identity"><label>선수 이름<input id="name" maxlength="48" placeholder="필수" aria-describedby="nameState"></label>
 <input type="hidden" id="season" maxlength="32">
 <label>포지션<select id="position"></select></label></div>
+<p id="nameState"></p>
 
 <details><summary>참여도와 개인 지시</summary>
 <div class="pair"><label>공격 참여도<select id="attack"></select></label><label>수비 참여도<select id="defense"></select></label></div>
