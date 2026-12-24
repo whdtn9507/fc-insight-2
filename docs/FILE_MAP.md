@@ -229,3 +229,6 @@ web/tactics.html의 .board SVG — 경기장 선. web/css/tactics.css — 홈과
 
 ### 2026-12-25 강화 단계와 편집창 여백
 web/js/rules.js의 maxLevel·isLevel — 강화 단계 범위의 유일한 기준. tactics.js와 lineup.js가 함께 씁니다.
+
+### 2026-12-25 팀 전술 막대
+web/js/team-tactics.js — 팀 전술 막대와 글의 변환(items, readItem, writeItem), 화면 구성(setupTeam). tests/team.mjs — 변환 단위 검사. server.mjs 허용 목록에 새 파일을 추가했습니다.

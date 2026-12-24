@@ -252,7 +252,10 @@ export function setupCombined(read,history,commit){
       if(!confirm([...summary,...warnings,...Object.values(changes),'11명을 전술판에 반영할까요? 새 버전 저장 전에는 기록되지 않습니다.'].join('\n')))return;
       commit(next);
       pending=$('keepCorrections').checked?pairs:[];
-      for(const [key,value] of Object.entries(changes))$(key).value=value;
+      for(const [key,value] of Object.entries(changes)){
+        $(key).value=value;
+        $(key).dispatchEvent(new Event('input',{bubbles:true}));
+      }
       clear();$('mergeFiles').value='';say('11명 반영 완료 · 스쿼드와 버전 이름을 확인하고 새 버전으로 저장하세요.');
     }catch(e){say(e.message)}
   };

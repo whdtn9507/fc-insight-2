@@ -87,3 +87,38 @@
  #playerPanel{position:fixed;inset:auto 0 var(--keyboard,0) 0;width:100%;max-width:none;max-height:66vh;border-width:1px 0 0;border-radius:22px 22px 0 0;padding:18px 22px calc(22px + env(safe-area-inset-bottom))}
  #editor .notes{margin-top:28px}
 }
+
+/* 팀 전술 막대. 게임 화면처럼 이름, 화살표와 숫자, 눈금 순서다. 값 처리는 team-tactics.js를 따른다. */
+#editor #teamPanel #teamText{border-bottom:0}
+#teamBars{container-type:inline-size;--bar:#2c97ff}
+.teamGroup{padding:10px 0 14px;border-bottom:1px solid var(--line)}
+.teamGroup h3{font-size:16px;margin:8px 0 4px}
+.teamRow{display:grid;grid-template-columns:104px 36px 26px 36px minmax(0,1fr);align-items:center;min-height:46px}
+.teamName,#editor .teamRow label{color:var(--dim);font-size:14px;font-weight:600}
+#editor .teamRow label{grid-column:1/-1;display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;margin:4px 0}
+#editor .teamRow :is(select,input){margin:0;min-height:44px;width:100%;font-size:16px;font-weight:650}
+#editor .teamRow input{grid-column:1/-1;margin:2px 0 8px}
+#editor .teamRow input[hidden]{display:none}
+.teamRow output{text-align:center;font-size:18px;font-weight:750;font-variant-numeric:tabular-nums}
+#editor .teamArrow{height:44px;padding:0;color:var(--dim);font-size:13px;text-decoration:none}
+#editor .teamArrow:enabled:hover{color:var(--mint)}
+#editor .teamArrow:disabled{opacity:.35}
+.teamBar{display:flex;gap:2px;height:44px;align-items:center;margin-left:8px;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;border-radius:6px;forced-color-adjust:none}
+.teamBar span{flex:1;height:11px;background:#3a4844}
+.teamBar span.on{background:var(--bar)}
+.teamBar span:first-child{border-radius:6px 0 0 6px}.teamBar span:last-child{border-radius:0 6px 6px 0}
+/* 팀 성향은 7개 점 중 하나를 고른다. */
+.teamRow.dots{grid-template-columns:36px minmax(0,1fr) 36px}
+.dots .teamName{display:none}
+.dots output{grid-area:1/1/2/-1;font-size:14px}
+.dots .teamArrow,.dots .teamBar{grid-row:2}
+.dots .teamArrow:first-of-type{grid-column:1}.dots .teamArrow:last-of-type{grid-column:3}
+.dots .teamBar{grid-column:2;margin:0;gap:0;background:linear-gradient(#53645d,#53645d) center/86% 2px no-repeat}
+.dots .teamBar span{height:14px;background:none;border-radius:0;display:grid;place-items:center}
+.dots .teamBar span:before{content:"";width:12px;height:12px;border-radius:50%;background:#6b7d75}
+.dots .teamBar span.on{background:none}.dots .teamBar span.on:before{width:16px;height:16px;background:var(--bar)}
+@container(max-width:330px){
+ .teamRow:not(.dots){grid-template-columns:36px 26px 36px minmax(0,1fr);margin-bottom:6px}
+ .teamRow:not(.dots) .teamName{grid-column:1/-1}
+ #editor .teamRow label{grid-template-columns:1fr;gap:4px}
+}

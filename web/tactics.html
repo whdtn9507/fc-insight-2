@@ -100,11 +100,14 @@
 </div>
 <div class="notes">
 <h2>전술 저장</h2>
-<details><summary>팀 전술</summary>
-<label>수비 스타일·폭·깊이<textarea id="back" maxlength="600"></textarea></label>
-<label>공격 전개·기회 만들기<textarea id="front" maxlength="600"></textarea></label>
+<details id="teamPanel" open><summary>팀 전술</summary>
+<div id="teamBars"></div>
+<details id="teamText"><summary>글로 직접 입력</summary>
+<p class="hint">위 막대와 같은 내용입니다. 막대에 없는 메모도 함께 적을 수 있습니다.</p>
+<label>수비 전술<textarea id="back" maxlength="600"></textarea></label>
+<label>공격 전술<textarea id="front" maxlength="600"></textarea></label>
 <label>세트피스·팀 성향<textarea id="set" maxlength="600"></textarea></label>
-</details>
+</details></details>
 <div class="pair versionFields"><label>스쿼드 이름<input id="squad" required maxlength="60" placeholder="예: 스페인"></label>
 <label>버전 이름<input id="label" required maxlength="60" placeholder="예: 측면 전개"></label>
 </div>

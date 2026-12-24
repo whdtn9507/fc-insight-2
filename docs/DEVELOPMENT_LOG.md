@@ -196,3 +196,6 @@ web/skills.html, web/css/skills.css, web/js/{skills,keymap,keyboard-tricks}.js �
 
 ### 2026-12-25 강화 단계와 편집창 여백
 강화 단계 숫자 입력을 미확인·+1~+13 선택으로 바꾸고 선수 편집창의 폭(340→420px), 안쪽 여백, 항목 간격을 넓혔습니다. web/tactics.html, web/js/{rules,lineup,tactics}.js, web/css/tactics.css, tests/{rules,browser}.mjs 수정.
+
+### 2026-12-25 팀 전술 막대
+팀 전술 글 입력을 게임 화면과 같은 눈금 막대로 바꾸고 기존 글 칸은 「글로 직접 입력」 안에 유지했습니다. 수비 스타일·빌드업 플레이·기회 만들기는 선택 목록입니다. web/js/{team-tactics,tactics,combined}.js, web/tactics.html, web/css/tactics.css, server.mjs, tests/{team,browser,check}.mjs 수정·추가.

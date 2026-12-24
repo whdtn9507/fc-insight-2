@@ -4,6 +4,7 @@ import {setupLineup} from './lineup-view.js';
 import {positions} from './lineup.js';
 import {versions,versionName} from './storage.js';
 import {trainingEditor} from './training.js';
+import {setupTeam} from './team-tactics.js';
 import {checkPlayer,ruleFor,isLevel,maxLevel} from './rules.js';
 const $=id=>document.getElementById(id);
 import {formations,identify,arrange,roleMap,planMove,planPosition} from './formation.js';
@@ -34,6 +35,7 @@ const fields=['name','season','level','attack','defense','orders'];
 const team=['squad','label','back','front','set'];
 let roles,players,selected,base,dirty=false,rows=[];
 const report=text=>$('feedback').textContent=text;
+const syncTeam=setupTeam($('teamBars'),report);
 for(const role of positions){
   $('position').add(new Option(role,role));
 }
@@ -149,6 +151,7 @@ function load(v){
     name:'',position,slot,season:'',level:'',attack:'',defense:'',orders:''
   }));
   for(const key of team)$(key).value=v?.[key]??'';
+  syncTeam();
   roles=roleMap(players);
   $('versions').value=v?.id??'';
   $('basis').textContent=v?'편집 기준 · '+versionName(v)+' / 저장하면 별도 버전이 생성됩니다.':'선발 11명과 GK 1명을 확인하세요.';
@@ -315,6 +318,7 @@ $('position').onchange=()=>{
 };
 // 캡처에서 반영한 값이 편집창 안에 있으면 확인할 수 있게 연다.
 $('ocr').addEventListener('reveal-field',e=>{
+  if($('teamPanel').contains(e.detail))$('teamPanel').open=$('teamText').open=true;
   if(!panel.contains(e.detail))return;
   openPanel();
   const section=e.detail.closest('details');

@@ -187,3 +187,6 @@ check 38건, knowledge, head, Chrome --skills 통과. 320·390·1440px에서 볼
 
 ### 2026-12-25 강화 단계와 편집창 여백
 프로젝트 복사본에서 check, head, 단위 검사 7종, 격리 Chrome --v2 --final --analysis --region --ocr, --skills, --growth, --profile, --coach, --contracts 0·3·7, 로컬 --pages 통과. 320·390·820·1024·1440px 편집창 화면과 예전 범위 밖 값(20)의 표시·저장 차단을 확인했습니다. 실제 휴대폰은 미검증입니다.
+
+### 2026-12-25 팀 전술 막대
+프로젝트 복사본에서 check(39건), head, 단위 검사 8종, 격리 Chrome --v2 --final --analysis --region --ocr, --skills, --growth, --profile, --coach, --contracts 0·3·7, 로컬 --pages 통과. 320·390·820·1024·1440px에서 막대 누르기·끌기, 가로 넘침 없음, 예전 메모 유지와 저장 후 재표시, 수비 스타일 5개 선택과 목록 밖 이름 직접 입력을 확인했습니다. 실제 휴대폰과 실제 팀 전술 캡처 판독은 미검증입니다.

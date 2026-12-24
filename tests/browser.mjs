@@ -357,8 +357,15 @@ try{
  await check('document.querySelectorAll("#pitch button")[3].dataset.slot==="5"&&document.querySelector("#orders").value==="SC2"');
  await ev('setTimeout(()=>{const p=document.querySelector("#position");p.value="RW";p.dispatchEvent(new Event("change"))},10)');
  await check('document.querySelector("#orders").value==="SC2"&&document.querySelector("#position").value==="RW"&&document.querySelectorAll("#pitch button")[3].dataset.slot==="4"');
+ // 팀 전술 막대는 글 칸과 같은 값을 쓰고 예전 메모(측면)를 지우지 않는다.
+ await ev('{const key=(label,key)=>document.querySelector(`[role=slider][aria-label="${label}"]`).dispatchEvent(new KeyboardEvent("keydown",{key,bubbles:true,cancelable:true}));for(let i=0;i<4;i++)key("깊이","ArrowRight");key("프리킥","End");key("공격 폭","ArrowRight");document.querySelector(\'[aria-label="팀 성향 오른쪽으로"]\').click()}');
+ await check('document.querySelector("#back").value==="깊이 4"&&document.querySelector("#set").value==="프리킥 5 · 팀 성향 보통"&&document.querySelector("#front").value==="공격 폭 1\\n측면"');
+ await check('[...document.getElementById("team-0").options].map(o=>o.text).join()==="미입력,후퇴,밸런스,볼 터치 실수 시 압박,공 뺏긴 직후 압박,지속적인 압박"');
+ await ev('{const pick=(i,v)=>{const s=document.getElementById("team-"+i);s.value=v;s.dispatchEvent(new Event("change"))};pick(0,"지속적인 압박");pick(4,"custom");const n=document.activeElement;n.value="새 이름";n.dispatchEvent(new Event("input"));n.blur()}');
+ await check('document.querySelector("#back").value==="수비 스타일 지속적인 압박 · 깊이 4"&&document.querySelector("#front").value==="기회 만들기 새 이름 · 공격 폭 1\\n측면"&&document.getElementById("team-4").selectedOptions[0].text==="새 이름"');
  await ev('document.querySelector("#front").value="중앙";document.querySelector("#save").click()');
  await check('document.querySelector("#feedback").textContent.includes("v2 저장")');
+ await check('document.querySelector(\'[role=slider][aria-label="깊이"]\').getAttribute("aria-valuenow")==="4"&&document.querySelector(\'[role=slider][aria-label="공격 폭"]\').getAttribute("aria-valuenow")==="0"');
  await visit('review.html',1440);
  await check('document.querySelector("#tactic").options.length===3&&document.querySelector(".entry button")');
  await ev('document.querySelector(".entry button").click()');
