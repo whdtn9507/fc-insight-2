@@ -175,3 +175,6 @@ node tests/check.mjs 38건, head, knowledge, browser.mjs --skills 통과. 390px�
 ### 2026-12-23 FC INSIGHT 패드 조작도
 
 check 38건, knowledge, head, Chrome --skills 통과. 320·390·1440px에서 볼 저글링 LT·RB 표시를 캡처하고 문서 폭 초과 없음 확인. 물리 패드 입력 검사는 제외.
+
+### 2026-12-25 공유 이미지
+프로젝트 복사본과 임시 포트에서 실행. node tests/check.mjs, head와 단위 검사 7종, 격리 Chrome --v2 --final --analysis --region --ocr, --skills, --growth, --profile, --coach, --contracts 0·3·7, 로컬 --pages 통과. 공개본 9개 화면의 이미지 주소와 크기 1200×630을 확인했습니다. 카카오톡 등 실제 서비스의 미리보기는 미검증입니다.

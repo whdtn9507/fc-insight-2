@@ -6,6 +6,7 @@ node_modules/
 
 pages-dist/
 *.png
+!web/share.png
 *.jpg
 *.jpeg
 *.webp

@@ -1,6 +1,6 @@
 # FC INSIGHT 2.0 인수인계
 
-기준일 2026-12-23, 기준 커밋 `efd5b18`. 다음 작업자(Codex, Claude 등)가 이 파일부터 읽고 이어받기 위한 문서다.
+기준일 2026-12-25. 다음 작업자(Codex, Claude 등)가 이 파일부터 읽고 이어받기 위한 문서다.
 Claude와 Codex가 진행한 점검, 수정, 게시 작업을 정리했다. 그 이전의 개발 과정은 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)에 있다.
 
 ## 1. 현재 상태
@@ -9,8 +9,8 @@ Claude와 Codex가 진행한 점검, 수정, 게시 작업을 정리했다. 그 
 |---|---|
 | 저장소 | https://github.com/whdtn9507/fc-insight-2 |
 | 공개 사이트 | https://whdtn9507.github.io/fc-insight-2/ |
-| 소스 | `main`의 마지막 코드 변경은 `efd5b18`. 이 문서를 추가한 커밋이 그 뒤에 있다 |
-| 공개본 | `gh-pages` = `161506c`. `efd5b18`의 코드까지 게시됨 |
+| 소스 | `main` |
+| 공개본 | `gh-pages`. 빌드한 소스 커밋은 `git log -1 origin/gh-pages`의 메시지에 적혀 있다 |
 | 남은 브랜치 | `feat/landing-and-fit2` = `2074f1d`. `main`에 이미 포함됨. 로컬과 원격에 남아 있음 |
 
 최신 상태는 `git status -sb`와 `git log`로 확인한다.
@@ -66,6 +66,12 @@ Claude와 Codex가 진행한 점검, 수정, 게시 작업을 정리했다. 그 
 - 일반 조작의 분류와 개인기의 등급 선택을 검색창 옆 같은 위치로 맞췄다.
 - 게임패드 그림을 FI 로고가 있는 SVG로 새로 그렸다. 선택한 기술의 버튼이 강조된다.
 
+### 3-6. 2026-12-25 공유 이미지
+
+- 링크를 공유할 때 나오는 `web/share.png`(1200×630)를 추가했다. 원본은 `docs/share/share.html`과 `share.css`다.
+- 이미지를 바꾸려면 원본을 고치고 Chrome에서 1200×630으로 캡처해 `web/share.png`를 교체한다.
+- 이미지 주소는 `pages.mjs`가 공개본에만 넣는다. 카카오톡 등은 예전 미리보기를 한동안 보여줄 수 있다.
+
 ## 4. 바꿀 때 지켜야 할 것
 
 ### 추천 (`web/js/recommend.js`, `web/js/knowledge.js`)
@@ -109,7 +115,7 @@ node tests/browser.mjs --profile      (--skills, --coach, --growth, --contracts 
 - `browser.mjs`는 설치된 Chrome을 임시 프로필로 실행한다.
 - `--matches`, `--details`, `--batch`, `--combined`, `--captures`는 실제 게임 캡처가 필요하다(환경 변수 `FC_TEST_IMAGES`, `FC_DETAILS`). 캡처가 없으면 실패하는 것이 정상이다.
 
-마지막 결과(`efd5b18`): 기본 검사 38건, `head`와 위 단위 검사 7종, `--v2 --final --analysis --region --ocr`, `--skills`, `--profile`, `--coach`, `--contracts 0`·`3`·`7`, 로컬 공개본 `--pages` 통과.
+마지막 결과(`efd5b18`, 2026-12-25 공유 이미지 추가 후 같은 검사 재통과): 기본 검사 38건, `head`와 위 단위 검사 7종, `--v2 --final --analysis --region --ocr`, `--skills`, `--profile`, `--coach`, `--contracts 0`·`3`·`7`, 로컬 공개본 `--pages` 통과.
 
 `--growth`는 여러 검사를 동시에 돌릴 때 한 번 실패했고, 따로 세 번 다시 실행해 모두 통과했다. 첫 오류 내용이 남지 않아 원인은 확정하지 못했다. 다시 실패하면 출력을 보관하고 단독으로 재실행해 비교한다.
 
@@ -134,7 +140,7 @@ $env:FC_PAGES_DIR='pages-dist/release-efd5b18'; node tests/browser.mjs --pages
 - 실제 휴대폰 미확인. 메뉴, 전술판 선수 이동, 경기 복기의 "구간 재생"을 눌러 봐야 한다.
 - 실제 게임패드와 게임 안에서의 개인기 입력 미확인.
 - 실제 캡처가 필요한 판독 검사 5종 미실행.
-- 링크 공유 시 제목과 설명만 나오고 미리보기 이미지(og:image)는 없다. 필요하면 추가한다. `.png`와 `.jpg`는 `.gitignore` 대상이라 예외 설정이 필요하다.
+- 공유 이미지가 카카오톡 등 실제 서비스에서 어떻게 보이는지 미확인.
 - 다 쓴 브랜치 `feat/landing-and-fit2`는 사용자 확인 후 지워도 된다.
 
 ## 8. 다음 작업자에게 전달할 첫 문장 예시

@@ -217,3 +217,6 @@ web/skills.html의 검색 옆 선택 상자 위치를 web/css/skills.css에서 �
 ### 2026-12-23 FC INSIGHT 패드 조작도
 
 web/skills.html의 인라인 SVG가 본체·스틱·버튼·FI 심벌을 그린다. web/css/skills.css는 .press와 .lit으로 기본색과 선택색을 구분한다. tests/skills.mjs는 버튼 10곳과 활성 색을 검사한다.
+
+### 2026-12-25 공유 이미지
+web/share.png — 링크 공유용 1200×630 이미지. docs/share/share.html과 share.css — 이미지 원본이며 배포하지 않습니다. pages.mjs가 이미지를 복사하고 공개본 9개 화면에 주소를 넣습니다.

@@ -184,3 +184,6 @@ web/skills.html, web/css/skills.css, web/js/{skills,keymap,keyboard-tricks}.js �
 ### 2026-12-23 FC INSIGHT 패드 조작도
 
 첨부 패드를 참고해 비대칭 스틱, 십자키, 그립 질감, FI 로고 및 색상 버튼을 SVG로 구현했다. 소스 파일 삭제·이동, 커밋·게시 없음.
+
+### 2026-12-25 공유 이미지
+링크 공유 이미지를 추가했습니다. 홈의 로고, 문구, 4-2-3-1 예시 배치를 사용하며 경기 영상과 선수 정보는 넣지 않았습니다. .gitignore에 web/share.png 예외를 추가하고 pages.mjs와 tests/head.mjs를 수정했습니다. 파일 삭제·이동 없음.
