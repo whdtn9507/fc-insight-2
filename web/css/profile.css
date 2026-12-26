@@ -44,6 +44,7 @@ aside{position:sticky;top:20px}
 .step h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px;outline:0}
 .stepScore{font-size:17px;color:var(--mint);font-variant-numeric:tabular-nums}
 .step .pair{gap:18px;margin:18px 0}.step .pair label{margin:0}
+#budgetText{display:block;margin-top:8px;color:var(--dim);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 /* 5칸 막대. 실제 입력은 라디오라 방향키로도 고를 수 있다. */
 .question{padding:20px 0;border-top:1px solid var(--line)}
 .question:last-child{padding-bottom:0}

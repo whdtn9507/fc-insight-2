@@ -208,3 +208,6 @@ web/skills.html, web/css/skills.css, web/js/{skills,keymap,keyboard-tricks}.js �
 
 ### 2026-12-26 플레이 진단 개편
 18개 펼침 목록을 5칸 막대로 바꾸고 플레이 스타일과 여섯 영역을 한 단계씩 보여 줍니다. 결과를 육각형 그래프로 바꾸고 내부 용어를 쉬운 말로 고쳤습니다. 숨긴 단계의 필수 항목이 비면 저장할 때 그 단계를 엽니다. web/profile.html, web/js/profile.js, web/css/profile.css, tests/{profile,coach,browser}.mjs 수정.
+
+### 2026-12-26 구단가치 콤마와 새 화폐 단위
+플레이 진단의 구단가치에 콤마를 자동으로 넣고 아래에 「1억 2,000만 BP」처럼 읽는 금액을 보여 줍니다. 「1억」처럼 글자가 섞이면 다른 금액으로 바꾸지 않고 안내합니다. web/profile.html, web/js/profile.js, web/css/profile.css, tests/profile.mjs 수정.

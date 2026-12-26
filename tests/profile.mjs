@@ -26,6 +26,18 @@ export async function profile({visit,ev,check}){
   await check("document.querySelectorAll('#radar circle').length===1&&document.getElementById('progress').textContent.startsWith('5 /')");
   await visit('profile.html',1440);
   await check("!document.getElementById('save').disabled");
+  // 구단가치: 콤마는 화면에만 넣고, 커서 자리를 지키며, 글자가 섞인 값을 다른 금액으로 바꾸지 않는다.
+  assert.deepEqual(await ev(`(()=>{
+    const el=document.getElementById('budgetBp'),out=[];
+    const type=(v,at=v.length)=>{el.focus();el.value=v;el.setSelectionRange(at,at);el.dispatchEvent(new Event('input',{bubbles:true}));
+      out.push([el.value,el.selectionStart,el.validity.valid,document.getElementById('budgetText').textContent])};
+    type('1234');type('12934,567',3);type('120000000');type('1억');type('10000000000000001');type('9'.repeat(101));type('');
+    return out})()`),[
+    ['1,234',5,true,'1,234 BP'],['12,934,567',4,true,'1,293만 4,567 BP'],['120,000,000',11,true,'1억 2,000만 BP'],
+    ['1억',2,false,'숫자만 입력해 주세요. 콤마는 자동으로 들어갑니다.'],
+    ['10,000,000,000,000,001',22,true,'1경 1 BP · 예전 단위로 적었다면 새 단위로는 1억 1 BP입니다.'],
+    [`99,${Array(33).fill('999').join(',')}`,134,false,'금액이 너무 큽니다. 다시 확인해 주세요.'],
+    ['',0,true,'2026년 8월에 바뀐 새 단위로 적어 주세요.']]);
   await ev(`window.setP=(id,v)=>{const el=document.getElementById(id);el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))};
     setP('currentTier','프로');setP('targetTier','세미프로');setP('budgetBp','90071992547409931234');
     document.getElementById('save').click()`);
@@ -44,7 +56,7 @@ export async function profile({visit,ev,check}){
       return originalAdd.apply(this,args)
     };
     document.getElementById('save').click()`);
-  await check("document.getElementById('saved').textContent.includes('저장 실패')&&document.getElementById('budgetBp').value==='90071992547409931234'");
+  await check("document.getElementById('saved').textContent.includes('저장 실패')&&document.getElementById('budgetBp').value==='90,071,992,547,409,931,234'");
   await ev("IDBObjectStore.prototype.add=originalAdd;document.getElementById('save').click()");
   await check("document.getElementById('saved').textContent.includes('#1')");
   await ev("rate('4');document.getElementById('save').click()");
@@ -52,12 +64,13 @@ export async function profile({visit,ev,check}){
   await visit('profile.html',390);
   await check("document.getElementById('history').length===3&&document.getElementById('grade').textContent.includes('잠정 SS')");
   await ev("const past=document.getElementById('history');past.selectedIndex=2;past.dispatchEvent(new Event('change'))");
-  await check("document.getElementById('grade').textContent.includes('잠정 D')&&document.getElementById('budgetBp').value==='90071992547409931234'");
+  await check("document.getElementById('grade').textContent.includes('잠정 D')&&document.getElementById('budgetBp').value==='90,071,992,547,409,931,234'");
   await ev("document.querySelector('[data-device=gamepad]').click()");
   await check("document.getElementById('history').length===2&&document.getElementById('budgetBp').value==='0'&&!document.querySelector('main img')");
   assert.equal(await ev(`(async()=>{
     const {transfer,validateBackup}=await import('./js/backup.js');
     const data=validateBackup(JSON.parse(JSON.stringify(await transfer())));
+    if(!data.profiles.some(p=>p.budgetBp==='90071992547409931234')||data.profiles.some(p=>p.budgetBp?.includes(',')))throw Error('budget');
     if(data.format!=='fc-insight-2/3'||data.profiles.length!==3||await transfer(data)!==0)return 'backup';
     const bad=structuredClone(data);bad.assessments[0].grade='forged';
     try{await transfer(bad);return 'grade'}catch{}

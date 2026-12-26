@@ -16,7 +16,7 @@
 <section class="step" id="styleStep"><h2 tabindex="-1">플레이 스타일</h2>
 <div class="pair"><label>현재 티어<select id="currentTier" required></select></label><label>목표 티어<select id="targetTier" required></select></label></div>
 <p id="goal"></p>
-<div class="pair"><label>구단가치 (BP) · 선택<input id="budgetBp" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="100" placeholder="숫자만 입력"></label>
+<div class="pair"><div><label>구단가치 (BP) · 선택<input id="budgetBp" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9](,?[0-9]){0,99}" maxlength="133" title="숫자만 입력하세요. 콤마는 자동으로 들어갑니다." placeholder="예: 120,000,000" aria-describedby="budgetText"></label><small id="budgetText"></small></div>
 <label>사용 전술 · 선택<select id="tacticVersionId"><option value="">연결 안 함</option></select></label></div>
 <p>공격·수비 성향을 하나 이상 선택하거나 플레이 설명을 작성하세요.</p>
 <div id="tags"></div>

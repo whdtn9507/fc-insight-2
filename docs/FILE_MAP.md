@@ -235,3 +235,6 @@ web/js/team-tactics.js — 팀 전술 막대와 글의 변환(items, readItem, w
 
 ### 2026-12-26 플레이 진단 개편
 web/js/profile.js — 7단계 이동(steps, go), 5칸 라디오 막대(questions), 육각형 그래프(radar), 강점·연습 영역(focusAreas). web/css/profile.css — 단계·막대·그래프 스타일.
+
+### 2026-12-26 구단가치 콤마와 새 화폐 단위
+web/js/profile.js — 구단가치 콤마(comma, formatBudget), 읽는 금액과 예전 단위 안내(reading, budgetText).

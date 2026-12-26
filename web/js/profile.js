@@ -125,10 +125,42 @@ function focusAreas(values){
   for(const [title,text] of rows){const row=document.createElement('div');row.append(element('dt',title),element('dd',text));box.append(row)}
   if(rated.length<6)box.append(element('small','지금까지 답한 '+rated.length+'개 영역 기준'));
 }
+// 구단가치는 화면에만 콤마를 넣고 저장값은 숫자 문자열 그대로 둔다. 저장된 금액을 자동으로 환산하지 않는다.
+// 2026-08-20 게임 화폐 단위 조정(1억 BP → 1 BP). 출처: fconline.nexon.com 공지 6171
+const plain=text=>text.replace(/[,\s]/g,'');
+const comma=text=>/^\d+$/.test(plain(text))?plain(text).replace(/\B(?=(\d{3})+$)/g,','):text;
+const units=['','만','억','조','경','해'];
+function reading(value){
+  const parts=[];
+  for(let n=value,i=0;n>0n;n/=10000n,i++)if(n%10000n)parts.unshift(Number(n%10000n).toLocaleString('ko-KR')+units[i]);
+  return (parts.join(' ')||'0')+' BP';
+}
+function budgetText(){
+  const text=plain($('budgetBp').value);let note='2026년 8월에 바뀐 새 단위로 적어 주세요.';
+  if(text&&!/^\d+$/.test(text))note='숫자만 입력해 주세요. 콤마는 자동으로 들어갑니다.';
+  else if(text&&text.length<=24){
+    const value=BigInt(text);note=reading(value);
+    // 새 단위 1조는 예전 1해라서 예전 단위로 적었을 가능성이 크다. 환산 금액만 알려 주고 값은 바꾸지 않는다.
+    if(value>=1000000000000n)note+=' · 예전 단위로 적었다면 새 단위로는 '+reading((value+99999999n)/100000000n)+'입니다.';
+  }else if(text)note='금액이 너무 큽니다. 다시 확인해 주세요.';
+  $('budgetText').textContent=note;
+}
+function formatBudget(){
+  const input=$('budgetBp'),next=comma(input.value);
+  if(next===input.value)return;
+  const digits=plain(input.value.slice(0,input.selectionStart)).length;
+  let at=0;
+  for(let n=0;n<digits;at++)if(next[at]!==',')n++;
+  input.value=next;
+  if(document.activeElement===input)input.setSelectionRange(at,at);
+}
+$('budgetBp').addEventListener('input',e=>{if(!e.isComposing)formatBudget()});
+$('budgetBp').addEventListener('compositionend',formatBudget);
 function answers(){return questions.map(q=>q.value===''?null:Number(q.value))}
 function read(){
   const profile={device};
   for(const key of fields)profile[key]=$(key).value.trim()||null;
+  if(profile.budgetBp)profile.budgetBp=plain(profile.budgetBp)||null;
   for(const k of Object.keys(tags))profile[k]=[...form.querySelectorAll('input[name="'+k+'"]:checked')].map(el=>el.value);
   return {profile,answers:answers(),choice:$('history').value,dirty};
 }
@@ -150,12 +182,14 @@ function preview(){
     s.button.setAttribute('aria-label',(i+1)+'단계 '+s.name+(i?' · 3문항 중 '+done+'개 답함':complete?' · 입력함':' · 입력 필요'));
     if(i)s.score.textContent=result.dimensions[i-1]===null?done+' / 3':result.dimensions[i-1].toFixed(1)+'점';
   });
+  budgetText();
   const current=$('currentTier').value,target=$('targetTier').value;
   $('goal').textContent=current&&target?'목표 · '+goal(current,target):'';
 }
 function fill(entry){
   const p=entry?.profile;
   for(const k of fields)$(k).value=p?.[k]??'';
+  formatBudget();
   for(const input of form.querySelectorAll('[type=checkbox]'))input.checked=p?.[input.name].includes(input.value)??false;
   questions.forEach((q,i)=>q.value=entry?.answers[i]??'');
   questions[4].title.textContent=devices[device]+'로 수비 선수를 정확히 전환한다';
