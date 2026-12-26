@@ -4,15 +4,34 @@ export async function profile({visit,ev,check}){
   if(!process.argv.includes('--profile'))throw Error('isolated test only');
   for(const w of [320,390,768,820,1024,1440]){
     await visit('profile.html',w);
-    await check("!document.getElementById('save').disabled&&document.querySelectorAll('#questions select').length===18");
+    await check("!document.getElementById('save').disabled&&document.querySelectorAll('#questions .rate').length===18");
     await check("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('main select')].every(s=>s.getBoundingClientRect().right<=innerWidth)");
   }
+  // 한 영역씩 보이고, 숨긴 단계의 필수 항목이 비면 그 단계로 돌아간다.
+  for(const w of [320,1440]){
+    await visit('profile.html',w);
+    await check("!document.getElementById('save').disabled");
+    for(let i=0;i<7;i++){
+      await check("document.querySelectorAll('.step:not([hidden])').length===1&&document.querySelector('#steps [aria-current] b').textContent==='"+(i+1)+"'&&document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.step:not([hidden]) .rate label')].every(l=>l.offsetHeight>=44&&l.offsetWidth>=40)");
+      if(i<6)await ev("document.getElementById('nextStep').click()");
+    }
+    await check("document.getElementById('nextStep').hidden");
+  }
+  await ev("document.getElementById('save').click()");
+  await check("!document.getElementById('styleStep').hidden&&document.activeElement.id==='currentTier'");
+  // 답 지우기는 0점이 아니라 무응답이며, 일부만 답하면 면을 그리지 않는다.
+  await ev("window.q=i=>document.querySelectorAll('.rate')[i];for(const i of [0,1,2])q(i).querySelectorAll('input')[4].click();for(const i of [3,4,5])q(i).querySelectorAll('input')[0].click()");
+  await check("document.querySelectorAll('#radar circle').length===2&&!document.querySelector('#radar .area')&&document.getElementById('focus').textContent.includes('가장 강한 영역공격')&&document.getElementById('focus').textContent.includes('먼저 연습할 영역수비')&&document.querySelectorAll('.rate .on').length===18");
+  await ev("q(3).parentNode.querySelector('button').click()");
+  await check("document.querySelectorAll('#radar circle').length===1&&document.getElementById('progress').textContent.startsWith('5 /')");
+  await visit('profile.html',1440);
+  await check("!document.getElementById('save').disabled");
   await ev(`window.setP=(id,v)=>{const el=document.getElementById(id);el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))};
     setP('currentTier','프로');setP('targetTier','세미프로');setP('budgetBp','90071992547409931234');
     document.getElementById('save').click()`);
   await check("!document.getElementById('playText').validity.valid");
   await ev(`document.querySelector('#tags input').click();
-    window.rate=v=>{for(const q of document.querySelectorAll('#questions select')){q.value=v;q.dispatchEvent(new Event('input',{bubbles:true}))}};
+    window.rate=v=>{for(const q of document.querySelectorAll('.rate'))q.querySelectorAll('input')[v].click()};
     rate('0');document.querySelector('[data-device=gamepad]').click()`);
   await check("!document.getElementById('budgetBp').value&&document.getElementById('grade').textContent==='미진단'");
   await ev("setP('currentTier','프로');setP('targetTier','마스터');setP('playText','<img onerror=alert(1)>');setP('budgetBp','0');document.getElementById('save').click()");

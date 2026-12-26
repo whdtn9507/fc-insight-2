@@ -232,3 +232,6 @@ web/js/rules.js의 maxLevel·isLevel — 강화 단계 범위의 유일한 기�
 
 ### 2026-12-25 팀 전술 막대
 web/js/team-tactics.js — 팀 전술 막대와 글의 변환(items, readItem, writeItem), 화면 구성(setupTeam). tests/team.mjs — 변환 단위 검사. server.mjs 허용 목록에 새 파일을 추가했습니다.
+
+### 2026-12-26 플레이 진단 개편
+web/js/profile.js — 7단계 이동(steps, go), 5칸 라디오 막대(questions), 육각형 그래프(radar), 강점·연습 영역(focusAreas). web/css/profile.css — 단계·막대·그래프 스타일.

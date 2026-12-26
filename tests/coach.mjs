@@ -7,7 +7,7 @@ export async function coach({visit,ev,check}){
   await check("!document.getElementById('save').disabled");
   await ev(`document.getElementById('currentTier').value='프로';document.getElementById('targetTier').value='마스터';
     document.querySelector('#tags input').click();
-    for(const q of document.querySelectorAll('#questions select'))q.value='2';
+    for(const q of document.querySelectorAll('.rate'))q.querySelectorAll('input')[2].click();
     document.getElementById('save').click()`);
   await check("document.getElementById('saved').textContent.includes('저장 완료')");
   await (await import('./skills.mjs')).seedPractice(ev,[['keyboard','short']]);

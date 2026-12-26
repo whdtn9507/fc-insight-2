@@ -1,4 +1,4 @@
-/* profile.css | profile.html의 자기진단 폼과 결과. studio.css 토큰 유지, 무응답 막대는 감춘다. */
+/* profile.css | profile.html의 자기진단 폼과 결과. studio.css 토큰 유지, 무응답은 0점으로 그리지 않는다. */
 main{padding-bottom:72px}
 .tools,.resultTitle,#devices{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .tools{margin:12px 0;border-bottom:1px solid var(--line);padding-bottom:12px}
@@ -8,33 +8,77 @@ main{padding-bottom:72px}
 #devices [aria-pressed=true]{background:var(--mint);color:var(--bg)}
 .diagnosis{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:6%;align-items:start}
 .diagnosis>*{min-width:0}
-#profile>h2:first-child{margin-top:0}
 #profile p,aside p,#notice,.resultTitle{color:var(--dim);line-height:1.65}
 #goal:not(:empty),#profile #saved,.resultTitle strong{color:var(--mint)}
 #notice:empty,#goal:empty{display:none}
 main select,main input{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
-#tags fieldset,#questions fieldset{border:none;margin:18px 0;padding:0;min-width:0}
+#tags fieldset{border:none;margin:22px 0;padding:0;min-width:0;background:none}
 /* 공통 legend의 민트 배경을 해제해 제목 글자가 배경에 묻히지 않게 한다. */
-#tags legend,#questions legend{background:none;color:var(--fg);border-radius:0;padding:0;font-weight:750;margin-bottom:8px}
-#tags label{display:inline-flex;position:relative;margin:2px 4px 2px 0}
+#tags legend{background:none;color:var(--fg);border-radius:0;padding:0;font-weight:750;margin-bottom:8px}
+#tags label{display:inline-flex;position:relative;margin:4px 8px 4px 0}
 #tags input{position:absolute;opacity:0;inset:0;cursor:pointer;min-height:0;height:100%;margin:0}
 #tags span{display:inline-flex;align-items:center;padding:8px 14px;border:1px solid #70877c;min-height:44px;border-radius:24px;font-size:15px}
 #tags input:checked+span{background:var(--lift);border-color:var(--mint);color:var(--mint)}
 #tags input:checked+span:before{content:'✓';margin-right:6px}
 #tags input:focus-visible+span{outline:3px solid var(--mint);outline-offset:2px}
 summary{cursor:pointer}
-#questions legend{color:var(--mint);font-size:19px}
-#questions fieldset{padding-bottom:12px;border-bottom:1px solid var(--line)}
-#questions label{display:grid;grid-template-columns:minmax(0,1fr) 46%;gap:12px;align-items:center;font-weight:500;line-height:1.55}
-#questions select{margin:0;font-size:15px}
 aside{position:sticky;top:20px}
 .result{background:var(--panel);border-radius:18px;padding:clamp(16px,2.2vw,32px)}
 .result h2{font-size:clamp(24px,2.4vw,36px);margin:18px 0 0}
-.metric{display:grid;grid-template-columns:5em 1fr 4em;align-items:center;gap:8px;font-size:15px;margin:18px 0}
-.metric output{text-align:right;font-variant-numeric:tabular-nums}
-progress{width:100%;height:9px;accent-color:var(--mint)}
 #confidence,aside>p{font-size:14px}
-#save{width:100%;min-height:52px}
-@media(max-width:900px),(max-height:680px){aside{position:static}}
+@media(max-width:900px),(max-height:900px){aside{position:static}}
 @media(max-width:900px){.diagnosis{display:flex;flex-direction:column;gap:12px}.diagnosis>*{width:100%}.tools label{margin:0}}
-@media(max-width:600px){#questions label,.pair{grid-template-columns:1fr;gap:4px}.pair label{margin:6px 0}#questions select{font-size:16px}#devices{width:100%}#devices button{flex:1;padding-inline:4px}}
+@media(max-width:600px){.pair{grid-template-columns:1fr;gap:4px}.pair label{margin:6px 0}#devices{width:100%}#devices button{flex:1;padding-inline:4px}}
+
+/* 단계 이동. 한 영역씩 보여 주고 나머지는 hidden으로 감춘다. */
+#profile{scroll-margin-top:12px}
+#steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#profile #steps button{display:grid;justify-items:center;align-content:start;gap:6px;min-height:44px;padding:6px 0;color:var(--dim);text-decoration:none;font-size:14px;font-weight:600;border-radius:10px}
+#steps b{display:grid;place-items:center;width:32px;height:32px;border:2px solid #53645d;border-radius:50%;font-size:14px}
+#steps .complete b{border-color:var(--mint);color:var(--mint)}
+#profile #steps [aria-current]{color:var(--mint)}
+#steps [aria-current] b{background:var(--mint);border-color:var(--mint);color:#0e3022}
+#profile #stepState{margin:10px 0 14px;font-size:15px;font-variant-numeric:tabular-nums}
+.step{width:100%;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.6vw,36px)}
+.step[hidden]{display:none}
+.step h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px;outline:0}
+.stepScore{font-size:17px;color:var(--mint);font-variant-numeric:tabular-nums}
+.step .pair{gap:18px;margin:18px 0}.step .pair label{margin:0}
+/* 5칸 막대. 실제 입력은 라디오라 방향키로도 고를 수 있다. */
+.question{padding:20px 0;border-top:1px solid var(--line)}
+.question:last-child{padding-bottom:0}
+#profile .question>p{margin:0 0 10px;color:var(--fg);font-size:17px;font-weight:650}
+.rate{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.rate label{position:relative;margin:0;height:44px;display:grid;align-items:center;cursor:pointer}
+.rate input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.rate span{height:14px;background:#3a4844;pointer-events:none;forced-color-adjust:none}
+.rate label:first-child span{border-radius:7px 0 0 7px}.rate label:last-child span{border-radius:0 7px 7px 0}
+.rate label:hover span{background:#53685f}
+.rate .on span,.rate .on:hover span{background:var(--mint)}
+.rate input:focus-visible+span{outline:3px solid var(--fg);outline-offset:3px}
+.rateText{display:flex;justify-content:space-between;align-items:center;min-height:44px;gap:12px}
+.rateText output{color:var(--dim);font-size:15px}.rateText output.done{color:var(--mint);font-weight:650}
+#profile .rateText button{min-height:44px;padding:0 4px;color:var(--dim);font-size:14px}
+.stepNav{display:flex;justify-content:space-between;gap:12px;margin:18px 0}
+#profile .stepNav button{min-height:52px;padding:12px 22px;font-size:16px}
+#profile #prevStep{color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:8px}
+#prevStep:disabled{visibility:hidden}
+#nextStep[hidden]{display:none}
+#profile .saveHint{margin:22px 0 10px;font-size:14px}
+#profile #save{width:100%;min-height:52px;font-size:16px;border-radius:8px}
+#profile #save:not(.pill){color:var(--mint);text-decoration:none;border:1px solid var(--mint)}
+/* 여섯 영역 그래프 · 한 계열이라 범례 없이 이름과 점수를 직접 적는다. */
+#radar{display:block;width:100%;max-width:360px;margin:12px auto 0}
+#radar .ring{fill:none;stroke:#3b4d45;stroke-width:1}
+#radar .area{fill:var(--mint);fill-opacity:.2;stroke:var(--mint);stroke-width:2;stroke-linejoin:round}
+#radar circle{fill:var(--mint);stroke:var(--panel);stroke-width:2}
+#radar text{fill:var(--dim);font-size:13px;font-weight:600;text-anchor:middle}
+#radar .value{fill:var(--fg);font-size:14px;font-weight:750;font-variant-numeric:tabular-nums}
+#radar .empty{font-size:12px;font-weight:500}
+#focus{margin:12px 0 0}#focus:empty{display:none}
+#focus div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+#focus dt{color:var(--dim);font-size:14px;flex:none}#focus dd{margin:0;font-weight:700;text-align:right}
+@media(max-width:600px){
+ #steps{gap:0}#profile #steps button{font-size:0}
+ #profile .stepNav button{padding:12px 14px}#nextStep{flex:1}
+}

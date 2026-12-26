@@ -205,3 +205,6 @@ web/skills.html, web/css/skills.css, web/js/{skills,keymap,keyboard-tricks}.js �
 
 ### 2026-12-25 포지션과 이름 간격
 원과 이름 사이를 PC 13px, 휴대폰 12px로 넓히고 이름에 안쪽 여백과 어두운 배경을 넣었습니다. 위아래 선수와 겹치지 않도록 전술판 높이를 PC 664~760px, 휴대폰 546px로 늘렸습니다. web/css/tactics.css, web/js/tactics.js 수정.
+
+### 2026-12-26 플레이 진단 개편
+18개 펼침 목록을 5칸 막대로 바꾸고 플레이 스타일과 여섯 영역을 한 단계씩 보여 줍니다. 결과를 육각형 그래프로 바꾸고 내부 용어를 쉬운 말로 고쳤습니다. 숨긴 단계의 필수 항목이 비면 저장할 때 그 단계를 엽니다. web/profile.html, web/js/profile.js, web/css/profile.css, tests/{profile,coach,browser}.mjs 수정.

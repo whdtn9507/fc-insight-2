@@ -81,13 +81,13 @@ try{
      }
 
    }
-   for(const width of [390,1440])for(const [name,selector] of Object.entries({index:'#field span',dashboard:'#analysis h3',growth:'#totals',coach:'#diagnosis',skills:'#catalog button',profile:'#questions select',review:'#performance details',tactics:'#versions',analysis:'#versionTotals'})){
+   for(const width of [390,1440])for(const [name,selector] of Object.entries({index:'#field span',dashboard:'#analysis h3',growth:'#totals',coach:'#diagnosis',skills:'#catalog button',profile:'#questions .rate',review:'#performance details',tactics:'#versions',analysis:'#versionTotals'})){
      await visit(name+'.html',width);
      if(errors.length)throw Error(errors.join(' / '));
      await check("!!document.querySelector('"+selector+"')");
      await check("!document.querySelector('#ocr:not([hidden]),#merge:not([hidden])')");
      if(name==='dashboard')await check("document.getElementById('remove').offsetHeight===0");
-     if(name==='profile')await check("[...document.querySelectorAll('#questions legend,#tags legend')].every(l=>l.offsetHeight>0&&getComputedStyle(l).backgroundColor==='rgba(0, 0, 0, 0)')");
+     if(name==='profile')await check("[...document.querySelectorAll('#tags legend')].every(l=>l.offsetHeight>0&&getComputedStyle(l).backgroundColor==='rgba(0, 0, 0, 0)')");
      if(name==='dashboard'){await ev("document.querySelector('[data-action=goal]').click()");await check("document.querySelector('#analysis').textContent.includes('크로스')")}
      if(name==='skills'){
        // 같은 장치에서 탭을 전환해도 조작도·검색·선택 상자·첫 기술의 위치가 유지되어야 한다.
