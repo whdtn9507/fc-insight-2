@@ -37,9 +37,10 @@ export async function profile({visit,ev,check}){
     ['1억',2,false,'숫자만 입력해 주세요. 콤마는 자동으로 들어갑니다.'],
     ['10,000,000,000,000,001',22,true,'1경 1 BP · 예전 단위로 적었다면 새 단위로는 1억 1 BP입니다.'],
     [`99,${Array(33).fill('999').join(',')}`,134,false,'금액이 너무 큽니다. 다시 확인해 주세요.'],
-    ['',0,true,'2026년 8월에 바뀐 새 단위로 적어 주세요.']]);
+    ['',0,true,'콤마는 자동으로 들어갑니다. 2026년 8월에 바뀐 새 단위로 적어 주세요.']]);
+  assert.equal(await ev("{const el=document.getElementById('budgetBp');el.value='1200';el.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));const during=el.value;el.dispatchEvent(new CompositionEvent('compositionend'));during+' '+el.value}"),'1200 1,200');
   await ev(`window.setP=(id,v)=>{const el=document.getElementById(id);el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))};
-    setP('currentTier','프로');setP('targetTier','세미프로');setP('budgetBp','90071992547409931234');
+    setP('currentTier','프로');setP('targetTier','세미프로');setP('budgetBp','90071992547409931234');setP('mainFormation','4-3-3');
     document.getElementById('save').click()`);
   await check("!document.getElementById('playText').validity.valid");
   await ev(`document.querySelector('#tags input').click();
@@ -74,8 +75,9 @@ export async function profile({visit,ev,check}){
     if(data.format!=='fc-insight-2/3'||data.profiles.length!==3||await transfer(data)!==0)return 'backup';
     const bad=structuredClone(data);bad.assessments[0].grade='forged';
     try{await transfer(bad);return 'grade'}catch{}
-    const copy=structuredClone(data);copy.profiles[0].tacticVersionId=crypto.randomUUID();
-    try{await transfer(copy);return 'missing version'}catch{}
+    const copy=structuredClone(data);copy.profiles[0].formation='4-4-4';
+    try{await transfer(copy);return 'formation'}catch{}
+    if(data.profiles.filter(p=>p.formation==='4-3-3').length!==2||data.profiles.some(p=>p.schemaVersion!==2||'roster' in p||'bindings' in p))return 'shape';
     const {connect}=await import('./js/storage.js');
     const db=await connect();
     if(data.versions.length||data.reviews.length||data.sources.length||!data.profiles.every(p=>p.currentTier==='프로'))throw Error('unexpected fixture');

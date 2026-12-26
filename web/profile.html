@@ -16,15 +16,11 @@
 <section class="step" id="styleStep"><h2 tabindex="-1">플레이 스타일</h2>
 <div class="pair"><label>현재 티어<select id="currentTier" required></select></label><label>목표 티어<select id="targetTier" required></select></label></div>
 <p id="goal"></p>
-<div class="pair"><div><label>구단가치 (BP) · 선택<input id="budgetBp" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9](,?[0-9]){0,99}" maxlength="133" title="숫자만 입력하세요. 콤마는 자동으로 들어갑니다." placeholder="예: 120,000,000" aria-describedby="budgetText"></label><small id="budgetText"></small></div>
-<label>사용 전술 · 선택<select id="tacticVersionId"><option value="">연결 안 함</option></select></label></div>
+<div class="pair"><div><label>구단가치 (BP)<input id="budgetBp" type="tel" inputmode="numeric" autocomplete="off" pattern="[0-9](,?[0-9]){0,99}" maxlength="133" title="숫자만 입력하세요. 콤마는 자동으로 들어갑니다." placeholder="숫자만 입력" aria-describedby="budgetText"></label><small id="budgetText"></small></div>
+<div><label>주로 쓰는 포메이션 · 선택<select id="mainFormation" aria-describedby="formationText"><option value="">아직 정하지 않음</option></select></label><small id="formationText">맞춤 추천에서 이 배치와 가까운 전술을 더 높게 봅니다.</small></div></div>
 <p>공격·수비 성향을 하나 이상 선택하거나 플레이 설명을 작성하세요.</p>
 <div id="tags"></div>
 <label>플레이 설명<textarea id="playText" maxlength="2000" placeholder="예: 상대가 압박하면 측면으로 공을 돌려요."></textarea></label>
-<details><summary>보유 선수와 조작 설정 · 선택</summary>
-<label>보유 선수<input id="roster" maxlength="500"></label>
-<label>개인기 활용<select id="frequency"><option value="">미입력</option><option>거의 없음</option><option>가끔</option><option>자주</option></select></label>
-<label>사용 중인 키 또는 버튼 설정<input id="bindings" maxlength="300"></label></details>
 </section>
 <div id="questions"></div>
 <div class="stepNav"><button type="button" id="prevStep">← 이전</button><button type="button" class="pill" id="nextStep">다음 →</button></div>

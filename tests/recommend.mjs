@@ -25,6 +25,13 @@ assert.deepEqual(tied.map(c=>[c.plan.id,c.score]),[['recover',1],['wide',1]]);
 assert.deepEqual(pick({...p,attackTags:['측면','크로스']}).map(c=>[c.plan.id,c.score]),[['wide',1],['recover',0.5]]);
 assert.equal(pick(p,{...a,dimensions:Array(6).fill(50)}).length,5);
 assert.equal(pick({...p,attackTags:[],painPoints:['역습 수비']})[0].plan.id,'recover');
+// 기준 전술이 없으면 주 포메이션과 같은 자리 비율을 배치 점수로 쓴다. 포메이션만으로 추천하지는 않는다.
+const near=pick({...p,attackTags:['측면'],formation:'4-3-3'});
+assert.deepEqual(near.map(c=>[c.plan.id,c.coverage]),[['wide',65],['recover',65]]);
+assert.equal(near[0].score,1);assert.ok(near[1].score<1&&near[0].players===null);
+assert.equal(pick({...p,attackTags:['측면'],formation:'5-2-3'})[0].plan.id,'recover');
+assert.ok(near[0].reasons.includes('주 포메이션 4-3-3에서 같은 포지션 11/11자리'));
+assert.deepEqual(pick({...p,attackTags:[],formation:'4-3-3'}),[]);
 const base={id:'v',squad:'QA',players:formations['4-3-3'].map((item,i)=>({...item,name:'P'+i,orders:'기존',training:[]}))};
 const before=structuredClone(base),d=draft(pick(p,a,base)[0],base);
 checkDraft(d);assert.equal(d.parentId,'v');assert.deepEqual(base,before);
@@ -38,7 +45,15 @@ const log={id:uid(5),device:p.device,controlId:'short',catalogVersion,state:'실
 const candidate=pick(person,result)[0],version={...draft(candidate,null),id:uid(3)};
 const valid=link=>validLinks({profiles:[person],assessments:[result],skillProgress:[log],recommendations:[link]},new Map([[version.id,version]]));
 const now={...receipt(candidate,person,result,uid(4),time),appliedVersionId:version.id};
-assert.equal(now.algorithmVersion,'fit-2');assert.equal(now.skillId,null);assert.ok(valid(now));
+assert.equal(now.algorithmVersion,'fit-3');assert.equal(now.skillId,null);assert.ok(valid(now));
+// fit-2로 저장한 추천도 당시 산식으로 계속 통과해야 한다.
+assert.ok(valid({...now,algorithmVersion:'fit-2',score:1,coverage:45,reasons:['선호 · 짧은 패스']}));
+{
+  const q={...person,formation:'4-3-3'},c=pick(q,result)[0],v={...draft(c,null),id:uid(3)};
+  const link={...receipt(c,q,result,uid(4),time),appliedVersionId:v.id};
+  const ok=l=>validLinks({profiles:[q],assessments:[result],skillProgress:[],recommendations:[l]},new Map([[v.id,v]]));
+  assert.ok(ok(link));assert.ok(!ok({...link,score:1}));
+}
 const legacy={id:uid(4),schemaVersion:1,profileId:uid(1),assessmentId:uid(2),algorithmVersion:'fit-1',catalogVersion:'kr-20261222-1',
   patchId:'kr-20261210',templateId:'link',skillId:uid(5),sourceIds:[160,6412,6419],score:(35+25*(2/3))/60,coverage:60,
   reasons:['선호 · 짧은 패스','짧은 패스 · 실전 적용'],createdAt:time,appliedVersionId:uid(3)};

@@ -1,8 +1,11 @@
 // profile.js | profile.html 장치별 진단·이력. storage.js의 두 저장소에 함께 추가하며 과거 결과는 덮어쓰지 않는다.
-import {connect,versions,versionName} from './storage.js';
+import {connect,versions} from './storage.js';
+import {formations,identify} from './formation.js';
 import {tiers,tags,axes,levels,grades,evaluate,goal,validatePairs} from './assessment.js';
 const $=id=>document.getElementById(id);
-const form=$('profile'),fields=['currentTier','targetTier','budgetBp','playText','tacticVersionId','bindings','roster','frequency'];
+const form=$('profile'),fields=['currentTier','targetTier','budgetBp','playText','formation'];
+// 공통 스타일의 #formation(전술판)과 겹치지 않도록 화면 이름만 다르게 쓴다.
+const input=key=>$(key==='formation'?'mainFormation':key);
 const devices={keyboard:'키보드',gamepad:'게임패드'};
 const drafts=new Map();
 let device='keyboard',rows=[],tactics=[],dirty=false,ready=false;
@@ -15,6 +18,7 @@ function options(select,list,blank){
   select.add(new Option(blank,''));
   for(const item of list)select.add(new Option(item,item));
 }
+for(const key of Object.keys(formations))$('mainFormation').add(new Option(key,key));
 for(const id of ['currentTier','targetTier'])options($(id),tiers,'선택하세요');
 for(const [key,list] of Object.entries(tags)){
   const box=document.createElement('fieldset');
@@ -136,7 +140,7 @@ function reading(value){
   return (parts.join(' ')||'0')+' BP';
 }
 function budgetText(){
-  const text=plain($('budgetBp').value);let note='2026년 8월에 바뀐 새 단위로 적어 주세요.';
+  const text=plain($('budgetBp').value);let note='콤마는 자동으로 들어갑니다. 2026년 8월에 바뀐 새 단위로 적어 주세요.';
   if(text&&!/^\d+$/.test(text))note='숫자만 입력해 주세요. 콤마는 자동으로 들어갑니다.';
   else if(text&&text.length<=24){
     const value=BigInt(text);note=reading(value);
@@ -154,12 +158,13 @@ function formatBudget(){
   input.value=next;
   if(document.activeElement===input)input.setSelectionRange(at,at);
 }
+// 키보드가 글자를 조합하는 동안 값을 바꾸면 숫자가 중복될 수 있어 조합이 끝난 뒤 콤마를 넣는다. type=tel은 숫자 키패드를 띄워 조합을 줄인다.
 $('budgetBp').addEventListener('input',e=>{if(!e.isComposing)formatBudget()});
 $('budgetBp').addEventListener('compositionend',formatBudget);
 function answers(){return questions.map(q=>q.value===''?null:Number(q.value))}
 function read(){
   const profile={device};
-  for(const key of fields)profile[key]=$(key).value.trim()||null;
+  for(const key of fields)profile[key]=input(key).value.trim()||null;
   if(profile.budgetBp)profile.budgetBp=plain(profile.budgetBp)||null;
   for(const k of Object.keys(tags))profile[k]=[...form.querySelectorAll('input[name="'+k+'"]:checked')].map(el=>el.value);
   return {profile,answers:answers(),choice:$('history').value,dirty};
@@ -188,7 +193,9 @@ function preview(){
 }
 function fill(entry){
   const p=entry?.profile;
-  for(const k of fields)$(k).value=p?.[k]??'';
+  for(const k of fields)input(k).value=p?.[k]??'';
+  // 예전 진단(v1)은 포메이션 대신 전술을 연결했다. 그 전술의 배치를 읽어 보여 준다.
+  if(p?.tacticVersionId)$('mainFormation').value=identify(tactics.find(v=>v.id===p.tacticVersionId)?.players??[]);
   formatBudget();
   for(const input of form.querySelectorAll('[type=checkbox]'))input.checked=p?.[input.name].includes(input.value)??false;
   questions.forEach((q,i)=>q.value=entry?.answers[i]??'');
@@ -259,8 +266,6 @@ async function load(){
     validatePairs(p,a,new Set(tactics.map(v=>v.id)));
     const results=new Map(a.map(r=>[r.profileId,r]));
     rows=p.map(profile=>({profile,result:results.get(profile.id),answers:results.get(profile.id).answers}));
-    $('tacticVersionId').length=1;
-    for(const v of tactics)$('tacticVersionId').add(new Option(versionName(v),v.id));
     show(pending??list()[0]);
     $('notice').textContent='';
     ready=true;
@@ -281,7 +286,7 @@ form.onsubmit=async e=>{
     $('playText').reportValidity();return;
   }
   const createdAt=new Date().toISOString();
-  Object.assign(p,{id:crypto.randomUUID(),schemaVersion:1,revision:(list()[0]?.profile.revision??0)+1,createdAt,updatedAt:createdAt});
+  Object.assign(p,{id:crypto.randomUUID(),schemaVersion:2,revision:(list()[0]?.profile.revision??0)+1,createdAt,updatedAt:createdAt});
   const result={id:crypto.randomUUID(),profileId:p.id,createdAt,schemaVersion:1,answers:a,...evaluate(a)};
   const entry={profile:p,result,answers:a};
   $('save').disabled=true;form.inert=$('devices').inert=$('history').disabled=true;

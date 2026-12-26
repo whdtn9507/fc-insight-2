@@ -238,3 +238,6 @@ web/js/profile.js — 7단계 이동(steps, go), 5칸 라디오 막대(questions
 
 ### 2026-12-26 구단가치 콤마와 새 화폐 단위
 web/js/profile.js — 구단가치 콤마(comma, formatBudget), 읽는 금액과 예전 단위 안내(reading, budgetText).
+
+### 2026-12-26 진단의 주 포메이션
+web/js/assessment.js — 진단 형식 v1·v2 검증(shapes). web/js/recommend.js — fit-3 산식. web/js/profile.js — 주 포메이션 선택(화면 id는 mainFormation).

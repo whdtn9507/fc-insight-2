@@ -73,5 +73,31 @@ export async function coach({visit,ev,check}){
   assert.deepEqual(reviews.find(m=>m.id===old.reviews[0].id),old.reviews[0]);
   await visit('coach.html',320);
   await check("document.querySelectorAll('#history details').length===2&&document.documentElement.scrollWidth<=innerWidth");
+  // 전술을 연결한 예전 진단(v1)과 주 포메이션만 있는 새 진단(v2)을 함께 읽는다.
+  const made=await ev(`(async()=>{
+    const {transfer}=await import('./js/backup.js');const {identify}=await import('./js/formation.js');
+    const data=await transfer(),source=data.profiles[0],score=data.assessments.find(a=>a.profileId===source.id),first=data.versions.find(v=>v.number===1);
+    const add=(revision,createdAt,extra)=>{
+      const {formation,...rest}=source,id=crypto.randomUUID();
+      data.profiles.push({...rest,id,revision,createdAt,updatedAt:createdAt,...extra});
+      data.assessments.push({...score,id:crypto.randomUUID(),profileId:id,createdAt});return id;
+    };
+    const old=add(2,'2027-01-01T00:00:00.000Z',{schemaVersion:1,tacticVersionId:first.id,bindings:'Q',roster:'예전 선수',frequency:'가끔'});
+    const fresh=add(3,'2027-01-02T00:00:00.000Z',{formation:identify(first.players)}),free=add(4,'2027-01-03T00:00:00.000Z',{formation:'3-5-2'});
+    await transfer(data);
+    return {old,fresh,free,first:first.id,layout:identify(first.players),roster:(await transfer()).profiles.find(p=>p.id===old).roster};
+  })()`,true);
+  assert.equal(made.roster,'예전 선수');
+  await visit('coach.html',1440);
+  await check("document.getElementById('diagnosis').length===4&&!document.getElementById('results').hidden");
+  for(const [id,want] of [[made.old,made.first],[made.fresh,made.first],[made.free,'']]){
+    await ev("{const d=document.getElementById('diagnosis');d.value="+JSON.stringify(id)+";d.dispatchEvent(new Event('change'))}");
+    assert.equal(await ev("document.getElementById('baseline').value"),want);
+  }
+  await check("document.getElementById('why').textContent.includes('주 포메이션 3-5-2에서 같은 포지션')&&document.getElementById('summary').textContent.includes('주 포메이션 3-5-2')");
+  await visit('profile.html',390);
+  await check("document.getElementById('mainFormation').value==='3-5-2'&&!document.getElementById('roster')&&!document.getElementById('bindings')");
+  await ev("{const h=document.getElementById('history');h.value="+JSON.stringify(made.old)+";h.dispatchEvent(new Event('change'))}");
+  assert.equal(await ev("document.getElementById('mainFormation').value"),made.layout);
   console.log('PASS coach: cancel, review, parent, rollback, backup, v1/v2 matches and reload');
 }

@@ -6,11 +6,13 @@ import {validateSnapshot} from './rules.js';
 
 // 저장된 추천은 당시 산식·패치·자료판으로 재검증한다. 기존 항목은 수정·삭제하지 말고 새 항목만 추가한다.
 // fit-1은 연습 기록 입력이 있던 시기의 산식이다. fit-2부터 숙련도를 사용하지 않는다.
+// fit-3은 기준 전술이 없을 때 진단의 주 포메이션으로 배치 점수를 낸다.
 const algorithms={
   'fit-1':{weights:[35,25,20,15,5],factors:['성향','숙련','과제','배치','실전 검증'],skill:true},
-  'fit-2':{weights:[45,30,20,5],factors:['성향','과제','배치','실전 검증'],skill:false}
+  'fit-2':{weights:[45,30,20,5],factors:['성향','과제','배치','실전 검증'],skill:false},
+  'fit-3':{weights:[45,30,20,5],factors:['성향','과제','배치','실전 검증'],skill:false,formation:true}
 };
-export const algorithm='fit-2';
+export const algorithm='fit-3';
 export const {weights,factors}=algorithms[algorithm];
 // 새 패치는 근거를 검수한 뒤 배열 끝에 추가한다. 마지막 항목만 새 추천에 사용한다.
 const releases=['kr-20261210'];
@@ -91,10 +93,12 @@ function evaluate(profile,assessment,base,edition,logs){
     if(axis!=null)tasks.push(1-assessment.dimensions[axis]/100);
     const players=base?arrange(base.players,plan.formation):null;
     if(base&&!players)continue;
-    const retained=players?.filter((p,i)=>p.position===base.players[i].position).length;
+    const own=!base&&rule.formation&&profile.formation?formations[profile.formation]:null;
+    const from=base?.players??own;
+    const retained=from&&(players??arrange(own,plan.formation)).filter((p,i)=>p.position===from[i].position).length;
     const values=[chosen.length?hit.length/Math.min(chosen.length,plan.tags.length):null,
       ...(rule.skill?[level>0?(level-1)/3:null]:[]),tasks.length?tasks.reduce((a,b)=>a+b)/tasks.length:null,
-      players?retained/11:null,null];
+      from?retained/11:null,null];
     if(!hit.length&&!pain.length&&(axis==null||assessment.dimensions[axis]===100)&&level<=0)continue;
     const reasons=[];
     if(hit.length)reasons.push('선호 · '+hit.join(', '));
@@ -102,6 +106,7 @@ function evaluate(profile,assessment,base,edition,logs){
     if(axis!=null)reasons.push(axes[axis][0]+' 자기평가 '+assessment.dimensions[axis].toFixed(1)+'점');
     if(level>0)reasons.push(cmd.name+' · '+skill.state);
     if(players)reasons.push('포지션 유지 '+retained+'/11명');
+    else if(own)reasons.push('주 포메이션 '+profile.formation+'에서 같은 포지션 '+retained+'/11자리');
     const mode=assessment.grade===null||rule.skill&&level<2||['D','C'].includes(assessment.grade)?'연습장에서 동작부터 확인':
       ['B','A'].includes(assessment.grade)?'한 경기에서 먼저 시도':'상대 압박 방식에 따라 비교';
     const next=goal(profile.currentTier,profile.targetTier)==='승급'?plan.task:'기존 방식과 비교해 보세요. '+plan.task;
