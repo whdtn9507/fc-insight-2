@@ -52,8 +52,9 @@ function generate(){
 function diagnosis(){
   profile=data.profiles.find(p=>p.id===$('diagnosis').value);
   assessment=data.assessments.find(a=>a.profileId===profile.id);
-  $('summary').textContent=device(profile)+' · '+profile.currentTier+' → '+profile.targetTier+' ('+goal(profile.currentTier,profile.targetTier)+') · '+(assessment.grade?'잠정 '+assessment.grade:'미진단')+' · '+[...profile.attackTags,...profile.defenseTags].join(', ');
-  $('baseline').value=profile.tacticVersionId??'';
+  $('summary').textContent=device(profile)+' · '+profile.currentTier+' → '+profile.targetTier+' ('+goal(profile.currentTier,profile.targetTier)+') · '+(assessment.grade?'잠정 '+assessment.grade:'미진단')+' · '+[...profile.attackTags,...profile.defenseTags].join(', ')+(profile.formation?' · 주 포메이션 '+profile.formation:'');
+  // 예전 진단은 연결한 전술, 새 진단은 주 포메이션과 배치가 같은 최신 전술을 기준으로 먼저 고른다.
+  $('baseline').value=profile.tacticVersionId??data.versions.find(v=>profile.formation&&identify(v.players)===profile.formation)?.id??'';
   generate();
 }
 function field(id,players){
