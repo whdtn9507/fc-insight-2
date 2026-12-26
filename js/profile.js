@@ -27,21 +27,103 @@ for(const [key,list] of Object.entries(tags)){
   }
   $('tags').append(box);
 }
-const questions=[],bars=[];
-for(const [name,...items] of axes){
-  const box=document.createElement('fieldset');
-  box.append(element('legend',name));
+// 문항은 5칸 막대(라디오)다. 값은 0~4, 무응답은 ''이며 기존 저장 형식과 같다.
+const questions=[],steps=[{name:'플레이 스타일',box:$('styleStep')}];
+for(const [axis,[name,...items]] of axes.entries()){
+  const box=document.createElement('section'),heading=element('h2',name),score=element('span','');
+  box.className='step';box.hidden=true;heading.tabIndex=-1;
+  score.className='stepScore';heading.append(score);
+  box.append(heading,element('p','평소 경기에서 어느 정도 할 수 있는지 칸을 눌러 주세요. 모르면 비워 두어도 됩니다.'));
   for(const text of items){
-    const label=element('label',text),select=document.createElement('select');
-    select.add(new Option('미평가',''));
-    levels.forEach((level,i)=>select.add(new Option(i+' · '+level,String(i))));
-    label.append(select);box.append(label);questions.push(select);
+    const i=questions.length,row=document.createElement('div'),title=element('p',text);
+    const bar=document.createElement('div'),out=document.createElement('output'),clear=element('button','지우기');
+    row.className='question';title.id='q'+i;bar.className='rate';
+    bar.setAttribute('role','radiogroup');bar.setAttribute('aria-labelledby',title.id);
+    const inputs=levels.map((level,n)=>{
+      const label=document.createElement('label'),input=document.createElement('input');
+      input.type='radio';input.name='q'+i;input.value=n;input.setAttribute('aria-label',level);
+      label.title=level;label.append(input,element('span',''));bar.append(label);
+      return input;
+    });
+    const draw=()=>{
+      const value=inputs.findIndex(x=>x.checked);
+      inputs.forEach((x,n)=>x.parentNode.classList.toggle('on',n<=value));
+      out.textContent=value<0?'아직 답하지 않음':levels[value];
+      out.classList.toggle('done',value>=0);clear.hidden=value<0;
+    };
+    clear.type='button';clear.setAttribute('aria-label',text+' 답 지우기');
+    clear.onclick=()=>{
+      for(const x of inputs)x.checked=false;
+      inputs[0].focus();
+      form.dispatchEvent(new Event('input'));
+    };
+    const foot=document.createElement('div');foot.className='rateText';foot.append(out,clear);
+    row.append(title,bar,foot);box.append(row);
+    questions.push({title,draw,get value(){return inputs.find(x=>x.checked)?.value??''},
+      set value(v){inputs.forEach(x=>{x.checked=x.value===String(v)});draw()}});
   }
   $('questions').append(box);
-  const row=document.createElement('div'),bar=document.createElement('progress'),out=document.createElement('output');
-  row.className='metric';bar.max=100;bar.setAttribute('aria-label',name);
-  row.append(element('span',name),bar,out);$('bars').append(row);
-  bars.push({bar,out});
+  steps.push({name,box,axis,score});
+}
+let step=0;
+for(const [i,s] of steps.entries()){
+  const button=document.createElement('button');
+  button.type='button';button.onclick=()=>go(i,true);
+  button.append(element('b',String(i+1)),element('span',s.name));
+  s.button=button;$('steps').append(button);
+}
+function go(i,focus=false){
+  step=i;
+  steps.forEach((s,n)=>{
+    s.box.hidden=n!==i;
+    if(n===i)s.button.setAttribute('aria-current','step');else s.button.removeAttribute('aria-current');
+  });
+  $('prevStep').disabled=i===0;$('nextStep').hidden=i===steps.length-1;
+  if(!$('nextStep').hidden)$('nextStep').textContent='다음 · '+steps[i+1].name+' →';
+  $('save').classList.toggle('pill',i===steps.length-1);
+  if(!focus)return;
+  if(form.getBoundingClientRect().top<0)form.scrollIntoView();
+  steps[i].box.querySelector('h2').focus({preventScroll:true});
+}
+$('prevStep').onclick=()=>go(step-1,true);
+$('nextStep').onclick=()=>go(step+1,true);
+// 숨긴 단계의 필수 항목이 비어 있으면 그 단계를 먼저 연다.
+form.addEventListener('invalid',e=>{
+  const i=steps.findIndex(s=>s.box.contains(e.target));
+  if(i!==-1&&steps[i].box.hidden)go(i);
+},true);
+// 여섯 영역 그래프. 점수를 글자로도 적으며, 답하지 않은 영역을 0점으로 그리지 않는다.
+const svg=(tag,attrs,parent)=>{
+  const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+  parent.append(n);return n;
+};
+const spot=(i,r)=>{const a=(i*60-90)*Math.PI/180;return [160+r*Math.cos(a),148+r*Math.sin(a)].map(n=>n.toFixed(1))};
+function radar(values){
+  const root=$('radar'),size=88;
+  root.replaceChildren();
+  for(const ring of [25,50,75,100])svg('polygon',{class:'ring',points:axes.map((_,i)=>spot(i,size*ring/100).join()).join(' ')},root);
+  axes.forEach((_,i)=>{const [x2,y2]=spot(i,size);svg('line',{class:'ring',x1:160,y1:148,x2,y2},root)});
+  if(!values.includes(null))svg('polygon',{class:'area',points:values.map((v,i)=>spot(i,size*v/100).join()).join(' ')},root);
+  axes.forEach(([name],i)=>{
+    const v=values[i],[x,y]=spot(i,size+34);
+    const label=svg('text',{x,y:+y-3},root);label.textContent=name;
+    const number=svg('text',{x,y:+y+15,class:v===null?'empty':'value'},root);number.textContent=v===null?'미평가':v.toFixed(1);
+    if(v===null)return;
+    const [cx,cy]=spot(i,size*v/100);
+    svg('title',{},svg('circle',{cx,cy,r:5},root)).textContent=name+' '+v.toFixed(1)+'점';
+  });
+  root.setAttribute('aria-label','영역별 점수 · '+axes.map(([name],i)=>name+' '+(values[i]===null?'미평가':values[i].toFixed(1)+'점')).join(', '));
+}
+function focusAreas(values){
+  const rated=values.flatMap((v,i)=>v===null?[]:[v]),box=$('focus');
+  box.replaceChildren();
+  if(rated.length<2)return;
+  const high=Math.max(...rated),low=Math.min(...rated);
+  const names=v=>axes.filter((_,i)=>values[i]===v).map(a=>a[0]).join(', ');
+  const rows=high===low?[['영역별 차이','답한 영역의 점수가 모두 같습니다']]:[['가장 강한 영역',names(high)],['먼저 연습할 영역',names(low)]];
+  for(const [title,text] of rows){const row=document.createElement('div');row.append(element('dt',title),element('dd',text));box.append(row)}
+  if(rated.length<6)box.append(element('small','지금까지 답한 '+rated.length+'개 영역 기준'));
 }
 function answers(){return questions.map(q=>q.value===''?null:Number(q.value))}
 function read(){
@@ -56,13 +138,17 @@ function preview(){
   $('progress').textContent=count+' / 18 응답';
   $('grade').textContent=result.grade?'잠정 '+result.grade+' · '+grades[result.grade]:'미진단';
   $('total').textContent=result.grade?result.overall.toFixed(1)+' / 100점':'등급까지 '+(18-count)+'문항 남음';
-  $('confidence').textContent='자기보고 '+count+'건 · 실전 근거 0건 · 신뢰도 미검증 · '+result.rubricVersion;
-  result.dimensions.forEach((value,i)=>{
-    const {bar,out}=bars[i];
-    bar.hidden=value===null;
-    out.style.gridColumn='3';
-    if(value!==null)bar.value=value;
-    out.textContent=value===null?'미평가':value.toFixed(1);
+  $('confidence').textContent=count?'스스로 답한 결과입니다. 실제 경기 기록으로 확인한 점수는 아닙니다.':'문항에 답하면 영역별 점수가 그래프에 나타납니다.';
+  $('stepState').textContent=count+' / 18 문항 답함'+(result.grade?' · 잠정 '+result.grade:'');
+  for(const q of questions)q.draw();
+  radar(result.dimensions);focusAreas(result.dimensions);
+  steps.forEach((s,i)=>{
+    const done=i?a.slice(3*i-3,3*i).filter(x=>x!==null).length:0;
+    const complete=i?done===3:!!($('currentTier').value&&$('targetTier').value&&
+      ($('playText').value.trim()||form.querySelector('[name=attackTags]:checked,[name=defenseTags]:checked')));
+    s.button.classList.toggle('complete',complete);
+    s.button.setAttribute('aria-label',(i+1)+'단계 '+s.name+(i?' · 3문항 중 '+done+'개 답함':complete?' · 입력함':' · 입력 필요'));
+    if(i)s.score.textContent=result.dimensions[i-1]===null?done+' / 3':result.dimensions[i-1].toFixed(1)+'점';
   });
   const current=$('currentTier').value,target=$('targetTier').value;
   $('goal').textContent=current&&target?'목표 · '+goal(current,target):'';
@@ -72,7 +158,7 @@ function fill(entry){
   for(const k of fields)$(k).value=p?.[k]??'';
   for(const input of form.querySelectorAll('[type=checkbox]'))input.checked=p?.[input.name].includes(input.value)??false;
   questions.forEach((q,i)=>q.value=entry?.answers[i]??'');
-  questions[4].parentNode.firstChild.data=devices[device]+'로 수비 선수를 정확히 전환한다';
+  questions[4].title.textContent=devices[device]+'로 수비 선수를 정확히 전환한다';
   dirty=entry?.dirty??false;
   $('saved').textContent='';
   $('playText').setCustomValidity('');
@@ -102,6 +188,7 @@ $('history').onchange=e=>{
     e.target.value=e.target.dataset.last;return;
   }
   show(list().find(r=>r.profile.id===e.target.value));
+  if(!e.target.value)go(0);
 };
 form.oninput=()=>{
   dirty=true;$('saved').textContent='';$('playText').setCustomValidity('');preview();
@@ -177,4 +264,5 @@ form.onsubmit=async e=>{
     form.inert=$('devices').inert=$('history').disabled=$('save').disabled=false;
   }
 };
+go(0);
 load();

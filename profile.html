@@ -11,7 +11,9 @@
 <label>진단 이력 · 한국 시간<select id="history"><option value="">새 진단</option></select></label></div>
 <p id="notice" role="status"></p><button id="retry" hidden>다시 불러오기</button>
 <div class="diagnosis"><form id="profile" autocomplete="off">
-<h2>내 플레이 스타일</h2>
+<div class="stepTop"><div id="steps" role="group" aria-label="진단 단계"></div>
+<p id="stepState"></p></div>
+<section class="step" id="styleStep"><h2 tabindex="-1">플레이 스타일</h2>
 <div class="pair"><label>현재 티어<select id="currentTier" required></select></label><label>목표 티어<select id="targetTier" required></select></label></div>
 <p id="goal"></p>
 <div class="pair"><label>구단가치 (BP) · 선택<input id="budgetBp" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="100" placeholder="숫자만 입력"></label>
@@ -23,18 +25,22 @@
 <label>보유 선수<input id="roster" maxlength="500"></label>
 <label>개인기 활용<select id="frequency"><option value="">미입력</option><option>거의 없음</option><option>가끔</option><option>자주</option></select></label>
 <label>사용 중인 키 또는 버튼 설정<input id="bindings" maxlength="300"></label></details>
-<h2>6가지 경기 능력</h2>
-<p>각 문항에서 현재 수준을 선택하세요. 한 영역당 세 문항에 답하면 점수가 표시됩니다.</p>
+</section>
 <div id="questions"></div>
-<button class="pill" id="save" disabled>진단 기록 저장</button><p id="saved" role="status"></p>
+<div class="stepNav"><button type="button" id="prevStep">← 이전</button><button type="button" class="pill" id="nextStep">다음 →</button></div>
+<p class="saveHint">다 답하지 않아도 저장할 수 있습니다. 나중에 이어서 답하세요.</p>
+<button id="save" disabled>진단 기록 저장</button><p id="saved" role="status"></p>
 </form>
-<aside aria-label="진단 결과"><p><a href="coach.html">저장한 진단으로 맞춤 추천 보기 →</a></p><div class="result">
+<aside aria-label="진단 결과"><div class="result">
 <div class="resultTitle"><strong id="deviceLabel">키보드</strong><span id="progress"></span></div>
 <h2 id="grade" aria-live="polite">미진단</h2>
-<p id="total"></p><div id="bars"></div>
+<p id="total"></p>
+<svg id="radar" viewBox="0 0 320 296" role="img"></svg>
+<dl id="focus"></dl>
 <p id="confidence"></p>
 <details><summary>등급 산정 기준</summary><p>영역별 응답 평균 × 25를 계산한 뒤 여섯 영역에 같은 비중을 둡니다. 반올림 전 점수로 판정합니다.</p>
 <p>D 0 이상 · C 40 이상 · B 55 이상 · A 70 이상 · S 85 이상 · SS 95 이상</p>
-<p>공식 티어, 승률, BP는 등급에 영향을 주지 않습니다. 실제 경기 검증을 거치지 않은 자기평가입니다.</p></details></div>
+<p>공식 티어, 승률, BP는 등급에 영향을 주지 않습니다. 실제 경기 검증을 거치지 않은 자기평가입니다. (산정 기준 self-1)</p></details></div>
+<p><a href="coach.html">저장한 진단으로 맞춤 추천 보기 →</a></p>
 <p>저장할 때마다 새 기록이 남습니다. 이 브라우저의 <a href="review.html#backup">백업 및 복구</a>에서 진단도 함께 관리하세요.</p></aside>
 </div></main><script type="module" src="js/navigation.js"></script><script type="module" src="js/profile.js"></script></body></html>
