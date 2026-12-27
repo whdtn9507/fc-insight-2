@@ -178,6 +178,7 @@ async function load(){
   try{
     data=await transfer();
     history();
+    $('firstStep').hidden=!!data.profiles?.length;
     if(!data.profiles?.length){$('status').textContent='저장한 진단이 없습니다. 플레이 진단에서 성향을 먼저 저장하세요.';return}
     $('diagnosis').length=$('baseline').length=0;
     for(const p of [...data.profiles].sort((a,b)=>b.createdAt.localeCompare(a.createdAt))){

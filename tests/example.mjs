@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 export async function example({visit,ev,check}){
   await visit('index.html',390);
-  await check("document.querySelector('#case .go').getAttribute('href')==='example.html'&&document.querySelectorAll('.navPanel a[href=\"example.html\"]').length===2");
+  await check("document.querySelector('#case .go').getAttribute('href')==='example.html'&&!document.querySelector('.navPanel a[href=\"example.html\"]')");
   for(const width of [320,390,820,1024,1440]){
     await visit('example.html',width);
     await check("document.querySelectorAll('.pitchView>span').length===11&&document.querySelector('.marks').textContent==='분석 예시적용 후 기록 전'");

@@ -181,7 +181,7 @@ try{
        if(width<=800){
          await check("document.querySelector('header nav').offsetWidth===0&&document.getElementById('hamburger').offsetWidth>=44");
          await ev("document.getElementById('hamburger').click()");
-         await check("document.querySelector('#mobileMenu').open&&document.querySelectorAll('#mobileMenu nav a').length===15&&document.querySelector('#mobileMenu').scrollWidth<=innerWidth");
+         await check("document.querySelector('#mobileMenu').open&&document.querySelectorAll('#mobileMenu nav a').length===10&&document.querySelector('#mobileMenu').scrollWidth<=innerWidth");
          await ev("document.querySelector('#mobileMenu>button').click()");
        }
        if(page==='tactics'){
@@ -196,6 +196,7 @@ try{
          await check("!!document.querySelector('.matchReport')");
          await ev("document.querySelector('.matchReport').open=true;document.querySelector('.matchReport').scrollIntoView()");
        }
+       if(page==='analysis')await check("document.getElementById('firstStep').hidden&&document.querySelector('.nextStep').offsetHeight>0");
        if(page==='dashboard')await check("getComputedStyle(document.querySelector('.desk section')).animationName==='enter'");
        await check("document.documentElement.scrollWidth<=innerWidth");
        if([390,1440].includes(width)&&process.env.FC_SHOTS){
@@ -209,6 +210,7 @@ try{
    }
    assert.deepEqual(errors,[]);
  }
+ else if(process.argv.includes('--menu'))await (await import('./menu.mjs')).menu({visit,ev,check});
  else if(process.argv.includes('--example'))await (await import('./example.mjs')).example({visit,ev,check});
  else if(process.argv.includes('--growth'))await (await import('./growth.mjs')).growth({visit,ev,check});
  else if(process.argv.includes('--coach'))await (await import('./coach.mjs')).coach({visit,ev,check});

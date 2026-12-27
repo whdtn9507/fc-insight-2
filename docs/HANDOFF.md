@@ -84,6 +84,12 @@ Claude와 Codex가 진행한 점검, 수정, 게시 작업을 정리했다. 그 
 - 개인전술 코드는 미확인 표시를 유지한다. 구단주 영상은 공개하지 않는다.
 - 선수 위치는 `example.css`에 적는다. 서버 CSP가 HTML의 `style` 속성을 막는다.
 
+### 3-9. 2026-12-28 메뉴 정리 1단계
+
+- 세부 메뉴를 10개에서 5개로 줄였다. 진단·추천, 누적 분석·성장 리포트는 화면 위 탭으로 묶고 경기 복기·내 기록·백업은 경기 기록 한 메뉴로 합쳤다. **사용자 요청이므로 메뉴를 다시 늘리지 않는다.**
+- 메뉴와 다음 단계 연결은 `web/js/navigation.js`에서만 고친다. 백업 링크는 모든 화면 하단에 둔다.
+- 2단계(두 분석 화면의 겹치는 집계 통합)는 하지 않았다.
+
 ## 4. 바꿀 때 지켜야 할 것
 
 ### 추천 (`web/js/recommend.js`, `web/js/knowledge.js`)
@@ -131,7 +137,7 @@ node tests/check.mjs          기본 검사 38건
 node tests/head.mjs           공통 메뉴, 공유 정보, 글꼴 파일
 node tests/<이름>.mjs         assessment knowledge recommend formations rules stats growth-unit
 node tests/browser.mjs --v2 --final --analysis --region --ocr
-node tests/browser.mjs --profile      (--skills, --coach, --growth, --example, --contracts 0 도 각각 실행)
+node tests/browser.mjs --profile      (--skills, --coach, --growth, --example, --menu, --contracts 0 도 각각 실행)
 ```
 
 - 5210 포트를 쓰므로 사용자의 서버가 켜져 있으면 충돌한다. 서버를 임의로 끄지 말고, 프로젝트를 임시 폴더에 복사해 `server.mjs`, `ocr.mjs`, `tests`의 5210을 다른 포트로 바꿔 실행한다.

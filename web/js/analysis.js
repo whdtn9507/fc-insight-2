@@ -120,11 +120,11 @@ async function load(){
     versionSummary(versions,groups);
     renderSummary();
     chooseAfter(oldAfter);
-    $('report').hidden=!rows.length;
+    $('report').hidden=!rows.length;$('firstStep').hidden=!!rows.length;
     $('status').textContent=rows.length?'전체 '+rows.length+'경기 · 전술 미연결 '+(groups.get('none')?.length??0)+'경기':'저장한 경기가 없습니다. 첫 경기 복기를 작성해 주세요.';
   }catch{
     if(token!==loading)return;
-    $('report').hidden=true;
+    $('report').hidden=$('firstStep').hidden=true;
     $('status').textContent='기록을 불러오지 못했습니다. 저장 권한을 확인하고 다시 읽어 주세요.';
   }finally{if(token===loading)$('reload').disabled=false}
 }

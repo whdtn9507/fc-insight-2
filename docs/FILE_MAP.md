@@ -244,3 +244,6 @@ web/js/assessment.js — 진단 형식 v1·v2 검증(shapes). web/js/recommend.j
 
 ### 2026-12-28 전술 분석 예시
 web/example.html — 프랑스 4-2-1-3 분석 예시(고정 글). web/js/example.js — 상황 선택 버튼과 답변 전환. web/css/example.css — 평면형 전술판의 선수 위치, 비교표, 선택 영역. web/index.html의 #case와 web/css/landing.css의 .caseCard — 홈 카드. tests/example.mjs — 진입 경로, 선택, 겹침 검사(node tests/browser.mjs --example). 화면은 10개가 됐고 server.mjs 허용 목록, pages.mjs, tests/head.mjs에 추가했습니다.
+
+### 2026-12-28 메뉴 정리 1단계
+web/js/navigation.js — 메뉴 목록(groups), 화면 끝의 다음 단계(nextSteps), 하단 백업 링크. 메뉴 항목의 세 번째 값은 탭으로 묶인 화면, 묶음의 세 번째 값은 메뉴에 없는 같은 묶음 화면입니다. web/css/nav.css의 .pageTabs·.nextStep·.footBackup — 관련 스타일. 탭은 profile·coach·analysis·growth·review의 HTML에 있습니다. tests/menu.mjs — 메뉴 수, 탭, 연결 검사(node tests/browser.mjs --menu).
