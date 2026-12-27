@@ -1,47 +1,76 @@
 <!doctype html>
-<!-- analysis.html | analysis.js의 경기 누적 분석. 개인 기록만 읽고 예시와 섞지 않는다. -->
+<!-- analysis.html | 분석 리포트. analysis.js가 요약과 직접 비교를, pairing.js가 추천 전후와 진단 등급 변화를 맡는다. 개인 기록만 읽고 예시와 섞지 않는다. -->
 <html lang="ko"><head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>누적 분석 — FC Insight</title>
-<meta name="description" content="전술 버전별 승률과 득실점, 과제 달성률을 비교하세요."><meta name="theme-color" content="#101715"><meta property="og:type" content="website"><meta property="og:site_name" content="FC INSIGHT"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="누적 분석 — FC Insight"><meta property="og:description" content="전술 버전별 승률과 득실점, 과제 달성률을 비교하세요."><link rel="canonical" href="https://whdtn9507.github.io/fc-insight-2/analysis.html"><meta property="og:url" content="https://whdtn9507.github.io/fc-insight-2/analysis.html"><meta property="og:image" content="https://whdtn9507.github.io/fc-insight-2/share.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="FC INSIGHT 로고와 4-2-3-1 예시 전술판"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="icon.svg">
+<title>분석 리포트 — FC Insight</title>
+<meta name="description" content="전술별 승률과 득실점, 과제 결과를 한 화면에서 보고 전술을 바꾸기 전후를 비교하세요."><meta name="theme-color" content="#101715"><meta property="og:type" content="website"><meta property="og:site_name" content="FC INSIGHT"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="분석 리포트 — FC Insight"><meta property="og:description" content="전술별 승률과 득실점, 과제 결과를 한 화면에서 보고 전술을 바꾸기 전후를 비교하세요."><link rel="canonical" href="https://whdtn9507.github.io/fc-insight-2/analysis.html"><meta property="og:url" content="https://whdtn9507.github.io/fc-insight-2/analysis.html"><meta property="og:image" content="https://whdtn9507.github.io/fc-insight-2/share.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="FC INSIGHT 로고와 4-2-3-1 예시 전술판"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/demo.css"><link rel="stylesheet" href="css/review.css"><link rel="stylesheet" href="css/analysis.css">
 <link rel="stylesheet" href="css/studio.css"><link rel="stylesheet" href="css/nav.css"></head><body>
 <div class="sky"><header class="global"><a class="brand" href="index.html"><b></b>FC INSIGHT</a><nav aria-label="주요 메뉴"><div class="navGroup"><button aria-expanded="false">서비스 소개</button></div><div class="navGroup"><button aria-expanded="false">플레이 코칭</button></div><div class="navGroup current"><button aria-expanded="false">경기 분석</button></div></nav><a class="dashLink" href="dashboard.html">대시보드</a><button id="hamburger" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="mobileMenu" aria-haspopup="dialog"><span></span></button></header>
-<div class="intro"><div class="pageTabs" role="navigation" aria-label="분석 리포트"><a href="analysis.html" aria-current="page">누적 분석</a><a href="growth.html">성장 리포트</a></div><strong>개인 기록　 /　 전술과 과제</strong><h1>누적 경기 분석</h1>
-<p>경기당 득실과 직접 기록한 과제 결과를 살펴보세요.</p></div></div>
+<div class="intro"><div class="pageTabs" role="navigation" aria-label="분석 리포트"><a href="#overview">요약</a><a href="#change">전후 비교</a><a href="#tasks">과제</a><a href="#games">경기별</a></div><strong>개인 기록　 /　 전술과 과제</strong><h1>분석 리포트</h1>
+<p>저장한 경기를 모아 보고, 전술을 바꾸기 전후를 비교하세요.</p></div></div>
 <main>
 <div class="row"><p role="status" id="status">저장한 기록을 읽고 있습니다.</p><button id="reload">다시 읽기</button></div>
 <p id="firstStep" hidden><a class="pill" href="review.html">첫 경기 기록하기 →</a></p>
 <div id="report" hidden>
-<section><h2>경기 요약</h2>
-<label>집계 범위<select id="scope"></select></label>
+<section id="overview"><h2>경기 요약</h2>
+<div id="filters"><div class="pair"><label>전술 버전<select id="scope"></select></label>
+<label>기록 모드<select id="mode"></select></label></div>
+<details id="more"><summary>기간·장치 등 조건 더 고르기</summary>
+<div class="pair"><label>시작일 (한국 시간)<input type="date" id="from"></label><label>종료일 (한국 시간)<input type="date" id="to"></label></div>
+<div class="pair"><label>조작 장치<select id="device"></select></label><label>경기 유형<select id="matchType"></select></label></div>
+<label>패치<select id="patchId"></select></label>
+<button type="button" id="resetFilters">조건 모두 지우기</button></details>
+<p id="rangeError" role="alert"></p>
+<p class="hint" id="filterNote" role="status"></p></div>
 <div id="distribution"></div>
 <div id="summary" aria-live="polite"></div>
 <p class="hint">득점과 실점을 모두 입력한 경기만 승률과 평균에 포함합니다. 0:0은 무승부이며 —는 유효 표본이 없다는 뜻입니다.</p>
 </section>
-<section><h2>경기별 지표</h2>
-<p class="hint">선택한 범위에서 최근 수정한 20경기를 위에서부터 표시합니다. 실제 경기 순서와 다를 수 있습니다.</p>
-<label>표시할 지표<select id="chartMetric"></select></label>
-<div id="matchPlot" tabindex="0" role="region" aria-label="최근 수정한 경기별 수치" aria-live="polite"></div></section>
-<section><h2>경기별 비교</h2>
-<p class="hint">위 집계 범위에서 두 경기를 선택하세요. —는 비교할 수 없는 값입니다.</p>
-<div id="matchSelectors" class="pair"><label>경기 A<select id="matchA"></select></label><label>경기 B<select id="matchB"></select></label></div>
-<div id="matchDifference" aria-live="polite"></div></section>
 <section><h2>전술 버전별 누적 성적</h2>
 <label>비교할 경기당 평균<select id="versionMetric"></select></label>
-<p class="hint">비율은 경기별 비율의 산술평균입니다. 슛 성공률은 캡처 또는 직접 입력한 값만 사용합니다.</p>
+<p class="hint">위에서 고른 조건에 맞는 경기만 셉니다. 비율은 경기별 비율의 산술평균입니다. 슛 성공률은 캡처 또는 직접 입력한 값만 사용합니다.</p>
 <div id="versionTotals" aria-live="polite"></div></section>
-<section><h2>전술 변경 전후</h2>
-<p>같은 스쿼드의 두 버전을 비교합니다. 경기 순서와 관계없이 각 버전에 연결된 경기를 모두 집계합니다.</p>
+<section id="change"><h2>전술 변경 전후</h2>
+<label>비교 방법<select id="compareWay"><option value="direct">두 버전 직접 고르기</option><option value="paired">맞춤 추천 전후 · 같은 조건만</option></select></label>
+<div id="direct">
+<p>같은 스쿼드의 두 버전을 비교합니다. 위에서 고른 조건에 맞는 경기를 순서와 관계없이 모두 집계합니다.</p>
 <div id="compareControls" class="pair">
 <label>변경 전<select id="before"></select></label><label>변경 후<select id="after"></select></label></div>
 <label id="effectControl" hidden>변화를 볼 지표<select id="effectMetric"></select></label>
 <div id="effects" aria-live="polite"></div>
 <div id="comparison" aria-live="polite"></div>
 <p class="hint">차이는 변경 후에서 변경 전을 뺀 값입니다. 상대·조작 방식·경기 유형이 통제되지 않아 차이를 전술 효과로 단정할 수 없습니다.</p>
-</section>
-<section><h2>과제 적용 기록</h2>
-<p class="hint">경기 요약에서 선택한 범위를 따릅니다. 과제를 시험한 경기의 전술로 분류합니다. 달성률은 직접 달성 또는 미달성으로 판정한 경기만 사용합니다.</p>
-<div id="outcomes"></div><div id="trials"></div>
-</section>
 </div>
+<div id="paired" hidden>
+<p>장치·패치·경기 유형이 같은 경기만 비교합니다. 실전은 추천을 저장하기 전의 A와 저장한 뒤의 B를, 테스트는 순서와 관계없이 A와 B를 비교합니다. 위 조건 중 기간만 함께 적용합니다.</p>
+<p id="emptyPair">기존 전술을 기준으로 추천을 저장하면 비교할 수 있습니다. <a href="coach.html">맞춤 추천 →</a></p>
+<form id="experiment" hidden>
+<label>저장한 비교 조건<select id="presets"></select></label>
+<label>추천 버전 B<select id="linkId"></select></label>
+<div class="pair"><label>비교 방식<select id="compareMode"></select></label>
+<label>경기 유형<select id="compareType"></select></label></div>
+<label>판단 지표<select id="metric"></select></label>
+<p id="pairConditions"></p>
+<label>확인할 변화 한 가지<input id="hypothesis" required maxlength="500" placeholder="예: 측면 전환 후 득점 기회가 늘어날까?"></label>
+<button class="pill">비교 조건 저장</button><p role="status" id="experimentMsg"></p>
+</form>
+<div id="pairResult"></div></div>
+</section>
+<section id="tasks"><h2>과제 적용 기록</h2>
+<p class="hint">경기 요약에서 고른 전술과 조건을 따릅니다. 과제를 시험한 경기의 전술로 분류합니다. 달성률은 직접 달성 또는 미달성으로 판정한 경기만 사용합니다.</p>
+<div id="outcomes"></div><div id="trials"></div>
+<details id="feelings" hidden><summary>경기별 체감 문제와 상대 메모</summary><div id="issues"></div></details>
+</section>
+<section id="games"><h2>경기별 지표</h2>
+<p class="hint">고른 범위에서 최근 수정한 20경기를 위에서부터 표시합니다. 실제 경기 순서와 다를 수 있습니다.</p>
+<label>표시할 지표<select id="chartMetric"></select></label>
+<div id="matchPlot" tabindex="0" role="region" aria-label="최근 수정한 경기별 수치" aria-live="polite"></div></section>
+<section><h2>두 경기 비교</h2>
+<p class="hint">고른 범위에서 두 경기를 선택하세요. —는 비교할 수 없는 값입니다.</p>
+<div id="matchSelectors" class="pair"><label>경기 A<select id="matchA"></select></label><label>경기 B<select id="matchB"></select></label></div>
+<div id="matchDifference" aria-live="polite"></div></section>
+</div>
+<section id="progress" hidden><h2>진단 등급 변화</h2>
+<p class="hint">플레이 진단을 저장한 날을 기준으로 처음과 최근을 비교합니다. 위에서 기간을 고르면 함께 적용합니다.</p>
+<div id="changes"></div></section>
 </main><script type="module" src="js/analysis.js"></script><script type="module" src="js/navigation.js"></script></body></html>

@@ -54,3 +54,16 @@ th:first-child{width:28%}
 @media(max-width:540px){.plotRow{grid-template-columns:1fr 5em;gap:4px 10px}.plotRow div{grid-column:1/-1}.plotRow small{display:inline-block;margin-left:8px}}
 
 #matchPlot:focus-visible{outline:3px solid #174fd1;outline-offset:3px}
+
+/* 조건 선택, 추천 전후 비교, 진단 등급 변화. 탭에서 이동할 때 제목이 화면 위에 붙지 않게 한다. */
+main section{scroll-margin-top:12px}
+#filters{padding:4px 18px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:22px}
+#filters details{border-top:1px solid var(--line)}
+#filters .hint{margin:8px 0 0}
+#rangeError:empty,#pairConditions:empty{display:none}
+#rangeError,.unsorted{color:var(--loss)}
+#filters select:disabled,#filters input:disabled{opacity:.5}
+#pairResult:not(:empty){background:var(--panel);border-radius:14px;padding:clamp(14px,2vw,26px);margin-top:20px}
+:is(#pairResult,#changes) td small{display:block;font-size:12px}
+#feelings,#pairResult details{margin-top:14px}
+#changes table+table{margin-top:20px}
