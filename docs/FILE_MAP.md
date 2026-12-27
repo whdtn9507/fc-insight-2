@@ -241,3 +241,6 @@ web/js/profile.js — 구단가치 콤마(comma, formatBudget), 읽는 금액과
 
 ### 2026-12-26 진단의 주 포메이션
 web/js/assessment.js — 진단 형식 v1·v2 검증(shapes). web/js/recommend.js — fit-3 산식. web/js/profile.js — 주 포메이션 선택(화면 id는 mainFormation).
+
+### 2026-12-28 전술 분석 예시
+web/example.html — 프랑스 4-2-1-3 분석 예시(고정 글). web/js/example.js — 상황 선택 버튼과 답변 전환. web/css/example.css — 평면형 전술판의 선수 위치, 비교표, 선택 영역. web/index.html의 #case와 web/css/landing.css의 .caseCard — 홈 카드. tests/example.mjs — 진입 경로, 선택, 겹침 검사(node tests/browser.mjs --example). 화면은 10개가 됐고 server.mjs 허용 목록, pages.mjs, tests/head.mjs에 추가했습니다.

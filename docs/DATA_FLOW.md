@@ -175,3 +175,6 @@ reviews.context는 선택 사항입니다. observations에 상황·행동·반�
 
 ### 2026-12-26 진단의 주 포메이션
 새 진단은 schemaVersion 2로 저장합니다. v1의 tacticVersionId·bindings·roster·frequency를 빼고 formation(formation.js의 7개 이름 또는 null)을 넣었습니다. v1 기록은 변환하지 않고 그대로 읽고 백업·복원합니다. 화면에서 v1을 열면 연결했던 전술의 배치를 주 포메이션으로 보여 줍니다. IndexedDB v8과 백업 형식 /1~/6은 그대로입니다. 새 진단이 든 백업은 이 변경 이전 버전의 사이트에서 읽을 수 없습니다. 추천 화면은 주 포메이션과 배치가 같은 최신 전술을 기준 전술로 먼저 고릅니다.
+
+### 2026-12-28 전술 분석 예시
+example.html은 HTML에 적힌 고정 글만 보여 줍니다. IndexedDB를 열지 않고 입력값을 저장하지 않으며 맞춤 추천(recommend.js)과 연결하지 않습니다. 4-2-1-3은 이 화면에만 쓰고 formation.js의 7개 배치에는 넣지 않았습니다.

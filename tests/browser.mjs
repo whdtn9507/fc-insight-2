@@ -176,12 +176,12 @@ try{
    await check("!!document.querySelector('.matchReport[open]')");
    await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
    for(const width of [320,390,768,1024,1440,1920]){
-     for(const page of ['index','dashboard','review','tactics','analysis','profile','skills','coach','growth']){
+     for(const page of ['index','dashboard','review','tactics','analysis','profile','skills','coach','growth','example']){
        await visit(page+'.html',width);
        if(width<=800){
          await check("document.querySelector('header nav').offsetWidth===0&&document.getElementById('hamburger').offsetWidth>=44");
          await ev("document.getElementById('hamburger').click()");
-         await check("document.querySelector('#mobileMenu').open&&document.querySelectorAll('#mobileMenu nav a').length===14&&document.querySelector('#mobileMenu').scrollWidth<=innerWidth");
+         await check("document.querySelector('#mobileMenu').open&&document.querySelectorAll('#mobileMenu nav a').length===15&&document.querySelector('#mobileMenu').scrollWidth<=innerWidth");
          await ev("document.querySelector('#mobileMenu>button').click()");
        }
        if(page==='tactics'){
@@ -209,6 +209,7 @@ try{
    }
    assert.deepEqual(errors,[]);
  }
+ else if(process.argv.includes('--example'))await (await import('./example.mjs')).example({visit,ev,check});
  else if(process.argv.includes('--growth'))await (await import('./growth.mjs')).growth({visit,ev,check});
  else if(process.argv.includes('--coach'))await (await import('./coach.mjs')).coach({visit,ev,check});
  else if(process.argv.includes('--skills'))await (await import('./skills.mjs')).skills({visit,ev,check});

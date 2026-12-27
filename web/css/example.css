@@ -1,0 +1,104 @@
+/* example.css | example.html 전용. 내 전술과 같은 평면형 전술판, 비교표와 상황 선택. studio.css 색상을 사용한다. */
+.case{padding-bottom:40px}
+.case section{width:100%;margin:0;padding:clamp(40px,5vw,72px) 0;border-color:var(--line);overflow-wrap:anywhere}
+.case section>small{color:var(--mint);font-weight:700}
+.case h1{font:750 clamp(30px,3.6vw,50px)/1.25 Pretendard,sans-serif;letter-spacing:-.05em;margin:18px 0 8px}
+.case h1 span{white-space:nowrap}
+.case h2{font-size:clamp(25px,2.6vw,36px);line-height:1.3;margin:10px 0 18px}
+.case h3{font-size:20px;line-height:1.45;margin:0 0 10px}
+.case p,.case li{color:var(--dim);line-height:1.75;margin:0 0 14px}
+.case p strong{color:var(--fg)}
+.first{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;align-items:center}
+.first h2{font-size:20px;color:var(--mint);margin:28px 0 8px}
+.first>div>p{font-size:17px}
+.marks{display:flex;flex-wrap:wrap;gap:8px}
+.marks span{padding:4px 12px;border:1px solid #688278;border-radius:20px;font-size:14px;font-weight:650;color:var(--fg)}
+.marks span+span{border-color:var(--loss);color:var(--loss)}
+.facts{margin:22px 0 0}
+.facts div{display:grid;grid-template-columns:105px 1fr;padding:12px 0;border-top:1px solid var(--line)}
+.facts dt{color:var(--mint);font-weight:650}
+.facts dd{margin:0}
+.plan{margin:0;padding:22px 5%;border:1px solid #335644;border-radius:18px;background:radial-gradient(ellipse at 50% 50%,#235843,transparent 73%),#142b23}
+.pitchView{position:relative;max-width:500px;margin:auto}
+.pitchView svg{display:block;width:100%}
+.pitchView>span{position:absolute;transform:translate(-50%,-22px);display:grid;justify-items:center;gap:11px;font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;color:#fff;text-shadow:0 1px 3px #0b1a13}
+/* 서버 CSP가 HTML의 style 속성을 막으므로 위치는 여기에 적는다. */
+.pitchView [data-position=ST]{left:50%;top:24.5%}
+.pitchView [data-position=LW]{left:16%;top:35%}
+.pitchView [data-position=RW]{left:84%;top:35%}
+.pitchView [data-position=CAM]{left:50%;top:49%}
+.pitchView [data-position=LDM]{left:29%;top:61%}
+.pitchView [data-position=RDM]{left:71%;top:61%}
+.pitchView [data-position=LB]{left:11%;top:79.5%}
+.pitchView [data-position=LCB]{left:31%;top:81%}
+.pitchView [data-position=RCB]{left:69%;top:81%}
+.pitchView [data-position=RB]{left:89%;top:79.5%}
+.pitchView [data-position=GK]{left:50%;top:90%}
+.pitchView b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#b1f3cf;color:#132b21;font-size:13px;font-weight:850;text-shadow:none;box-shadow:0 4px 0 #489b79}
+.pitchView .gk b{background:#ffdb97;box-shadow:0 4px 0 #a88644}
+.pitchView .one b{outline:3px solid #ffda94;outline-offset:2px}
+.pitchView .two b{outline:3px solid #9fcbff;outline-offset:2px}
+.pitchView .three b{outline:3px solid #fff;outline-offset:2px}
+.plan figcaption{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:26px;font-size:14px}
+.plan figcaption span:before{content:'';display:inline-block;width:18px;border-top:3px dashed;margin-right:7px;vertical-align:middle}
+.plan figcaption .one:before{color:#ffda94}
+.plan figcaption .two:before{color:#9fcbff}
+.plan figcaption .three:before{color:#fff}
+blockquote{margin:0 0 20px;padding:22px 26px;border-left:4px solid var(--mint);border-radius:0 12px 12px 0;background:var(--panel);font-size:18px;line-height:1.8}
+.case details{border-top:1px solid var(--line)}
+.case details:last-of-type{border-bottom:1px solid var(--line)}
+.case summary{padding:14px 0;font-size:17px}
+.case table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:15px;line-height:1.6}
+.case thead{background:var(--panel)}
+.case :is(th,td){padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);color:var(--fg)}
+.case thead th{color:var(--dim);font-size:14px}
+.case td:last-child{color:var(--dim)}
+.case .team :is(th,td):nth-child(-n+3){white-space:nowrap}
+.case .eleven :is(th,td):nth-child(3){white-space:nowrap}
+.case .changed{background:#1d3a2e}
+.changed td b{margin-left:6px;padding:2px 8px;border-radius:6px;background:var(--mint);color:#10281e;font-size:13px}
+.scenes,.changes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.changes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.case article{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.case article p:last-child{margin:0}
+.scenes b{margin-right:8px;padding:3px 10px;border-radius:6px;background:var(--mint);color:#10281e;font-size:14px}
+.scenes b.lost{background:var(--loss)}
+.case .so{color:var(--fg)}
+.case .care{color:var(--loss)}
+.swap{display:grid;gap:4px}
+.case .swap strong{color:var(--mint)}
+.case .note{padding:18px 20px;border:1px solid #80664a;border-radius:12px;margin:0 0 24px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.pick>div:first-child{display:grid;gap:8px}
+.case .pick button{min-height:52px;padding:12px 16px;text-align:left;color:var(--fg);background:none;border:1px solid #688278;border-radius:10px;font-weight:600;line-height:1.45}
+.case .pick button:hover{border-color:var(--mint)}
+.case .pick button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#10261c}
+.answer{display:grid;align-items:center;padding:24px;border-radius:14px;background:#182c24}
+.answer h3{font-size:24px;color:var(--mint)}
+.case .answer p{margin:0;font-size:17px;color:var(--fg)}
+kbd{display:inline-block;min-width:30px;padding:1px 8px;border:1px solid #688278;border-bottom-width:3px;border-radius:6px;background:var(--lift);color:var(--fg);font:700 15px/1.6 Pretendard,sans-serif;text-align:center}
+.case p>a{display:inline-block;min-height:44px;padding:9px 0;font-weight:650}
+.keys a{margin-left:10px}
+.case ul{padding-left:20px}
+.case .last{text-align:center;border:0}
+.last>div{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:24px}
+.last a:not(.pill){display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+@media(max-width:900px){.first,.changes{grid-template-columns:minmax(0,1fr);gap:28px}.changes{gap:14px}.plan{width:100%;max-width:560px;margin:auto}}
+@media(max-width:700px){
+ .scenes,.pick{grid-template-columns:minmax(0,1fr)}
+ .plan{padding:16px 10px}
+ .pitchView>span{font-size:12px;gap:9px;transform:translate(-50%,-19px)}
+ .pitchView b{width:38px;height:38px;font-size:12px}
+ .case article{padding:18px}
+ blockquote{padding:18px;font-size:17px}
+ .answer{min-height:170px}
+ /* 좁은 화면에서는 표의 한 행을 카드처럼 세로로 읽는다. */
+ .case table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .case table :is(tbody,tr,th,td){display:block}
+ .case tr{padding:12px;border-bottom:1px solid var(--line)}
+ .case tbody :is(th,td){padding:2px 0;border:0}
+ .case tbody td{display:grid;grid-template-columns:56px minmax(0,1fr)}
+ .case tbody td:before{content:attr(data-name);color:var(--dim)}
+ .case .team .changed td:nth-child(3){grid-template-columns:56px auto 1fr;justify-items:start}
+}
+@media(forced-colors:active){.case .pick button[aria-pressed=true]{border-width:4px}}

@@ -54,7 +54,7 @@ export async function finalQA({visit,check,call,ev,pause}){
   await key('Tab',9);
   await check('document.activeElement.id==="hamburger"');
   await key('Enter',13);
-  await check('document.querySelector("#mobileMenu").open&&document.querySelectorAll("#mobileMenu nav a").length===14');
+  await check('document.querySelector("#mobileMenu").open&&document.querySelectorAll("#mobileMenu nav a").length===15');
   await key('Escape',27);
   await check('document.activeElement.id==="hamburger"&&!document.querySelector("#mobileMenu").open');
   await visit('dashboard.html',1440);

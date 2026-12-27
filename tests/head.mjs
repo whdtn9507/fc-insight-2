@@ -1,7 +1,7 @@
-// head.mjs | 9개 HTML의 공통 메뉴가 navigation.js와 같은지, 검색·공유 정보, 아이콘, 공유 이미지가 있는지 검사한다.
+// head.mjs | 10개 HTML의 공통 메뉴가 navigation.js와 같은지, 검색·공유 정보, 아이콘, 공유 이미지가 있는지 검사한다.
 import {existsSync,readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-const pages='index dashboard review tactics analysis profile skills coach growth'.split(' ');
+const pages='index dashboard review tactics analysis profile skills coach growth example'.split(' ');
 const names=[...readFileSync('web/js/navigation.js','utf8').matchAll(/^ \['([^']+)',\[\[/gm)].map(m=>m[1]);
 assert.equal(names.length,3);
 const seen=new Set();
@@ -25,4 +25,4 @@ const png=readFileSync('web/share.png');
 assert.equal(png.toString('latin1',1,4),'PNG');
 assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630]);
 assert.ok(png.length<1e6);
-console.log('PASS 9 headers, fonts, descriptions, share tags and icon');
+console.log('PASS 10 headers, fonts, descriptions, share tags and icon');

@@ -1,6 +1,6 @@
 # FC INSIGHT 2.0 인수인계
 
-기준일 2026-12-25. 다음 작업자(Codex, Claude 등)가 이 파일부터 읽고 이어받기 위한 문서다.
+기준일 2026-12-28. 다음 작업자(Codex, Claude 등)가 이 파일부터 읽고 이어받기 위한 문서다.
 Claude와 Codex가 진행한 점검, 수정, 게시 작업을 정리했다. 그 이전의 개발 과정은 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)에 있다.
 
 ## 1. 현재 상태
@@ -19,7 +19,7 @@ Claude와 Codex가 진행한 점검, 수정, 게시 작업을 정리했다. 그 
 
 - 외부 패키지 없는 HTML·CSS·ES 모듈. Node.js 24 이상 필요.
 - 로컬 실행: `실행.bat` 또는 `node server.mjs`, 주소는 http://127.0.0.1:5210/
-- 화면 9개(`web/*.html`): index 홈, dashboard 대시보드, profile 플레이 진단, coach 맞춤 추천, tactics 전술판, skills 조작법, review 경기 복기, analysis 경기 분석, growth 성장 리포트
+- 화면 10개(`web/*.html`): index 홈, dashboard 대시보드, profile 플레이 진단, coach 맞춤 추천, tactics 전술판, skills 조작법, review 경기 복기, analysis 경기 분석, growth 성장 리포트, example 전술 분석 예시
 - 사용자 기록은 브라우저 IndexedDB `fc-insight-2`(v8)에만 저장된다. 서버로 보내지 않는다.
 - 백업 JSON 형식은 `fc-insight-2/1`~`/6`을 읽는다.
 - 캡처 판독은 로컬 전용 Windows OCR(`ocr.mjs`, `recognize.ps1`)이다. 공개본에는 없다.
@@ -78,6 +78,12 @@ Claude와 Codex가 진행한 점검, 수정, 게시 작업을 정리했다. 그 
 - LM·RM이 LAM·RAM으로 표시되던 줄을 고쳤다. 포지션을 직접 고르면 그 자리로 이동하거나 맡은 선수와 교환한다.
 - 전술판은 홈과 같은 색의 원형 선수로 표시한다. 사용자 요청으로 **입력한 선수 이름만 원 아래에 표시**한다(한때 뺐다가 다시 넣음). 시즌과 급여는 사용자가 추후 추가할 예정이라고 했으며 아직 만들지 않았다. 표시할 때 이름 아래 한 줄을 더 쓰려면 전술판 높이를 함께 늘려야 한다.
 
+### 3-8. 2026-12-28 전술 분석 예시
+
+- 고정 글 화면 `web/example.html`과 홈 카드, 메뉴 항목을 추가했다. 저장 기록과 추천 계산은 쓰지 않는다.
+- 개인전술 코드는 미확인 표시를 유지한다. 구단주 영상은 공개하지 않는다.
+- 선수 위치는 `example.css`에 적는다. 서버 CSP가 HTML의 `style` 속성을 막는다.
+
 ## 4. 바꿀 때 지켜야 할 것
 
 ### 추천 (`web/js/recommend.js`, `web/js/knowledge.js`)
@@ -91,7 +97,7 @@ Claude와 Codex가 진행한 점검, 수정, 게시 작업을 정리했다. 그 
 
 ### 화면
 
-- 상위 메뉴 이름을 바꾸면 `navigation.js`와 9개 HTML의 `header`를 함께 고친다. `tests/head.mjs`가 일치 여부를 검사한다.
+- 상위 메뉴 이름을 바꾸면 `navigation.js`와 10개 HTML의 `header`를 함께 고친다. `tests/head.mjs`가 일치 여부를 검사한다.
 - 대시보드 header의 `#toggle`과 `#menu`는 `demo.js`와 테스트가 사용하므로 지우지 않는다.
 - 새 정적 파일을 추가하면 `server.mjs`의 허용 목록과 형식, `pages.mjs`의 복사 대상, `tests/check.mjs`를 확인한다. 공개본 검사 서버는 파일 이름에 영문, 숫자, 하이픈만 허용한다.
 
@@ -125,7 +131,7 @@ node tests/check.mjs          기본 검사 38건
 node tests/head.mjs           공통 메뉴, 공유 정보, 글꼴 파일
 node tests/<이름>.mjs         assessment knowledge recommend formations rules stats growth-unit
 node tests/browser.mjs --v2 --final --analysis --region --ocr
-node tests/browser.mjs --profile      (--skills, --coach, --growth, --contracts 0 도 각각 실행)
+node tests/browser.mjs --profile      (--skills, --coach, --growth, --example, --contracts 0 도 각각 실행)
 ```
 
 - 5210 포트를 쓰므로 사용자의 서버가 켜져 있으면 충돌한다. 서버를 임의로 끄지 말고, 프로젝트를 임시 폴더에 복사해 `server.mjs`, `ocr.mjs`, `tests`의 5210을 다른 포트로 바꿔 실행한다.
@@ -150,7 +156,7 @@ $env:FC_PAGES_DIR='pages-dist/release-efd5b18'; node tests/browser.mjs --pages
 
 4. `gh-pages` 브랜치를 별도 worktree로 열어 루트 내용을 빌드 결과와 같게 만든다. 빌드에 없는 옛 파일은 지운다.
 5. 커밋하고 `gh-pages`에 푸시한다. 강제 푸시는 필요 없다.
-6. 1분가량 뒤 공개 파일이 빌드와 같은지 비교하고 9개 화면을 390px와 1440px 폭에서 확인한다. 줄바꿈(CRLF, LF) 차이는 무시한다.
+6. 1분가량 뒤 공개 파일이 빌드와 같은지 비교하고 10개 화면을 390px와 1440px 폭에서 확인한다. 줄바꿈(CRLF, LF) 차이는 무시한다.
 
 ## 7. 확인하지 못한 것과 남은 일
 

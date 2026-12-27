@@ -33,7 +33,7 @@ for(const dir of ['js','css']){
     write(name,s);
   }
 }
-for(const page of ['index','dashboard','tactics','review','analysis','profile','skills','coach','growth']){
+for(const page of ['index','dashboard','tactics','review','analysis','profile','skills','coach','growth','example']){
   let html=readFileSync('web/'+page+'.html','utf8')
     .replace(/media\/sample-\d.jpg/g,'pitch.svg').replace('실점 장면 보기　00:10','실점 분석 보기')
     .replace('<link rel="icon"',`<link rel="canonical" href="${site+(page==='index'?'':page+'.html')}"><meta property="og:url" content="${site+(page==='index'?'':page+'.html')}">${share}<link rel="icon"`)
