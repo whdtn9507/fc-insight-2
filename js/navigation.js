@@ -1,9 +1,9 @@
 // navigation.js | 전체 화면의 메뉴와 대시보드 진입. HTML의 닫힌 메뉴에 하위 항목을 채운다.
-// 상위 메뉴 이름을 바꾸면 9개 HTML의 header도 함께 고친다. tests/head.mjs가 일치 여부를 검사한다.
+// 상위 메뉴 이름을 바꾸면 10개 HTML의 header도 함께 고친다. tests/head.mjs가 일치 여부를 검사한다.
 const header=document.querySelector('header'),nav=header.querySelector('nav');
 const groups=[
  ['서비스 소개',[['서비스 소개','index.html#intro'],['이용 방법','index.html#how'],['간편 진단','index.html#try'],['주요 기능','index.html#features'],['자주 묻는 질문','index.html#faq']]],
- ['플레이 코칭',[['플레이 진단','profile.html'],['맞춤 전술 추천','coach.html'],['내 전술','tactics.html'],['조작법','skills.html']]],
+ ['플레이 코칭',[['플레이 진단','profile.html'],['맞춤 전술 추천','coach.html'],['내 전술','tactics.html'],['조작법','skills.html'],['전술 분석 예시','example.html']]],
  ['경기 분석',[['경기 복기','review.html'],['내 기록','review.html#history'],['누적 경기 분석','analysis.html'],['성장 리포트','growth.html'],['백업 및 복원','review.html#backup']]]
 ];
 const page=location.pathname.split('/').pop()||'index.html';

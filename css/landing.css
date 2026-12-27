@@ -61,6 +61,13 @@ dialog{color:inherit;border:0}
 .caseBox svg{width:100%;max-width:430px;justify-self:center}
 .caseBox h3{margin:14px 0}
 .caseBox p{margin-bottom:0}
+/* 전술 분석 예시 카드 · 상세 내용은 example.html */
+.caseCard{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:6%;margin-top:20px;padding:clamp(24px,4vw,48px) 4%;background:#182c24;border-radius:16px}
+.landing .caseCard h2{font-size:clamp(28px,3vw,42px);margin:0 0 14px}
+.landing .caseCard .caseTags{color:var(--mint);font-weight:650}
+.caseCard .go{margin-top:14px}
+.caseCard svg{width:100%;max-width:430px;justify-self:center}
+@media(max-width:900px){.caseCard{grid-template-columns:1fr;gap:24px}}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;list-style:none;padding:0;margin:42px 0 0;counter-reset:stage}
 .steps li{counter-increment:stage;border-top:1px solid var(--line);padding-top:16px}
 .steps li:before{content:counter(stage,decimal-leading-zero);display:block;font-weight:750;color:var(--mint);margin-bottom:10px}
