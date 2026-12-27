@@ -4,7 +4,7 @@ const header=document.querySelector('header'),nav=header.querySelector('nav');
 const groups=[
  ['서비스 소개',[['서비스 소개','index.html#intro'],['이용 방법','index.html#how'],['간편 진단','index.html#try'],['주요 기능','index.html#features'],['자주 묻는 질문','index.html#faq']]],
  ['플레이 코칭',[['맞춤 전술 찾기','profile.html',['coach.html']],['내 전술','tactics.html'],['조작법','skills.html']],['example.html']],
- ['경기 분석',[['경기 기록','review.html'],['분석 리포트','analysis.html',['growth.html']]]]
+ ['경기 분석',[['경기 기록','review.html'],['분석 리포트','analysis.html']]]
 ];
 // 메뉴 항목의 세 번째 값은 화면 위 탭으로 묶인 주소, 묶음의 세 번째 값은 메뉴에 없지만 같은 묶음인 주소다.
 // 화면 끝의 다음 단계. 진단 → 추천 → 전술 → 경기 기록 → 분석 순서로 잇는다.
@@ -14,8 +14,7 @@ const nextSteps={
  'tactics.html':['전술을 저장했다면 경기 결과를 남겨 보세요.','경기 기록하기','review.html'],
  'skills.html':['경기에서 써 봤다면 결과를 남겨 보세요.','경기 기록하기','review.html'],
  'review.html':['기록이 쌓이면 전술별 결과를 비교할 수 있어요.','분석 리포트 보기','analysis.html'],
- 'analysis.html':['바꾸고 싶은 점을 찾았다면 새 플레이를 골라 보세요.','맞춤 추천 보기','coach.html'],
- 'growth.html':['바꾸고 싶은 점을 찾았다면 새 플레이를 골라 보세요.','맞춤 추천 보기','coach.html']
+ 'analysis.html':['바꾸고 싶은 점을 찾았다면 새 플레이를 골라 보세요.','맞춤 추천 보기','coach.html']
 };
 const page=location.pathname.split('/').pop()||'index.html';
 function element(tag,text=''){const n=document.createElement(tag);n.textContent=text;return n}
@@ -96,8 +95,9 @@ trigger.onclick=()=>{dialog.showModal();trigger.setAttribute('aria-expanded','tr
 dialog.onclick=e=>{if(e.target===close||e.target.closest('a'))dialog.close()};
 dialog.onclose=()=>trigger.setAttribute('aria-expanded','false');
 matchMedia('(max-width:900px)').onchange=e=>{if(!e.matches)dialog.close()};
+// 접힌 칸으로 바로 들어오면 펼쳐서 보여 준다.
 function backup(){
-  const b=document.getElementById('backup');
-  if(b&&location.hash==='#backup'){b.open=true;b.scrollIntoView()}
+  const b=['#backup','#situation'].includes(location.hash)&&document.querySelector('details'+location.hash);
+  if(b){b.open=true;b.scrollIntoView()}
 }
 window.addEventListener('hashchange',backup);backup();

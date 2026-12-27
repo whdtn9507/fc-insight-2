@@ -1,8 +1,8 @@
 // menu.mjs | 줄인 메뉴 5개, 묶은 화면의 탭, 다음 단계 버튼, 백업 링크가 모든 폭에서 이어지는지 검사한다.
 import assert from 'node:assert/strict';
-const flow={profile:'coach',coach:'tactics',tactics:'review',skills:'review',review:'analysis',analysis:'coach',growth:'coach'};
-const place={profile:['플레이 코칭','맞춤 전술 찾기'],coach:['플레이 코칭','맞춤 전술 찾기'],tactics:['플레이 코칭','내 전술'],skills:['플레이 코칭','조작법'],example:['플레이 코칭',null],review:['경기 분석','경기 기록'],analysis:['경기 분석','분석 리포트'],growth:['경기 분석','분석 리포트'],dashboard:[null,null]};
-const pairs=[['profile','coach'],['analysis','growth']];
+const flow={profile:'coach',coach:'tactics',tactics:'review',skills:'review',review:'analysis',analysis:'coach'};
+const place={profile:['플레이 코칭','맞춤 전술 찾기'],coach:['플레이 코칭','맞춤 전술 찾기'],tactics:['플레이 코칭','내 전술'],skills:['플레이 코칭','조작법'],example:['플레이 코칭',null],review:['경기 분석','경기 기록'],analysis:['경기 분석','분석 리포트'],dashboard:[null,null]};
+const pairs=[['profile','coach']];
 export async function menu({visit,ev,check}){
   for(const width of [320,390,1024,1440])for(const [page,[group,item]] of Object.entries(place)){
     await visit(page+'.html',width);
@@ -19,7 +19,7 @@ export async function menu({visit,ev,check}){
     assert.equal(got.next,flow[page]?flow[page]+'.html':null,at);
     assert.equal(got.backup,1,at);
     const pair=pairs.find(p=>p.includes(page));
-    const tabs=pair?pair.map(p=>[p+'.html',p===page?'page':null,true]):page==='review'?['#review','#history','#backup'].map(h=>[h,null,true]):[];
+    const tabs=pair?pair.map(p=>[p+'.html',p===page?'page':null,true]):page==='review'?['#review','#situation','#history','#backup'].map(h=>[h,null,true]):page==='analysis'?['#overview','#change','#tasks','#games'].map(h=>[h,null,false]):[];
     assert.deepEqual(got.tabs,tabs,at);
     // 진단이 없으면 막다른 화면 대신 진단과 예시로 안내한다.
     if(page==='coach'||page==='analysis'){
@@ -34,6 +34,8 @@ export async function menu({visit,ev,check}){
   await visit('review.html',390);
   await ev("document.querySelector('.pageTabs a[href=\"#backup\"]').click()");
   await check("document.getElementById('backup').open");
+  await visit('growth.html',390);
+  await check("location.pathname.endsWith('/analysis.html')&&document.querySelector('.pageTabs').hidden");
   await visit('index.html',390);
   await check("!document.querySelector('.footBackup')&&document.querySelector('footer a[href=\"review.html#backup\"]')");
   console.log('PASS menu');

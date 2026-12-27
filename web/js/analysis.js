@@ -1,17 +1,53 @@
 import {performanceChart} from './performance.js';
 // analysis.js | backup.js의 일관된 읽기와 stats.js 집계를 연결한다. 결과를 DB에 쓰지 않는다.
+// 조건을 고르지 않으면 기록 모드를 분류하지 않은 경기도 모두 센다. 조건을 고르면 해당 정보가 없는 경기는 빠지며 건수를 알린다.
 import {overview,effects} from './insights.js';
 import {matchComparison,versionSummary} from './comparison.js';
 import {metrics as titles,percent} from './match-data.js';
 import {transfer} from './backup.js';
 import {summarize,difference,labels} from './stats.js';
 import {versionName} from './storage.js';
+import {modes,devices,types,filterRows} from './growth.js';
+import {fill,when,patchList,complete} from './records.js';
+import {renderPairs} from './pairing.js';
 const $=id=>document.getElementById(id);
 const scope=$('scope'),before=$('before'),after=$('after');
 const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
 const format=(x,unit='')=>Number.isFinite(x)?Number(x.toFixed(2))+unit:'—';
 const wdl=s=>s.n?s.wins+'승 '+s.draws+'무 '+s.losses+'패':'—';
-let rows=[],versions=[],groups=new Map();
+let rows=[],versions=[],groups=new Map(),all=[],data=null;
+const conditions=['mode','device','matchType','patchId','from','to'];
+function pick(){
+  const f=Object.fromEntries(conditions.map(k=>[k,$(k).value]));
+  // 분류하지 않은 경기에는 장치·유형·시각 정보가 없어 다른 조건과 함께 고를 수 없다.
+  const plain=f.mode==='none';
+  for(const k of conditions.slice(1))$(k).disabled=plain;
+  const reversed=!plain&&f.from&&f.to&&f.from>f.to;
+  $('rangeError').textContent=reversed?'종료일을 시작일 이후로 설정하세요. 기간은 적용하지 않았습니다.':'';
+  if(plain||reversed)f.from=f.to='';
+  const active=!plain&&Object.values(f).some(Boolean);
+  rows=plain?all.filter(r=>!r.context):active?filterRows(all,f):all;
+  const missing=all.filter(r=>!r.context).length;
+  $('filterNote').textContent=(plain||active)?'전체 '+all.length+'경기 중 '+rows.length+'경기를 봅니다.'+
+    (active&&missing?' 기록 모드를 분류하지 않은 '+missing+'경기는 조건을 알 수 없어 빠졌습니다.':'')+
+    (f.from||f.to?' 실제 경기 시각을 적지 않은 경기도 빠집니다.':''):'저장한 모든 경기를 봅니다. 기록 모드를 분류하지 않은 경기도 포함합니다.';
+  groups=new Map();
+  const ids=new Set(versions.map(v=>v.id));
+  for(const row of rows){
+    const key=ids.has(row.versionId)?row.versionId:'none';
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(row);
+  }
+  fill(scope,[['all','전체 경기'],...versions.map(v=>[v.id,versionName(v)+' · '+(groups.get(v.id)?.length??0)+'경기']),['none','전술 미연결']]);
+  versionSummary(versions,groups);
+  renderSummary();
+  renderComparison();
+  renderPairs(complete(data),{from:f.from,to:f.to});
+}
+function way(){
+  $('direct').hidden=$('compareWay').value!=='direct';
+  $('paired').hidden=!$('direct').hidden;
+}
 function renderSummary(){
   const selected=scope.value==='all'?rows:groups.get(scope.value)??[];
   const s=summarize(selected);
@@ -42,6 +78,9 @@ function renderSummary(){
     if(r.trial.note)item.append(node('p',r.trial.note));
     $('trials').append(item);
   }
+  const notes=selected.filter(r=>r.context&&(r.context.problem||r.context.opponent));
+  $('feelings').hidden=!notes.length;
+  $('issues').replaceChildren(...notes.map(r=>node('p',[r.title,modes[r.context.mode],when(r.context.playedAt),r.context.problem,r.context.opponent&&'상대 '+r.context.opponent].filter(Boolean).join(' · '))));
   if(!$('trials').childElementCount)$('trials').append(node('p','연결한 과제가 없습니다. 경기 복기에서 지난 과제를 선택해 주세요.'));
 }
 function renderComparison(){
@@ -85,55 +124,57 @@ function renderComparison(){
   }
   area.append(table);
 }
-function chooseAfter(preferred){
+function pickAfter(preferred){
   const base=versions.find(v=>v.id===before.value);
   const candidates=versions.filter(v=>base&&v.squadId===base.squadId&&v.number>base.number);
   after.replaceChildren(...candidates.map(v=>new Option(versionName(v),v.id)));
   if(candidates.some(v=>v.id===preferred))after.value=preferred;
-  renderComparison();
+}
+function reveal(){
+  // 예전 성장 리포트의 추천 전후 비교 주소로 들어오면 그 비교 방법을 연다.
+  if(location.hash==='#paired'){$('compareWay').value='paired';way()}
+  const target=location.hash&&$(location.hash.slice(1));
+  if(target?.offsetHeight)target.scrollIntoView();
 }
 let loading=0;
 async function load(){
   const token=++loading;
   $('reload').disabled=true;
   try{
-    const data=await transfer();
+    const read=await transfer();
     if(token!==loading)return;
-    rows=data.reviews.sort((a,b)=>b.updated-a.updated);
+    data=read;
+    all=data.reviews.sort((a,b)=>b.updated-a.updated);
     versions=data.versions.sort((a,b)=>b.created-a.created);
-    groups=new Map();
-    const ids=new Set(versions.map(v=>v.id));
-    for(const row of rows){
-      const key=ids.has(row.versionId)?row.versionId:'none';
-      if(!groups.has(key))groups.set(key,[]);
-      groups.get(key).push(row);
-    }
-    const previous=scope.value,oldBefore=before.value,oldAfter=after.value;
-    scope.replaceChildren(new Option('전체 경기','all'),...versions.map(v=>new Option(versionName(v)+' · '+(groups.get(v.id)?.length??0)+'경기',v.id)),new Option('전술 미연결','none'));
-    if([...scope.options].some(o=>o.value===previous))scope.value=previous;
+    const oldBefore=before.value,oldAfter=after.value;
+    fill($('mode'),[...Object.entries(modes),['none','분류 안 함']],'전체');
+    fill($('device'),Object.entries(devices),'전체');fill($('matchType'),types.map(t=>[t,t]),'전체');fill($('patchId'),patchList,'전체');
     const maximum=new Map();
     for(const v of versions)maximum.set(v.squadId,Math.max(maximum.get(v.squadId)??0,v.number));
     const choices=versions.filter(v=>v.number<maximum.get(v.squadId));
     before.replaceChildren(...choices.map(v=>new Option(versionName(v),v.id)));
     if(choices.some(v=>v.id===oldBefore))before.value=oldBefore;
     $('compareControls').hidden=!choices.length;
-    versionSummary(versions,groups);
-    renderSummary();
-    chooseAfter(oldAfter);
-    $('report').hidden=!rows.length;$('firstStep').hidden=!!rows.length;
-    $('status').textContent=rows.length?'전체 '+rows.length+'경기 · 전술 미연결 '+(groups.get('none')?.length??0)+'경기':'저장한 경기가 없습니다. 첫 경기 복기를 작성해 주세요.';
+    pickAfter(oldAfter);pick();
+    $('report').hidden=!all.length;$('firstStep').hidden=!!all.length;
+    document.querySelector('.pageTabs').hidden=!all.length;
+    $('status').textContent=all.length?'저장한 경기 '+all.length+'건 · 전술 미연결 '+all.filter(r=>!versions.some(v=>v.id===r.versionId)).length+'건':'저장한 경기가 없습니다. 첫 경기 복기를 작성해 주세요.';
   }catch{
     if(token!==loading)return;
-    $('report').hidden=$('firstStep').hidden=true;
+    $('report').hidden=$('firstStep').hidden=$('progress').hidden=true;
     $('status').textContent='기록을 불러오지 못했습니다. 저장 권한을 확인하고 다시 읽어 주세요.';
   }finally{if(token===loading)$('reload').disabled=false}
 }
 scope.onchange=renderSummary;
-before.onchange=()=>chooseAfter();
+before.onchange=()=>{pickAfter();renderComparison()};
 after.onchange=renderComparison;
+for(const k of conditions)$(k).onchange=pick;
+$('resetFilters').onclick=()=>{for(const k of conditions)$(k).value='';pick()};
+$('compareWay').onchange=way;
 $('reload').onclick=load;
 window.addEventListener('pageshow',e=>{if(e.persisted)load()});
-load();
+load().then(reveal);
+window.addEventListener('hashchange',reveal);
 
 if('BroadcastChannel' in window){const updates=new BroadcastChannel('fc2-analysis');updates.onmessage=load}
 window.addEventListener('focus',load);

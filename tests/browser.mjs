@@ -81,7 +81,7 @@ try{
      }
 
    }
-   for(const width of [390,1440])for(const [name,selector] of Object.entries({index:'#field span',dashboard:'#analysis h3',growth:'#totals',coach:'#diagnosis',skills:'#catalog button',profile:'#questions .rate',review:'#performance details',tactics:'#versions',analysis:'#versionTotals'})){
+   for(const width of [390,1440])for(const [name,selector] of Object.entries({index:'#field span',dashboard:'#analysis h3',coach:'#diagnosis',skills:'#catalog button',profile:'#questions .rate',review:'#performance details',tactics:'#versions',analysis:'#versionTotals'})){
      await visit(name+'.html',width);
      if(errors.length)throw Error(errors.join(' / '));
      await check("!!document.querySelector('"+selector+"')");
@@ -176,7 +176,7 @@ try{
    await check("!!document.querySelector('.matchReport[open]')");
    await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
    for(const width of [320,390,768,1024,1440,1920]){
-     for(const page of ['index','dashboard','review','tactics','analysis','profile','skills','coach','growth','example']){
+     for(const page of ['index','dashboard','review','tactics','analysis','profile','skills','coach','example']){
        await visit(page+'.html',width);
        if(width<=800){
          await check("document.querySelector('header nav').offsetWidth===0&&document.getElementById('hamburger').offsetWidth>=44");

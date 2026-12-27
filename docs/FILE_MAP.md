@@ -247,3 +247,6 @@ web/example.html — 프랑스 4-2-1-3 분석 예시(고정 글). web/js/example
 
 ### 2026-12-28 메뉴 정리 1단계
 web/js/navigation.js — 메뉴 목록(groups), 화면 끝의 다음 단계(nextSteps), 하단 백업 링크. 메뉴 항목의 세 번째 값은 탭으로 묶인 화면, 묶음의 세 번째 값은 메뉴에 없는 같은 묶음 화면입니다. web/css/nav.css의 .pageTabs·.nextStep·.footBackup — 관련 스타일. 탭은 profile·coach·analysis·growth·review의 HTML에 있습니다. tests/menu.mjs — 메뉴 수, 탭, 연결 검사(node tests/browser.mjs --menu).
+
+### 2026-12-28 분석 리포트 통합 (메뉴 정리 2단계)
+web/analysis.html·web/js/analysis.js — 분석 리포트. 조건 선택(pick), 요약, 두 버전 직접 비교, 과제, 경기별 지표. web/js/pairing.js — 맞춤 추천 전후 비교와 진단 등급 변화. web/js/situation.js — 경기 기록(review.html#situation)의 상황 기록 저장과 목록. web/js/records.js — 선택 목록과 추가 기록 저장 공용 함수. web/growth.html·web/js/moved.js — 예전 주소 안내와 이동만 담당합니다. 삭제: web/js/growth-view.js, web/css/growth.css(위 파일로 옮김). web/js/growth.js의 계산과 검증은 유지합니다.

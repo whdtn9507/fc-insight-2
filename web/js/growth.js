@@ -1,4 +1,4 @@
-// growth.js | 성장 리포트와 백업 공용 계약. 수정 시각을 경기 시각으로 대체하거나 결측을 0으로 채우지 않는다.
+// growth.js | 분석 리포트의 조건·추천 전후 비교, 상황 기록과 백업의 공용 계약. 수정 시각을 경기 시각으로 대체하거나 결측을 0으로 채우지 않는다.
 import {summarize,difference} from './stats.js';
 import {metrics,percent} from './match-data.js';
 import {patches,states} from './knowledge.js';

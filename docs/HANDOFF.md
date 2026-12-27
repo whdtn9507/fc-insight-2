@@ -19,7 +19,7 @@ Claude와 Codex가 진행한 점검, 수정, 게시 작업을 정리했다. 그 
 
 - 외부 패키지 없는 HTML·CSS·ES 모듈. Node.js 24 이상 필요.
 - 로컬 실행: `실행.bat` 또는 `node server.mjs`, 주소는 http://127.0.0.1:5210/
-- 화면 10개(`web/*.html`): index 홈, dashboard 대시보드, profile 플레이 진단, coach 맞춤 추천, tactics 전술판, skills 조작법, review 경기 복기, analysis 경기 분석, growth 성장 리포트, example 전술 분석 예시
+- 화면 9개(`web/*.html`, 이동 안내용 growth 제외): index 홈, dashboard 대시보드, profile 플레이 진단, coach 맞춤 추천, tactics 전술판, skills 조작법, review 경기 복기, analysis 분석 리포트, example 전술 분석 예시
 - 사용자 기록은 브라우저 IndexedDB `fc-insight-2`(v8)에만 저장된다. 서버로 보내지 않는다.
 - 백업 JSON 형식은 `fc-insight-2/1`~`/6`을 읽는다.
 - 캡처 판독은 로컬 전용 Windows OCR(`ocr.mjs`, `recognize.ps1`)이다. 공개본에는 없다.
@@ -88,7 +88,14 @@ Claude와 Codex가 진행한 점검, 수정, 게시 작업을 정리했다. 그 
 
 - 세부 메뉴를 10개에서 5개로 줄였다. 진단·추천, 누적 분석·성장 리포트는 화면 위 탭으로 묶고 경기 복기·내 기록·백업은 경기 기록 한 메뉴로 합쳤다. **사용자 요청이므로 메뉴를 다시 늘리지 않는다.**
 - 메뉴와 다음 단계 연결은 `web/js/navigation.js`에서만 고친다. 백업 링크는 모든 화면 하단에 둔다.
-- 2단계(두 분석 화면의 겹치는 집계 통합)는 하지 않았다.
+- 2단계는 3-10에 적었다.
+
+### 3-10. 2026-12-28 분석 리포트 통합 (메뉴 정리 2단계)
+
+- 누적 분석과 성장 리포트를 `analysis.html`로 합쳤다. `growth.html`은 예전 주소를 새 위치로 보내는 파일이므로 지우지 않는다.
+- 요약은 기본으로 모든 경기를 센다. **기록 모드를 분류하지 않은 경기를 자동으로 실전으로 바꾸지 않는다.**
+- 맞춤 추천 전후 비교(`pairing.js`)는 같은 조건의 분류된 경기만 쓴다. 두 버전 직접 비교(`analysis.js`)와 집계 조건이 다르므로 결과를 섞지 않는다.
+- 상황 기록은 `review.html#situation`(`situation.js`)에 있다.
 
 ## 4. 바꿀 때 지켜야 할 것
 
