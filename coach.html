@@ -4,7 +4,7 @@
 <title>맞춤 추천 — FC Insight</title><meta name="description" content="저장한 플레이 진단에 맞는 전술 후보를 비교하고 내 선수로 배치를 검토하세요."><meta name="theme-color" content="#101715"><meta property="og:type" content="website"><meta property="og:site_name" content="FC INSIGHT"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="맞춤 추천 — FC Insight"><meta property="og:description" content="저장한 플레이 진단에 맞는 전술 후보를 비교하고 내 선수로 배치를 검토하세요."><link rel="canonical" href="https://whdtn9507.github.io/fc-insight-2/coach.html"><meta property="og:url" content="https://whdtn9507.github.io/fc-insight-2/coach.html"><meta property="og:image" content="https://whdtn9507.github.io/fc-insight-2/share.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="FC INSIGHT 로고와 4-2-3-1 예시 전술판"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/demo.css"><link rel="stylesheet" href="css/review.css"><link rel="stylesheet" href="css/studio.css"><link rel="stylesheet" href="css/coach.css"><link rel="stylesheet" href="css/nav.css"></head>
 <body><div class="sky"><header class="global"><a class="brand" href="index.html"><b></b>FC INSIGHT</a><nav aria-label="주요 메뉴"><div class="navGroup"><button aria-expanded="false">서비스 소개</button></div><div class="navGroup current"><button aria-expanded="false">플레이 코칭</button></div><div class="navGroup"><button aria-expanded="false">경기 분석</button></div></nav><a class="dashLink" href="dashboard.html">대시보드</a><button id="hamburger" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="mobileMenu" aria-haspopup="dialog"><span></span></button></header>
-<div class="intro"><strong>내 플레이　 /　 맞춤 추천</strong><h1>다음 경기에서 시도할 플레이</h1>
+<div class="intro"><div class="pageTabs" role="navigation" aria-label="맞춤 전술 찾기"><a href="profile.html">1. 플레이 진단</a><a href="coach.html" aria-current="page">2. 맞춤 추천</a></div><strong>내 플레이　 /　 맞춤 추천</strong><h1>다음 경기에서 시도할 플레이</h1>
 <p>저장한 플레이 진단을 바탕으로 플레이 방법을 비교하고 내 선수로 배치를 검토하세요.</p></div></div>
 <main>
 <div id="inputs"><label>플레이 진단<select id="diagnosis"></select></label>
@@ -13,7 +13,8 @@
 <p id="summary"></p>
 <p id="status" role="status">저장된 진단을 확인하고 있습니다.</p>
 <button id="retry" hidden>다시 불러오기</button>
-<div class="links"><a href="growth.html">성장 리포트 →</a><a href="profile.html">플레이 진단 →</a><a href="skills.html">조작법 →</a><a href="tactics.html">내 전술 →</a></div>
+<p id="firstStep" class="links" hidden><a class="pill" href="profile.html">플레이 진단 시작하기 →</a><a href="example.html">전술 분석 예시 먼저 보기 →</a></p>
+<div class="links"><a href="skills.html">조작법 →</a></div>
 <div id="results" hidden>
 <h2>플레이 후보</h2>
 <p>적합도는 입력과의 일치 정도입니다. 승률을 예측하지 않습니다. 전술 효과는 실전 검증 전입니다.</p>

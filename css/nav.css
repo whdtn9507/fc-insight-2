@@ -29,3 +29,17 @@ html:has(.landing){scroll-padding-top:90px}
  .global #hamburger span{width:23px;height:2px;background:var(--fg);box-shadow:0 7px var(--fg),0 -7px var(--fg)}
 }
 @media(prefers-reduced-motion:reduce){.dashLink:after,.navGroup>button:after{transition:none}}
+
+/* 한 메뉴로 묶은 화면의 탭, 화면 끝의 다음 단계와 백업 링크 */
+.pageTabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pageTabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #688278;border-radius:8px;color:var(--fg);font-size:16px;font-weight:650;text-decoration:none}
+.pageTabs a:hover{border-color:var(--mint);color:var(--mint)}
+.pageTabs a[aria-current]{background:var(--mint);border-color:var(--mint);color:#10261c}
+.nextStep{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;margin-top:40px;padding:22px 24px;border:1px solid #335644;border-radius:14px;background:#182c24}
+.nextStep p{margin:0;color:var(--fg);font-weight:600;line-height:1.6}
+.nextStep .pill{display:inline-flex;align-items:center;flex:none;font-size:16px}
+.footBackup{display:inline-flex;align-items:center;min-height:44px;color:var(--mint);font-weight:650;text-decoration:none}
+.footBackup.apart{margin-left:24px}
+/* 아직 기록이 없으면 첫 단계 안내만 보여 준다. */
+main:has(#firstStep:not([hidden]))>.nextStep{display:none}
+@media(max-width:600px){.pageTabs{gap:6px;margin-bottom:18px}.pageTabs a{flex:1 1 auto;justify-content:center;padding:0 10px;font-size:15px}.nextStep{padding:18px}.nextStep .pill{width:100%;justify-content:center}.footBackup.apart{display:flex;margin-left:0}}
